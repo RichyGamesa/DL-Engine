@@ -37,7 +37,7 @@ draw_set_color(c_white);
 // DRAW TEXTBOX
 // --------------------------------------------------
 
-/*
+
 draw_sprite_ext(
     txtb_sprite,
     image_index,
@@ -49,7 +49,7 @@ draw_sprite_ext(
     c_white,
     1
 );
-*/
+
 
 // --------------------------------------------------
 // SPEAKER PORTRAIT
@@ -175,11 +175,17 @@ for (var i = 0; i < array_length(text_segments[page]); i++)
 
         // MANUAL LINE BREAK
         if (_ch == "&")
-        {
-            draw_x = line_start_x+30;
-            draw_y += line_sep;
-            continue;
-        }
+		{
+		    var _next_char = string_char_at(_full_text, drawn_chars + 1);
+
+		    if (_next_char == "*")
+		        draw_x = line_start_x;
+		    else
+		        draw_x = line_start_x + 30;
+
+		    draw_y += line_sep;
+		    continue;
+		}
 
         // CHARACTER WIDTH
         var _char_width = string_width(_ch) + _character_spacing;
