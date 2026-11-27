@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_draw_darkworld_character_text",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_draw_darkworld_character_text",
+  "parent":{
+    "name":"text",
+    "path":"folders/Scripts/text.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

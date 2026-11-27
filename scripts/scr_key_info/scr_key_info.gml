@@ -1,28 +1,31 @@
-// function scr_key_info
-function scr_key_info(argument0){
+/// @param _item  The item to check
+/// @description Get the information for the key item
+
+
+function scr_key_info(_item){
 // Debug message to check if the function is executed
-    show_debug_message("scr_key_info function called with argument: " + string(argument0));
+    show_debug_message("scr_key_info function called with argument: " + string(_item));
 
 
 //this are the various descriptions of the key items
 
-if argument0 == "Cell Phone"
+if _item == "Cell Phone"
 {
   global.key_description = "* It can be used to make calls.";
 }
-if argument0 == "Star Walker"
+if _item == "Star Walker"
 {
    global.key_description = "I'm the ORIGINAL                             starwalker";
 }
-if argument0 == "Lancer"
+if _item == "Lancer"
 {
    global.key_description = "HO HO HO! Hello clowns!"
 }
-if argument0 == "Roulxs Kaard"
+if _item == "Roulxs Kaard"
 {
    global.key_description = "WE ARE BACKETH AT OUR OWN CASTLE TOWNETH ONCE MORE."
 }
-if argument0 == "object"
+if _item == "object"
 {
 global.key_description = "A random object."	
 }

@@ -1,22 +1,25 @@
-// @Item literally just write the item name and call this function somewhere, a place where i use it is the shop
-function add_items_dark(argument0)
+/// @param _item  The item to put in the inventory
+
+/// @description Add an item to the dark menu, either in the menu storage,or if it's full to the save storage
+
+function add_items_dark(_item)
 {
 
-var longness = array_length(global.items_dark)
-show_debug_message("LONGness before = " + string(longness))
+var length = array_length(global.items_dark)
+show_debug_message("length before = " + string(length))
 
-if longness < 12
+if length < 12
 {
-	array_insert(global.items_dark,longness,argument0)
-	show_debug_message("LONGness AFTER = " + string(longness))
+	array_insert(global.items_dark,length,_item)
+	show_debug_message("length AFTER = " + string(length))
 	return
 }
 else
 {
-longness = array_length(global.items_dark_save)
-show_debug_message("SAVE = " + string(longness))
-if longness < 48
-array_insert(global.items_dark_save,longness,argument0)	
+length = array_length(global.items_dark_save)
+show_debug_message("SAVE = " + string(length))
+if length < 48
+array_insert(global.items_dark_save,length,_item)	
 return
 }
 	

@@ -1,10 +1,10 @@
-text[0] = "* It's just your {CY} manual {CW} Kris you can always check it"
-text[1] = "* Wait, where is it?"
+text[0] = "*  It's just your {CY} manual {CW} Kris&to keep it just in case&you wanted to read it"
+text[1] = "*  Wait, where is it?"
 
 
 txtb_sounds = snd_txtral;
 
 
 
-speaker_sprite[0] = spr_face_r_nohat_smile
-speaker_sprite[1] = spr_face_r_nohat_uh
+speaker_sprite[0] = spr_face_r_nohat_18
+speaker_sprite[1] = spr_face_r_nohat_12

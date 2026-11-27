@@ -1,4 +1,6 @@
+/// @param _number  The number to call
 
+/// @description What happens when you call the number
 function Scr_cellphone(argument0){
 
 if argument0 = "Call home"

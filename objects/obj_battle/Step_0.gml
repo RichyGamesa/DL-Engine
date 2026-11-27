@@ -188,7 +188,7 @@ if itemlist
     } 
 	else if (keyboard_check_pressed(global.right)) 
 	{
-        if (item_selected % max_items_per_row != max_items_per_row - 1 && item_selected != longness - 1) {
+        if (item_selected % max_items_per_row != max_items_per_row - 1 && item_selected != length - 1) {
             item_selected += 1;
             obj_soul.x += item_width
         }
@@ -217,14 +217,14 @@ if itemlist
     // Handle down movement
     if (keyboard_check_pressed(global.down)) 
 	{
-        if (item_selected + max_items_per_row < longness)
+        if (item_selected + max_items_per_row < length)
 		
 		{
             item_selected += max_items_per_row;
             obj_soul.y += item_height + item_spacing;
         }
 		if list_1
-		if item_selected >= 9 and longness > 8
+		if item_selected >= 9 and length > 8
 		{
 		 list_1 = false;
 		 list_2 = true;

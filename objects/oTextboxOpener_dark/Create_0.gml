@@ -43,7 +43,7 @@ punctuation_timer = 0;
 pitches = 1;
 pitch = array_create(500, 1);
 
-font = fnt_dt_mono;
+font = fnt_dt_mono_text_dark;
 setup = false;
 
 speaker_sprite = array_create(500, noone);

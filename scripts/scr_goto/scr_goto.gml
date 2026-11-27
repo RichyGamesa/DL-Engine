@@ -1,3 +1,10 @@
+/// @param x Your current x position
+/// @param y Your current y position
+/// @param go_x The x you want to get to
+/// @param go_y The y you want to get to
+/// @description Makes the character walk automatically to the cordinates go_x go_y
+
+
 function scr_goto(argument0, argument1, argument2, argument3) {
     x = argument0;
     y = argument1;

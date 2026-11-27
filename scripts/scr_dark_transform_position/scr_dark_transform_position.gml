@@ -1,4 +1,8 @@
 
+/// @description Handles the transition in the darkworld, it creates an actor object that exists only to do cutscenes, but also stores the normal object so to put them where the actor object was at the end of the cutscene
+
+/// @param _actor  The object that does the animation 
+/// @param _main_character  The actual character object 
 function scr_dark_transform_position(_actor, _main_character)
 {
     // Build the active party order, with the main character first.

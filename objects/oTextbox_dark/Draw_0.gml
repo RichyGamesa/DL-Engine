@@ -37,18 +37,19 @@ draw_set_color(c_white);
 // DRAW TEXTBOX
 // --------------------------------------------------
 
+/*
 draw_sprite_ext(
     txtb_sprite,
-    0,
-    textbox_x,
-    textbox_y,
-    1.5,
-    1.5,
+    image_index,
+    textbox_x - 81,
+    textbox_y - 40,
+    2,
+    2,
     0,
     c_white,
     1
 );
-
+*/
 
 // --------------------------------------------------
 // SPEAKER PORTRAIT
@@ -84,16 +85,16 @@ if (_has_portrait)
         _portrait_color = portrait_color;
     }
 
-    var _portrait_x = textbox_x + 24;
+    var _portrait_x = textbox_x + 20;
     var _portrait_y = textbox_y + (textbox_height * 1.5 - _portrait_draw_h) * 0.5;
 
     draw_sprite_ext(
         _portrait_sprite,
         speaker_sprite_index,
-        _portrait_x,
-        _portrait_y,
-        _portrait_scale,
-        _portrait_scale,
+        _portrait_x-10,
+        _portrait_y-2,
+        2,
+        2,
         0,
         _portrait_color,
         1
@@ -110,19 +111,19 @@ var draw_y;
 var width;
 
 // These values are relative to the drawn textbox.
-var _text_top = textbox_y + 19;
+var _text_top = textbox_y - 12;
 var _text_bottom = textbox_y + textbox_height * 1.5 - 12;
 
 if (_has_portrait)
 {
-    draw_x = textbox_x + 112;
+    draw_x = textbox_x + 70;
     draw_y = _text_top;
 
     width = textbox_width * 1.5 - 140;
 }
 else
 {
-    draw_x = textbox_x + 27;
+    draw_x = textbox_x - 45;
     draw_y = _text_top;
 
     width = textbox_width * 1.5 - 54;
@@ -175,7 +176,7 @@ for (var i = 0; i < array_length(text_segments[page]); i++)
         // MANUAL LINE BREAK
         if (_ch == "&")
         {
-            draw_x = line_start_x;
+            draw_x = line_start_x+30;
             draw_y += line_sep;
             continue;
         }
@@ -221,7 +222,7 @@ for (var i = 0; i < array_length(text_segments[page]); i++)
         }
 
         // DRAW CHARACTER
-        scr_draw_darkworld_character(
+        scr_draw_darkworld_character_text(
             draw_x,
             draw_y,
             _ch,

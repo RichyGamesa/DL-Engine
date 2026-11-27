@@ -8,16 +8,19 @@
 textbox_width = 590;
 textbox_height = 112;
 border = 16;
-line_sep = 24;
+line_sep = 35;
 line_width = 420;
 
 txtb_sprite = sTextbox_dark;
+
+/*
 textbox_image_index = 0;
 txtb_image_spd = 0;
 
+
 going_up = true;
 going_down = false;
-
+*/
 
 // --------------------------------------------------
 // TEXTBOX SOUND
@@ -89,7 +92,7 @@ speaker_mini = array_create(500, false);
 
 speaker_sprite_index = 0;
 
-image_speed = 1;
+image_speed = 0.1;
 
 
 // --------------------------------------------------

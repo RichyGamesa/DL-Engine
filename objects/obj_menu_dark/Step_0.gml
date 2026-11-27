@@ -166,7 +166,7 @@ if (selecting_item == true)
     } 
 	else if (keyboard_check_pressed(global.right)) 
 	{
-        if (item_selected % max_items_per_row != max_items_per_row - 1 && item_selected != longness - 1)
+        if (item_selected % max_items_per_row != max_items_per_row - 1 && item_selected != length - 1)
 		{
             item_selected += 1;
             obj_soul.x += (item_width + item_spacing) - 5;
@@ -186,7 +186,7 @@ if (selecting_item == true)
     // Handle down movement
     if (keyboard_check_pressed(global.down)) 
 	{
-        if (item_selected + max_items_per_row < longness)
+        if (item_selected + max_items_per_row < length)
 		{
             item_selected += max_items_per_row;
             obj_soul.y += item_height + item_spacing;
@@ -447,7 +447,7 @@ if item_menu_active == true
 		{
             if selected_other == 0
 			{
-                if longness > 0
+                if length > 0
 				{
                     keyboard_clear(ord("Z"));
                     keyboard_clear(vk_enter);
@@ -460,7 +460,7 @@ if item_menu_active == true
             }
             if selected_other == 1
 			{
-                if longness > 0
+                if length > 0
 				{
                     keyboard_clear(ord("Z"));
                     keyboard_clear(vk_enter);
@@ -477,7 +477,7 @@ if item_menu_active == true
 }
 
 // Check key menu activation
-if key_menu == true 
+if (key_menu)
 {
     if key_selected >= 0 && key_selected < array_length(global.items_key)
 	{
@@ -761,7 +761,7 @@ if toss == true
 }
 
 lenght_key = array_length(global.items_key);
-longness = array_length(global.items_dark);
+length = array_length(global.items_dark);
 
 
 // Equip weapon or armor

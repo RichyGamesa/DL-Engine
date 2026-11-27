@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_choice",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Scripts.yy",
+    "name":"UNUSED",
+    "path":"folders/Scripts/UNUSED.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

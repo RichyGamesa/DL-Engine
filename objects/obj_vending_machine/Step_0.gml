@@ -30,11 +30,11 @@ else
 if !instance_exists(oTextbox_dark) and interacted 
 if !instance_exists(obj_choice_dark)
 {
-var	longness = count_non_empty_elements(global.items_dark)
-if longness >= 12
+var	length = count_non_empty_elements(global.items_dark)
+if length >= 12
 {
-longness = count_non_empty_elements(global.items_dark_save)
-if longness >= 45
+length = count_non_empty_elements(global.items_dark_save)
+if length >= 45
 buyable = false;
 }
     if buyable 
@@ -64,21 +64,21 @@ buyable = false;
           instance_create_depth(0,0,-300,oTextbox_dark)
 		  oTextbox_dark.text[0] = "* You got the " + string(item) + "."
 		  global.gold -= cost
-		  var longness = array_length(global.items_dark)
+		  var length = array_length(global.items_dark)
 
-if longness < 12
+if length < 12
 {
-	array_insert(global.items_dark,longness,item)
+	array_insert(global.items_dark,length,item)
 	 oTextbox_dark.text[1] = "* You put the " + string(item) + " in your ITEMs."
 	 global.selected_choice = 0;
 	 draw_square = false;
 }
 else
 {
-longness = array_length(global.items_dark_save)
-if longness < 48
+length = array_length(global.items_dark_save)
+if length < 48
 {
-array_insert(global.items_dark_save,longness,item)	
+array_insert(global.items_dark_save,length,item)	
 oTextbox_dark.text[1] = "* The " + string(item) + " were put in your SAVE ITEMs."
 global.selected_choice = 0;
  draw_square = false;

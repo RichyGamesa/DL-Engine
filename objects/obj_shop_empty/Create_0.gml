@@ -49,7 +49,7 @@ global.value = 0 //The price of the item you SELL
 value = 0
 eaten = false;
 
-longness = array_length(global.items_dark);
+length = array_length(global.items_dark);
 longness_save = array_length(global.items_dark_save)
 empty_longness = 12 - count_non_empty_elements(global.items_dark)
 empty_longness_save = 45 - count_non_empty_elements(global.items_dark_save)

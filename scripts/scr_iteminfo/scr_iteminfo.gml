@@ -1,3 +1,6 @@
+/// @param _item  The item to check
+/// @description Get the information for the item
+
 function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 {
     global.usable = true

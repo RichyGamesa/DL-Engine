@@ -171,7 +171,7 @@ if itemlist
 				scr_iteminfo(global.items_dark[item_selected]);
 				draw_text_ext(t_x + 450, t_y + 379, global.item_desc, 20, 150)
             }
-			if longness > 8
+			if length > 8
 			{
 				draw_sprite(spr_arrow_down,0,t_x + 15, t_y + 429 )
 			}
@@ -179,7 +179,7 @@ if itemlist
 			else
 			if list_2
 			{
-				for (var i = 9; i < longness; i++) 
+				for (var i = 9; i < length; i++) 
 			{
 				
                 var item_index = i % max_items_per_row; // Calculate the index of the item within the current row
