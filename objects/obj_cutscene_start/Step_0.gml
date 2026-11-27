@@ -30,6 +30,10 @@ if !instance_exists(oTransition_room)
 	 oTransition_room.colorfade = c_white // make the transition white
 	 oTransition_room.image_alpha = 1 // make the transition white fully visible
 	 oTransition_room.target_room = rm_kris_home // set the target of the transition to Kris's home
+	 oTransition_room.target_x = 486.5
+	 oTransition_room.target_y = 146.5
+	 oTransition_room.can_move_after = false; //Lock the mainchara in place
+	 
   }
 }
 

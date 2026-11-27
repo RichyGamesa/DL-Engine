@@ -320,12 +320,32 @@ for (var i = 0; i < array_length(text_segments[page]); i++)
         drawn_chars++;
 
         // Explicit line break
-        if (ch == "&")
-        {
-            draw_x = line_start_x;
-            draw_y += line_sep;
-            continue;
-        }
+		if (ch == "&")
+		{
+		    var _next_char = "";
+
+		    // Check the next character in the current segment.
+		    if (j < string_length(segment_text))
+		    {
+		        _next_char = string_char_at(segment_text, j + 1);
+		    }
+		    else if (i < array_length(text_segments[page]) - 1)
+		    {
+		        // If this segment ends, check the beginning of the next one.
+		        _next_char = string_char_at(
+		            text_segments[page][i + 1].text,
+		            1
+		        );
+		    }
+
+		    if (_next_char == "*")
+		        draw_x = line_start_x-18;
+		    else
+		        draw_x = line_start_x-4;
+
+		    draw_y += line_sep;
+		    continue;
+		}
 
         var char_width = string_width(ch);
 

@@ -10,6 +10,8 @@ if place_meeting(x,y, obj_mainchara) and !instance_exists(oTransition_room)
 	instantiated.target_room = target_room;
 	instantiated.sound = sound;
 	instantiated.can_move_after = can_move_after;
+    instantiated.target_facing = target_facing;
+	
 	if instance_exists(mainchara)
 	{
 	instantiated.mainchara = mainchara

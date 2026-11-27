@@ -1,4 +1,4 @@
-////oTextbox_dark step event
+////oTextbox_light step event
 
 if (txtb_sounds != snd_text)
 {

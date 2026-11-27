@@ -26,7 +26,6 @@
     {"name":"inst_111B90CF","path":"rooms/rm_kris_home/rm_kris_home.yy",},
     {"name":"inst_7A42A2CA","path":"rooms/rm_kris_home/rm_kris_home.yy",},
     {"name":"inst_2DA1F061","path":"rooms/rm_kris_home/rm_kris_home.yy",},
-    {"name":"inst_72FCE56C","path":"rooms/rm_kris_home/rm_kris_home.yy",},
     {"name":"inst_59E8684F","path":"rooms/rm_kris_home/rm_kris_home.yy",},
     {"name":"inst_61D64BF6","path":"rooms/rm_kris_home/rm_kris_home.yy",},
     {"name":"inst_2A69313F","path":"rooms/rm_kris_home/rm_kris_home.yy",},
@@ -103,7 +102,6 @@
         {"$GMRSpriteGraphic":"v1","%Name":"graphic_652DB2E2","animationSpeed":1.0,"colour":4294967295,"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_652DB2E2","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"spriteId":{"name":"Sofiel","path":"sprites/Sofiel/Sofiel.yy",},"x":426.0,"y":107.0,},
       ],"depth":10,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Assets_2","properties":[],"resourceType":"GMRAssetLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"PLAYER","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
-        {"$GMRInstance":"v4","%Name":"inst_72FCE56C","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_72FCE56C","objectId":{"name":"obj_mainchara","path":"objects/obj_mainchara/obj_mainchara.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":486.5,"y":146.5,},
         {"$GMRInstance":"v4","%Name":"inst_59E8684F","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_59E8684F","objectId":{"name":"obj_cutscene_start_1","path":"objects/obj_cutscene_start_1/obj_cutscene_start_1.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":392.0,"y":260.0,},
       ],"layers":[],"name":"PLAYER","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":false,},
     {"$GMRAssetLayer":"","%Name":"Assets_1","assets":[

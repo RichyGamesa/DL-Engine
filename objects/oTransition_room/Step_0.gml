@@ -15,7 +15,7 @@ if instance_exists(menu)
         instance_destroy(obj_heart);
 
     if instance_exists(mainchara)
-        mainchara.can_move = true;
+        mainchara.can_move = false;
 
     instance_destroy(menu);
 }
@@ -64,7 +64,11 @@ switch (transition_state)
 	            {
 	                mainchara.x = target_x;
 	                mainchara.y = target_y;
-	                mainchara.sprite_index = mainchara_image;
+					
+	                if (target_facing != -1)
+				    {
+				        global.facing = target_facing;
+				    }
 	            }
 
 	            room_goto(target_room);
@@ -76,39 +80,52 @@ switch (transition_state)
 	break;
 
 
-    // FADE OUT
-    case 2:
+	// FADE OUT
+	case 2:
 
-        if does_fade
-        {
-            image_alpha = max(image_alpha - transition_number, 0);
+	    if (does_fade)
+	    {
+	        image_alpha = max(image_alpha - transition_number, 0);
 
-            if image_alpha <= 0
-            {
-                transition_state = 3;
+	        // Give control back when the room is almost completely visible.
+	        if (image_alpha <= 0.5 && !freed_mainchara)
+	        {
+	            var _player = instance_find(obj_mainchara, 0);
+
+	            if (can_move_after && instance_exists(_player))
+	            {
+	                _player.can_move = true;
+	                freed_mainchara = true;
+	            }
+	            else if (!can_move_after)
+	            {
+	                freed_mainchara = true;
+	            }
 				
-				 if can_move_after
-					mainchara.can_move = true;
-				
-            }
-        }
-        else
-        {
-			if room = target_room
-			{
-				transition_state = 3;
-			}
-        }
-		
-		if !freed_mainchara
-		{
-			if can_move_after
-						mainchara.can_move = true;
-						
-			freed_mainchara = true;
-		}
 
-    break;
+	        }
+
+	        // Finish the transition.
+	        if (image_alpha <= 0)
+	        {
+	            transition_state = 3;
+	        }
+	    }
+	    else
+	    {
+	        // No fade-out: give control back immediately.
+	        var _player = instance_find(obj_mainchara, 0);
+
+	        if (can_move_after && instance_exists(_player))
+	        {
+	            _player.can_move = true;
+
+	        }
+
+	        transition_state = 3;
+	    }
+
+	break;
 
 
     // DESTROY

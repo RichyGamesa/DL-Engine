@@ -15,6 +15,8 @@ if instance_exists(mainchara)
     mainchara_image = mainchara.sprite_index; //make the mainchara have the sprite we want
 }
 
+target_facing = -1;
+
 colorfade = c_black;     //control the colour of the transition
 
 

@@ -44,15 +44,13 @@ var _y_choice_4 = textbox_y + 45;
 
 if choice_number != 1
 {
-if string_width(choice_1) > 180
-{
-_y_choice1 = textbox_y + 5;	
-}
+	
+	
+var _choice1_lines = ceil(string_width(choice_1) / 75);
+var _choice2_lines = ceil(string_width(choice_2) / 70);
 
-if string_width(choice_2) > 180
-{
-_y_choice2 = textbox_y + 5;	
-}
+_y_choice1 = textbox_y + 20 - ((_choice1_lines - 1) * 10) / 2;
+_y_choice2 = textbox_y + 20 - ((_choice2_lines - 1) * 10) / 2;
 
 if string_width(choice_4) > 200
 {

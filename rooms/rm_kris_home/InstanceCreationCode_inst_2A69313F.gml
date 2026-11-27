@@ -1,1 +1,1 @@
-text[0] = "* It's Chariel";
+text[0] = "* It's Chariel.";

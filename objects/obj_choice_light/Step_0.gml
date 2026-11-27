@@ -25,7 +25,15 @@ if choice_number > 1
 if keyboard_check_pressed(global.left)
 {
 	keyboard_clear(global.left)
-	soul.x = textbox_x + 51 + (string_length(choice_1)*2.45)
+	var _pos = get_choice_end(
+    choice_1,
+    textbox_x + 8,
+    textbox_y + 28,
+    75,
+    10
+	);
+
+	soul.x = _pos[0];
 	soul.y = textbox_y + 28;
 	selected_choice = 1;
 	snd_play(snd_menumove)
@@ -33,8 +41,9 @@ if keyboard_check_pressed(global.left)
 if keyboard_check_pressed(global.right)
 {
 	keyboard_clear(global.right)
-	soul.x = textbox_x + 220;
-	soul.y = textbox_y + 28;	
+
+	soul.x = 225;
+	soul.y = textbox_y + 28;
 	selected_choice = 2;
 	snd_play(snd_menumove)
 }
@@ -43,11 +52,16 @@ if choice_number > 2
 if keyboard_check_pressed(global.up)
 {
 	keyboard_clear(global.up)
+	var _pos = get_choice_end(
+    choice_3,
+    textbox_x + 125 - string_length(choice_3),
+    textbox_y + 1,
+    200,
+    10
+	);
+
 	soul.x = textbox_x + 140;
-	if string_width(choice_3) <= 200
-	soul.y = textbox_y + 25
-	else
-	soul.y = textbox_y + 30
+	soul.y = _pos[1];
 	selected_choice = 3
 	snd_play(snd_menumove)
 }
@@ -57,11 +71,16 @@ if choice_number > 3
 if keyboard_check_pressed(global.down)
 {
 	keyboard_clear(global.down)
-    soul.x = textbox_x + 140;
-	if string_width(choice_4) <= 200 
-	soul.y = textbox_y + 45
-	else
-	soul.y = textbox_y + 38;	
+    var _pos = get_choice_end(
+    choice_4,
+    textbox_x + 125 - string_length(choice_4),
+    textbox_y + (string_width(choice_4) > 200 ? 33 : 45),
+    200,
+    10
+	);
+
+	soul.x = textbox_x + 140;
+	soul.y = textbox_y + 35;
 	selected_choice = 4;
 	snd_play(snd_menumove)
 }
