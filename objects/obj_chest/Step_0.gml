@@ -1,100 +1,178 @@
-//obj_chest step event
+/// obj_chest - Step Event
 
-//Depth
+// DEPTH
 depth = -y;
 
-//Functioning
-if place_meeting(x,y,obj_mainchara) and obj_mainchara.can_move and !instance_exists(oTextbox_dark)
+// WALL
+if (instance_exists(wall))
 {
-if keyboard_check(global.confirm) or keyboard_check(vk_enter)
-{
-keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
-if openable
-{
-obj_mainchara.can_move = false;
-image_index = 1;
+    wall.x = x + wall_offset_x;
+    wall.y = y + wall_offset_y;
+    wall.depth = depth;
 
-if open == false and flag == false
-{
-open = true
-scr_sound_play(snd_locker)
-if type == "Item"
-{
-inventory = global.items_dark
-inventory_space = empty_longness_item
-}
-if type == "Weapon"
-{
-inventory = global.weapons
-inventory_space = empty_longness_weapon
-}
-if type == "Armor"
-{
-inventory = global.armors
-inventory_space = empty_longness_armor
+    wall.image_xscale = wall_scale_x;
+    wall.image_yscale = wall_scale_y;
 }
 
-if !instance_exists(oTextbox_dark)
-{
-instance_create_depth(x,y,-100,oTextbox_dark)	
-}
-oTextbox_dark.text[0] = "*You find {CY}" + string(contains) + "{CW}";
-if inventory_space > 0
-{
-if type == "Item"
-{
-add_items_dark(contains)
-}
-if type == "Weapon"
-{
-add_weapon(contains)	
-}
-if type == "Armor"
-{
-add_armor(contains)	
-}
-oTextbox_dark.text[1] = "*You put {CY}" + string(contains) + "{CW} in your " +string(type) + "s";
-global.flag[flag_index] = true;
-}
-else
-{
-oTextbox_dark.text[1] = "*Your Inventory is full so you put it back";
-open = false;
-alarm[0] = 30
-
-}
-obj_mainchara.can_move = true;
-show_debug_message("inventory = " + string(inventory))
-show_debug_message("Inventory space = " + string(inventory_space))
-}
-else
-{
-if !instance_exists(oTextbox_dark)
-{
-instance_create_depth(x,y,-100,oTextbox_dark)	
-}
-oTextbox_dark.text[0] = "*There is nothing more than dust in this chest"
-}
-}
-}
-}
-
-//Update the empty space
-empty_longness_item = 12 - count_non_empty_elements(global.items_dark)
-empty_longness_weapon = 48 - count_non_empty_elements(global.weapons)
-empty_longness_armor = 48 - count_non_empty_elements(global.armors)
+// UPDATE INVENTORY SPACE
+empty_longness_item = 12 - count_non_empty_elements(global.items_dark);
+empty_longness_weapon = 48 - count_non_empty_elements(global.weapons);
+empty_longness_armor = 48 - count_non_empty_elements(global.armors);
 
 
-
-if instance_exists(oTextbox_dark)
+// INTERACTION
+if (place_meeting(x, y, obj_mainchara)
+&& obj_mainchara.can_move
+&& !instance_exists(oTextbox_dark))
 {
-openable = false;
-alarm[1] = 45;	
+    if (keyboard_check(global.confirm) || keyboard_check(vk_enter))
+    {
+        keyboard_clear(vk_enter);
+        keyboard_clear(ord("Z"));
+
+        // ==========================================
+        // LOOT CHEST
+        // ==========================================
+        if (chest_mode == "Loot")
+        {
+            if (openable)
+            {
+                image_index = 1;
+
+                if (!global.flag[flag_index])
+                {
+                    open = true;
+                    scr_sound_play(snd_locker);
+
+                    // SELECT INVENTORY
+                    if (type == "Item")
+                    {
+                        inventory = global.items_dark;
+                        inventory_space = empty_longness_item;
+                    }
+                    else if (type == "Weapon")
+                    {
+                        inventory = global.weapons;
+                        inventory_space = empty_longness_weapon;
+                    }
+                    else if (type == "Armor")
+                    {
+                        inventory = global.armors;
+                        inventory_space = empty_longness_armor;
+                    }
+
+                    // CREATE TEXTBOX
+                    if (!instance_exists(oTextbox_dark))
+                    {
+                        instance_create_depth(x, y, -100, oTextbox_dark);
+                    }
+
+                    oTextbox_dark.text[0] =
+                        "*You find {CY}" + string(contains) + "{CW}";
+
+                    // ADD ITEM
+                    if (inventory_space > 0)
+                    {
+                        if (type == "Item")
+                        {
+                            add_items_dark(contains);
+                        }
+                        else if (type == "Weapon")
+                        {
+                            add_weapon(contains);
+                        }
+                        else if (type == "Armor")
+                        {
+                            add_armor(contains);
+                        }
+
+                        oTextbox_dark.text[1] =
+                            "*You put {CY}" + string(contains) +
+                            "{CW} in your " + string(type) + "s";
+
+                        global.flag[flag_index] = true;
+                    }
+                    else
+                    {
+                        oTextbox_dark.text[1] =
+                            "*Your Inventory is full so you put it back";
+
+                        open = false;
+                        alarm[0] = 30;
+                    }
+
+                    obj_mainchara.can_move = true;
+
+                    show_debug_message("inventory = " + string(inventory));
+                    show_debug_message("Inventory space = " + string(inventory_space));
+                }
+                else
+                {
+                    if (!instance_exists(oTextbox_dark))
+                    {
+                        instance_create_depth(x, y, -100, oTextbox_dark);
+                    }
+
+                    oTextbox_dark.text[0] =
+                        "*There is nothing more than&dust in this chest";
+                }
+            }
+        }
+
+        // ==========================================
+        // EMPTY CHEST
+        // ==========================================
+        else if (chest_mode == "Empty")
+        {
+            if (!global.flag[flag_index])
+            {
+                if (close == 1)
+                {
+                    image_index = 0;
+                }
+
+                close = 0;
+
+                if (image_index == 0)
+                {
+                    scr_sound_play(snd_locker);
+
+                    for (var i = 0; i < 5; i++)
+                    {
+                        var _bug = instance_create_depth(
+                            x + 20,
+                            y + 20,
+                            obj_mainchara.depth - 1,
+                            obj_chest_bug
+                        );
+
+                        _bug.direction = random(180);
+                        _bug.speed = random(2) + 4;
+                        _bug.sprite_index = spr_minybug;
+                        _bug.depth = depth - 1;
+                    }
+
+                    image_index = 1;
+                    myinteract = true;
+
+                    global.flag[flag_index] = true;
+                }
+            }
+        }
+    }
 }
 
-if global.flag[flag_index] == true
+
+// LOCK CHEST WHILE TEXTBOX EXISTS
+if (instance_exists(oTextbox_dark))
 {
-image_index = 1;	
+    openable = false;
+    alarm[1] = 45;
 }
 
+
+// KEEP CHEST OPEN IF FLAG IS SET
+if (global.flag[flag_index])
+{
+    image_index = 1;
+}

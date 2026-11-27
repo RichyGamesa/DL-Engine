@@ -193,7 +193,6 @@
     {"id":{"name":"obj_character","path":"objects/obj_character/obj_character.yy",},},
     {"id":{"name":"obj_checkpoint","path":"objects/obj_checkpoint/obj_checkpoint.yy",},},
     {"id":{"name":"obj_chest_bug","path":"objects/obj_chest_bug/obj_chest_bug.yy",},},
-    {"id":{"name":"obj_chest_empty","path":"objects/obj_chest_empty/obj_chest_empty.yy",},},
     {"id":{"name":"obj_chest","path":"objects/obj_chest/obj_chest.yy",},},
     {"id":{"name":"obj_choice_dark","path":"objects/obj_choice_dark/obj_choice_dark.yy",},},
     {"id":{"name":"obj_choice_light","path":"objects/obj_choice_light/obj_choice_light.yy",},},

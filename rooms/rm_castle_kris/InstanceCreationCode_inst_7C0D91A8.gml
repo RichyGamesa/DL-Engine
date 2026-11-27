@@ -1,2 +1,3 @@
+
 type = "Armor"
 contains = "Bandana"
