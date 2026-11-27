@@ -5,15 +5,11 @@
 // ==================================================
 // GLOBAL DRAW ANIMATION
 // ==================================================
-/*
+
 var glow_pulse = 0.5 + (sin(current_time / 600) * 0.5);
 var glow_flicker = 0.85 + (sin(current_time / 250) * 0.15);
 
-var heading_alpha = 0.75 + glow_pulse * 0.25;
 var glow_alpha = (0.12 + glow_pulse * 0.16) * glow_flicker;
-
-var sep = 25;
-*/
 
 
 // ==================================================
@@ -77,22 +73,21 @@ if (menu == 1)
     draw_set_alpha(1);
 
     // --------------------------------------------------
-    // HEADING
-    // --------------------------------------------------
+	// HEADING
+	// --------------------------------------------------
 
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    draw_set_font(fnt_dt_mono_BIG);
-
-	var glow_alpha = 0.18;
-
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
 	draw_set_font(fnt_dt_mono_BIG);
 	draw_set_color(c_white);
 
 	// Glow
-	for (var i = 1; i <= 3; i++)
+	for (var i = 1; i <= 4; i++)
 	{
-	    draw_set_alpha(glow_alpha / i);
+	    var _glow_strength = glow_alpha / i;
+
+	    draw_set_alpha(_glow_strength * entry_alpha);
+
 	    draw_text(60 - i, 25, "ENTER YOUR OWN NAME.");
 	    draw_text(60 + i, 25, "ENTER YOUR OWN NAME.");
 	    draw_text(60, 25 - i, "ENTER YOUR OWN NAME.");
@@ -100,9 +95,11 @@ if (menu == 1)
 	}
 
 	// Main text
-	draw_set_alpha(1);
+	draw_set_alpha(entry_alpha);
 	draw_set_color(c_white);
 	draw_text(60, 25, "ENTER YOUR OWN NAME.");
+
+	draw_set_alpha(1);
 
 
     // --------------------------------------------------
@@ -500,24 +497,21 @@ if (menu == 2)
 
 
     // --------------------------------------------------
-    // CONFIRMATION HEADING
-    // --------------------------------------------------
+	// CONFIRMATION HEADING
+	// --------------------------------------------------
 
-    var heading_alpha_confirm =
-        clamp(confirm_anim_timer / 20, 0, 1);
-
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    
-	var glow_alpha = 0.18;
-
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
 	draw_set_font(fnt_dt_mono_BIG);
 	draw_set_color(c_white);
 
 	// Glow
-	for (var i = 1; i <= 3; i++)
+	for (var i = 1; i <= 4; i++)
 	{
-	    draw_set_alpha((glow_alpha / i) * return_alpha);
+	    var _glow_strength = glow_alpha / i;
+
+	    draw_set_alpha(_glow_strength * return_alpha);
+
 	    draw_text(60 - i, 25, "THIS IS YOUR NAME.");
 	    draw_text(60 + i, 25, "THIS IS YOUR NAME.");
 	    draw_text(60, 25 - i, "THIS IS YOUR NAME.");
@@ -528,6 +522,8 @@ if (menu == 2)
 	draw_set_alpha(return_alpha);
 	draw_set_color(c_white);
 	draw_text(60, 25, "THIS IS YOUR NAME.");
+
+	draw_set_alpha(1);
 
 
     // --------------------------------------------------
