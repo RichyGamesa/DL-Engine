@@ -58,6 +58,9 @@ if (instance_exists(mainchara)
             _instantiated.portrait_color = portrait_color;
 
             _instantiated.can_move_after = can_move_after;
+			
+			_instantiated.text_echo = text_echo;
+			_instantiated.echo_mode = echo_mode;
 
             mainchara.can_move = false;
             global.dialogue = true;

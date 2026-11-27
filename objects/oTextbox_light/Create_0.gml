@@ -68,3 +68,19 @@ mainchara = instance_find(obj_mainchara, 0);
 global.dialogue = true;
 
 
+
+// Text echo settings
+text_echo = false;
+
+// 0 = Disabled
+// 1 = Typing echoes
+// 2 = Continuous echoes
+echo_mode = 2;
+
+echoes = [];
+echo_timer = 0;
+
+echo_interval = 3;
+echo_duration = 24;
+echo_distance = 14;
+echo_max_alpha = 0.3;

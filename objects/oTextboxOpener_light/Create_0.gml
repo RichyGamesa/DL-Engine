@@ -71,3 +71,10 @@ mainchara = obj_mainchara;
 
 start = false;
 _instantiated = noone;
+
+text_echo = false;
+
+// 0 = Disabled
+// 1 = Typing echoes
+// 2 = Continuous echoes
+echo_mode = 2;

@@ -3,7 +3,7 @@ text[1] = "*  Wait, where is it?"
 
 
 txtb_sounds = snd_txtral;
-
+//needed_sprite = sprite_up
 
 
 speaker_sprite[0] = spr_face_r_nohat_18

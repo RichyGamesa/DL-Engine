@@ -166,6 +166,9 @@ if (skippable)
 	                page++;
 					draw_char = 0;
 					punctuation_timer = 0;
+
+					echoes = [];
+					echo_timer = 0;
             } 
 				else
 				{
@@ -303,6 +306,80 @@ var line_start_x = draw_x+18;
 else
 line_start_x = draw_x+18;
 var max_x = draw_x + width;
+
+// Draw text echoes
+if (text_echo)
+{
+    for (var _e = 0; _e < array_length(echoes); _e++)
+    {
+        var _progress = echoes[_e].timer / echoes[_e].duration;
+
+        var _offset = echo_distance * _progress;
+        var _echo_x = draw_x + _offset;
+        var _echo_y = draw_y + _offset;
+
+        var _echo_alpha = echo_max_alpha * (1 - _progress);
+
+        var _echo_line_x = _echo_x + 18;
+        var _echo_max_x = _echo_x + width;
+
+        var _echo_drawn_chars = 0;
+
+        draw_set_alpha(_echo_alpha);
+
+        for (var _i = 0; _i < array_length(echoes[_e].segments); _i++)
+        {
+            var _segment = echoes[_e].segments[_i];
+            var _segment_text = _segment.text;
+
+            draw_set_color(_segment.color);
+
+            for (var _j = 1; _j <= string_length(_segment_text); _j++)
+            {
+                var _ch = string_char_at(_segment_text, _j);
+                _echo_drawn_chars++;
+
+                if (_ch == "&")
+                {
+                    var _next_char = "";
+
+                    if (_j < string_length(_segment_text))
+                    {
+                        _next_char = string_char_at(_segment_text, _j + 1);
+                    }
+                    else if (_i < array_length(echoes[_e].segments) - 1)
+                    {
+                        _next_char = string_char_at(
+                            echoes[_e].segments[_i + 1].text, 1
+                        );
+                    }
+
+                    if (_next_char == "*")
+                        _echo_x = _echo_line_x - 18;
+                    else
+                        _echo_x = _echo_line_x - 4;
+
+                    _echo_y += line_sep;
+                    continue;
+                }
+
+                var _char_width = string_width(_ch);
+
+                if (_echo_x + _char_width > _echo_max_x)
+                {
+                    _echo_x = _echo_line_x;
+                    _echo_y += line_sep;
+                }
+
+                draw_text(_echo_x, _echo_y, _ch);
+                _echo_x += _char_width;
+            }
+        }
+    }
+
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+}
 
 for (var i = 0; i < array_length(text_segments[page]); i++)
 {

@@ -132,6 +132,129 @@ else
 var line_start_x = draw_x;
 var max_x = draw_x + width;
 
+// --------------------------------------------------
+// DRAW TEXT ECHOES
+// --------------------------------------------------
+
+if (text_echo)
+{
+	// Additional horizontal spacing between characters.
+	// This does not resize the font glyphs themselves.
+	var _character_spacing = 1;
+	
+    for (var _e = 0; _e < array_length(echoes); _e++)
+    {
+        var _progress = echoes[_e].timer / echoes[_e].duration;
+
+        var _offset = echo_distance * _progress;
+
+        var _echo_x = draw_x + _offset;
+        var _echo_y = draw_y + _offset;
+
+        var _echo_line_start_x = _echo_x;
+        var _echo_max_x = _echo_x + width;
+
+        var _echo_alpha = echo_max_alpha * (1 - _progress);
+
+        // Combine this echo's saved text for word wrapping.
+        var _echo_full_text = "";
+
+        for (var _i = 0; _i < array_length(echoes[_e].segments); _i++)
+        {
+            _echo_full_text += echoes[_e].segments[_i].text;
+        }
+
+        var _echo_full_length = string_length(_echo_full_text);
+        var _echo_drawn_chars = 0;
+
+        draw_set_alpha(_echo_alpha);
+
+        for (var _i = 0; _i < array_length(echoes[_e].segments); _i++)
+        {
+            var _segment = echoes[_e].segments[_i];
+            var _segment_text = _segment.text;
+
+            for (var _j = 1; _j <= string_length(_segment_text); _j++)
+            {
+                var _ch = string_char_at(_segment_text, _j);
+
+                _echo_drawn_chars++;
+
+                // Manual line break.
+                if (_ch == "&")
+                {
+                    var _next_char = string_char_at(
+                        _echo_full_text,
+                        _echo_drawn_chars + 1
+                    );
+
+                    if (_next_char == "*")
+                        _echo_x = _echo_line_start_x;
+                    else
+                        _echo_x = _echo_line_start_x + 30;
+
+                    _echo_y += line_sep;
+                    continue;
+                }
+
+                // Character width.
+                var _char_width = string_width(_ch)
+                    + _character_spacing;
+
+                // Word wrapping.
+                if (_ch == " ")
+                {
+                    var _next_word = "";
+                    var _look = _echo_drawn_chars + 1;
+
+                    while (_look <= _echo_full_length)
+                    {
+                        var _next_char = string_char_at(
+                            _echo_full_text,
+                            _look
+                        );
+
+                        if (_next_char == " " || _next_char == "&")
+                            break;
+
+                        _next_word += _next_char;
+                        _look++;
+                    }
+
+                    var _next_word_width = string_width(_next_word)
+                        + string_length(_next_word) * _character_spacing;
+
+                    if (_echo_x + _char_width + _next_word_width > _echo_max_x)
+                    {
+                        _echo_x = _echo_line_start_x;
+                        _echo_y += line_sep;
+                        continue;
+                    }
+                }
+
+                // Long word fallback.
+                if (_echo_x + _char_width > _echo_max_x)
+                {
+                    _echo_x = _echo_line_start_x;
+                    _echo_y += line_sep;
+                }
+
+                // Draw using the Dark World character renderer.
+                scr_draw_darkworld_character_text(
+                    _echo_x,
+                    _echo_y,
+                    _ch,
+                    _segment.color
+                );
+
+                _echo_x += _char_width;
+            }
+        }
+    }
+
+    draw_set_alpha(1);
+    draw_set_color(c_white);
+}
 
 // --------------------------------------------------
 // COMBINE TEXT FOR WORD WRAPPING

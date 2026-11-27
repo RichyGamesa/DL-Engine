@@ -57,6 +57,9 @@ if ((_touching && _player.can_move && _correct_sprite) || start)
             _instantiated.border_color = border_color;
             _instantiated.portrait_color = portrait_color;
             _instantiated.can_move_after = can_move_after;
+			
+			_instantiated.text_echo = text_echo;
+			_instantiated.echo_mode = echo_mode;
 
             _player.can_move = false;
             global.dialogue = true;

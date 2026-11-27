@@ -277,7 +277,6 @@
     {"id":{"name":"oTextbox_black","path":"objects/oTextbox_black/oTextbox_black.yy",},},
     {"id":{"name":"oTextbox_dark","path":"objects/oTextbox_dark/oTextbox_dark.yy",},},
     {"id":{"name":"oTextbox_light","path":"objects/oTextbox_light/oTextbox_light.yy",},},
-    {"id":{"name":"oTextbox_none_2","path":"objects/oTextbox_none_2/oTextbox_none_2.yy",},},
     {"id":{"name":"oTextbox_none","path":"objects/oTextbox_none/oTextbox_none.yy",},},
     {"id":{"name":"oTextbox_shop","path":"objects/oTextbox_shop/oTextbox_shop.yy",},},
     {"id":{"name":"oTextboxOpener_dark","path":"objects/oTextboxOpener_dark/oTextboxOpener_dark.yy",},},

@@ -11,8 +11,8 @@ inventory_space = empty_longness_item
 
 image_xscale = 2;
 image_yscale = 2;
-wall = instance_create_depth(x,y,depth,oWall)
-wall.image_xscale = 0.3;
+wall = instance_create_depth(x-0.5,y+1,depth,oWall)
+wall.image_xscale = 0.5;
 wall.image_yscale = 0.3;
 
 
