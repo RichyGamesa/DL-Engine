@@ -10,7 +10,7 @@ switch (event)
 
         _textbox.txtb_sounds = snd_txtsus;
         _textbox.text[0] = "* KRIS!";
-        _textbox.text[1] = "* Finally!&Geez you sleep like a rock.";
+        _textbox.text[1] = "* Finally!&*Geez you sleep like a rock.";
         _textbox.speaker_sprite[0] = spr_face_s_what;
         _textbox.speaker_sprite[1] = spr_face_s_angy;
 		

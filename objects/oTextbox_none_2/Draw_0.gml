@@ -1,3 +1,4 @@
+//draw event oTextbix_none_2
 var confirm_key = keyboard_check_pressed(global.confirm) or keyboard_check_released(vk_enter) or keyboard_check(global.menu) or keyboard_check(vk_control) ;
 var skip_key =  keyboard_check_pressed(global.cancel) or keyboard_check_pressed(vk_shift) or keyboard_check(global.menu) or keyboard_check(vk_control) ;
  
@@ -87,15 +88,43 @@ if  speaker_sprite[0] != noone{
 }
 
 
-
-//draw the text
-if speaker_sprite[0] == noone{
 var _drawtext = string_copy(text[page], 1, draw_char);
-draw_text_ext((textbox_x - text_x_offset[page]*2 - border) - 46, (textbox_y  - border) - 3, _drawtext, line_sep, line_width)
+
+var _text_x;
+var _text_y;
+var _text_width;
+
+if (speaker_sprite[0] == noone)
+{
+    _text_x = (textbox_x - text_x_offset[page] * 2 - border) - 46;
+    _text_y = (textbox_y - border) - 3;
+    _text_width = line_width;
+}
+else
+{
+    _text_x = (textbox_x - text_x_offset[page] * 2 - border) - 26;
+    _text_y = (textbox_y - border) - 3;
+    _text_width = 187;
 }
 
-else if speaker_sprite[0] != noone{
-var _drawtext = string_copy(text[page], 1, draw_char);
-draw_text_ext((textbox_x - text_x_offset[page]*2 - border) - 26, (textbox_y  - border) - 3, _drawtext, line_sep, 187)
+
+// Draw echoes
+if (text_echo)
+{
+    for (var i = 0; i < array_length(echoes); i++)
+    {
+        var _progress = echoes[i].timer / echoes[i].duration;
+
+        var _echo_x = _text_x + echo_distance * _progress;
+        var _echo_y = _text_y + echo_distance * _progress;
+        var _echo_alpha = echo_max_alpha * (1 - _progress);
+
+        draw_set_alpha(_echo_alpha);
+        draw_text_ext(_echo_x, _echo_y, _drawtext, line_sep, _text_width);
+    }
 }
 
+draw_set_alpha(1);
+
+// Draw main text
+draw_text_ext(_text_x, _text_y, _drawtext, line_sep, _text_width);

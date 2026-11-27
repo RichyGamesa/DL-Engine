@@ -66,3 +66,5 @@ can_move_after = true;
 mainchara = instance_find(obj_mainchara, 0);
 
 global.dialogue = true;
+
+

@@ -11,6 +11,7 @@ if instance_exists(obj_BLACK) != true and event = 1
 
 if instance_exists(oTextbox_none_2) != true and event = 1 {
 instance_create_depth(18,28,-8, oTextbox_none_2)
+oTextbox_none_2.text_echo = true;
 oTextbox_none_2.txtb_sound = snd_txtecho
 oTextbox_none_2.text[0] = "KRIS!"
 oTextbox_none_2.text[1] = "WAKE UP KRIS!!"

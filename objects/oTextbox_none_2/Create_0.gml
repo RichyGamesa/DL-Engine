@@ -1,3 +1,4 @@
+//create event oTextbix_none_2
 textbox_width = 300;
 textbox_height = 107;
 border = 20;
@@ -23,3 +24,13 @@ setup = false;
 
 speaker_sprite[0] = noone;
 
+
+text_echo = false;
+
+echoes = [];
+echo_timer = 0;
+
+echo_interval = 3; // Frames between new echoes
+echo_duration = 24;
+echo_distance = 14;
+echo_max_alpha = 0.3;
