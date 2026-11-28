@@ -9,3 +9,5 @@ damage = 12;
 
 bullet_direction = 0;
 speed = 4;
+
+mainchara = obj_mainchara;

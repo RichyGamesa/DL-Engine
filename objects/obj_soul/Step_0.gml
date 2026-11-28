@@ -38,38 +38,19 @@ if (global.bulletzone)
     }
 }
 
-/// Handle being hit and start invincibility.
-if (hit_by_bullet && invincible_timer <= 0)
+// Handle invincibility frames.
+if (global.InvFrames > 0)
 {
-    invincible_timer = invincible_duration;
-    soul_flash_timer = 0;
-    soul_visible = true;
+    global.InvFrames--;
 
-    // Consume the hit signal.
-    hit_by_bullet = false;
-}
-
-/// Invincibility frames and flashing.
-if (invincible_timer > 0)
-{
-    invincible_timer--;
-
-    // Toggle visibility every few steps.
-    soul_flash_timer++;
-
-    if (soul_flash_timer >= 3)
-    {
-        soul_flash_timer = 0;
-        soul_visible = !soul_visible;
-    }
-
-    image_alpha = soul_visible ? 1 : 0;
+    // Play the SOUL's flashing animation.
+    image_speed = 1;
 }
 else
 {
-    soul_visible = true;
-    image_alpha = 1;
-    soul_flash_timer = 0;
+    // Return to the normal SOUL sprite.
+    image_speed = 0;
+    image_index = 0;
 }
 
 /// SOUL movement during battle.
