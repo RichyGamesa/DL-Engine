@@ -1,12 +1,12 @@
 //obj_kris_target step event
-if (!instance_exists(obj_mainchara))
+if (!instance_exists(mainchara))
 {
     exit;
 }
 
 // Follow Kris.
-x = obj_mainchara.x - 1.2;
-y = obj_mainchara.y - 0.5;
+x = mainchara.x - 1.2;
+y = mainchara.y - 0.5;
 
 if (global.bulletzone == true)
 {
@@ -21,32 +21,37 @@ if (global.bulletzone == true)
     image_xscale = 2;
     image_yscale = 2;
 
-    // Match the heart sprite to Kris's current animation.
-    if (obj_mainchara.sprite_index == KrisD_dark)
-        sprite_index = spr_Kris_heartD;
-    else if (obj_mainchara.sprite_index == KrisR_dark)
-        sprite_index = spr_Kris_heartR;
-    else if (obj_mainchara.sprite_index == KrisU_dark)
-        sprite_index = spr_Kris_heartU;
-    else if (obj_mainchara.sprite_index == KrisL_dark)
-        sprite_index = spr_Kris_heartL;
-    else if (obj_mainchara.sprite_index == spr_kris_dark_slide)
-        sprite_index = spr_kris_heart_slide;
+// Match the target sprite to the main character's current sprite.
 
-    image_index = obj_mainchara.image_index;
+if (mainchara.sprite_index == sprite_down_main)
+    sprite_index = sprite_down_target;
+
+else if (mainchara.sprite_index == sprite_right_main)
+    sprite_index = sprite_right_target;
+
+else if (mainchara.sprite_index == sprite_up_main)
+    sprite_index = sprite_up_target;
+
+else if (mainchara.sprite_index == sprite_left_main)
+    sprite_index = sprite_left_target;
+
+else if (mainchara.sprite_index == sprite_slide_main)
+    sprite_index = sprite_slide_target;
+
+image_index = mainchara.image_index;
 
     // Create the soul if it doesn't already exist.
-    if (!instance_exists(obj_soul) && instance_exists(obj_kris_target))
+    if (!instance_exists(obj_soul))
     {
         instance_create_depth(
-            obj_kris_target.x,
-            obj_kris_target.y,
-            obj_kris_target.depth - 1,
+            x,
+            y,
+            depth - 1,
             obj_soul
         );
     }
 }
-else
+else //if you aren't in a bullet zone
 {
     instance_destroy();
     exit;
@@ -59,3 +64,6 @@ if (global.total_hp <= 0)
     instance_destroy();
     exit;
 }
+
+if hp_start > global.total_hp
+show_bar = true;

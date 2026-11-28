@@ -2,11 +2,27 @@
 x = 0;
 y = 0;
 
-if (instance_exists(obj_mainchara))
+mainchara = obj_mainchara
+
+if (instance_exists(mainchara))
 {
-    x = obj_mainchara.x - 1.2;
-    y = obj_mainchara.y - 0.5;
+    x = mainchara.x - 1.2;
+    y = mainchara.y - 0.5;
 }
+
+// Main character directional sprites
+sprite_down_main = mainchara.sprite_down_dark;
+sprite_right_main = mainchara.sprite_right_dark;
+sprite_up_main = mainchara.sprite_up_dark;
+sprite_left_main = mainchara.sprite_left_dark;
+sprite_slide_main = mainchara.sprite_slide_dark;
+
+// Target directional sprites
+sprite_down_target = spr_Kris_heartD;
+sprite_right_target = spr_Kris_heartR;
+sprite_up_target = spr_Kris_heartU;
+sprite_left_target = spr_Kris_heartL;
+sprite_slide_target = spr_kris_heart_slide;
 
 depth = -9999;
 
@@ -19,38 +35,6 @@ walk_spd = 1.2;
 run_spd = 2.4;
 
 
-/*
-global.memberData = [
-    {
-        name: "Kris",
-        hp_points: global.hp_K,
-        maxHp: global.maxhp_K,
-		face: spr_kris_head,
-        faceSprite: spr_krisb_face,
-        hpBarColor: c_aqua
-    },
-    {
-        name: "Susie",
-        hp_points: global.hp_S,
-        maxHp: global.maxhp_S,
-		face: spr_suzy_head,
-        faceSprite: spr_susieb_face,
-        hpBarColor: c_fuchsia
-    },
-    {
-        name: "Ralsei",
-        hp_points: global.hp_R,
-        maxHp: global.maxhp_R,
-		face: spr_ralsei_head,
-        faceSprite: spr_ralseib_face,
-        hpBarColor: c_lime
-    },
-    {
-        name: "Toriel",
-        hp_points: global.hp_T,
-        maxHp: global.maxhp_T,
-		face: spr_kris_head,
-        faceSprite: spr_torielb_face_shop,
-        hpBarColor: c_orange
-    }
-];
+
+hp_start = global.total_hp;
+show_bar = false;

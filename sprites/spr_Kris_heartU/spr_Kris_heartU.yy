@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"spr_Kris_heartU",
   "bboxMode":0,
-  "bbox_bottom":38,
+  "bbox_bottom":39,
   "bbox_left":0,
   "bbox_right":20,
   "bbox_top":0,
@@ -12,21 +12,21 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"74fa1a6a-d60f-4b45-98d2-479e6c1c8659","name":"74fa1a6a-d60f-4b45-98d2-479e6c1c8659","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"6b0aab17-bc55-4232-8e29-fe10bb35dca1","name":"6b0aab17-bc55-4232-8e29-fe10bb35dca1","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"2e05d983-fa62-4c4e-9e42-b0e9120d636d","name":"2e05d983-fa62-4c4e-9e42-b0e9120d636d","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"98999788-94a2-4ff3-bb9d-bb8d69a4f791","name":"98999788-94a2-4ff3-bb9d-bb8d69a4f791","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"32b05b83-3ef6-4c3a-b86c-a759928cd52c","name":"32b05b83-3ef6-4c3a-b86c-a759928cd52c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":39,
+  "height":40,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"c4cef085-0939-4d2c-8f07-3ddf65de616b","blendMode":0,"displayName":"default","isLocked":false,"name":"c4cef085-0939-4d2c-8f07-3ddf65de616b","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_Kris_heartU",
   "nineSlice":null,
-  "origin":4,
+  "origin":9,
   "parent":{
     "name":"heart",
     "path":"folders/Sprites/Kris/heart.yy",
@@ -72,8 +72,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"74fa1a6a-d60f-4b45-98d2-479e6c1c8659","path":"sprites/spr_Kris_heartU/spr_Kris_heartU.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"0144ff51-202c-4aa4-a9e5-8a1cb06a5d91","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6b0aab17-bc55-4232-8e29-fe10bb35dca1","path":"sprites/spr_Kris_heartU/spr_Kris_heartU.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"d6ae30a1-0752-40e3-a96d-80a042aceccf","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"2e05d983-fa62-4c4e-9e42-b0e9120d636d","path":"sprites/spr_Kris_heartU/spr_Kris_heartU.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"91ec1d38-120c-4767-b7b3-6e4f321ee83b","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
@@ -87,7 +87,7 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":10,
+    "xorigin":9,
     "yorigin":19,
   },
   "swatchColours":null,
