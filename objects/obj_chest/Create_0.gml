@@ -37,3 +37,8 @@ wall_scale_x = 0.5;
 wall_scale_y = 0.3;
 
 wall = instance_create_depth(x + wall_offset_x, y + wall_offset_y, depth, oWall);
+
+text_found = "*You find {CY}"
+text_put = "*You put {CY}"
+
+text_chest_empty = "*There is nothing more than&dust in this chest";

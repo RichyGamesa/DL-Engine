@@ -68,7 +68,7 @@ if (place_meeting(x, y, obj_mainchara)
                     }
 
                     oTextbox_dark.text[0] =
-                        "*You find {CY}" + string(contains) + "{CW}";
+                        string(text_found) + string(contains) + "{CW}";
 
                     // ADD ITEM
                     if (inventory_space > 0)
@@ -87,7 +87,7 @@ if (place_meeting(x, y, obj_mainchara)
                         }
 
                         oTextbox_dark.text[1] =
-                            "*You put {CY}" + string(contains) +
+                           string(text_put) + string(contains) +
                             "{CW} in your " + string(type) + "s";
 
                         global.flag[flag_index] = true;
@@ -108,13 +108,16 @@ if (place_meeting(x, y, obj_mainchara)
                 }
                 else
                 {
+					if text_chest_empty != ""
+					{
                     if (!instance_exists(oTextbox_dark))
                     {
                         instance_create_depth(x, y, -100, oTextbox_dark);
                     }
 
                     oTextbox_dark.text[0] =
-                        "*There is nothing more than&dust in this chest";
+                       string(text_chest_empty);
+					}
                 }
             }
         }

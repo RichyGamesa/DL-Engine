@@ -88,7 +88,7 @@ switch (transition_state)
 	        image_alpha = max(image_alpha - transition_number, 0);
 
 	        // Give control back when the room is almost completely visible.
-	        if (image_alpha <= 0.5 && !freed_mainchara)
+	        if (image_alpha <= 0.35 && !freed_mainchara)
 	        {
 	            var _player = instance_find(obj_mainchara, 0);
 
