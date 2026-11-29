@@ -1,1 +1,0 @@
-text[0] = "Something about this is DARK"
