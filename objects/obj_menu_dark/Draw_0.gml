@@ -19,8 +19,15 @@ if (instance_exists(obj_menu_dark))
     draw_set_font(font);
     draw_set_color(c_white);
 
-    if !selecting_item or (!key_menu and !item_menu and !toss)
+    if !selecting_item and (!key_menu and !item_menu and !toss)
     draw_text(t_x + 520, t_y + 19, "D$ " + string(global.gold));
+	
+	/*
+	show_debug_message("selecting item = " + string(selecting_item))
+	show_debug_message("key_menu = " + string(key_menu))
+	show_debug_message("item_menu = " + string(item_menu))
+	show_debug_message("toss = " + string(toss))
+	*/
 
 
     // Calculate position for Kris's health bar
@@ -275,100 +282,168 @@ if (draw_hp)
 if (item_menu_active) 
 {
         draw_sprite_ext(spr_menu_item, 0, t_x + 60, t_y + 77, 2, 2, 0, c_white, 1);
+		
+		
+		var menu_words_y = 109
+		
+		draw_set_font(font);
+		
+		
+		draw_set_colour(c_white)
+		
+		if item_menu
+		draw_set_colour(#FFA040)
+		
+		if toss or key_menu
+		draw_set_colour(#808080)
+		
+		draw_text(t_x + 180, t_y + menu_words_y, "USE");
+		
+		draw_set_colour(c_white)
+		
+		if toss
+		draw_set_colour(#FFA040)
+		
+		if item_menu or key_menu
+		draw_set_colour(#808080)
+		
+		draw_text(t_x + 300, t_y + menu_words_y, "TOSS");
+		
+		draw_set_colour(c_white)
+		
+		if key_menu
+		draw_set_colour(#FFA040)
+		
+		if item_menu or toss
+		draw_set_colour(#808080)
+		
+		draw_text(t_x + 420, t_y + menu_words_y, "KEY");
+		
+		draw_set_colour(c_white)
 
-        if (selected_other < 2) {
-            // Draw the items
-            for (var i = 0; i < array_length(global.items_dark); i++) 
-			{
-                var item_index = i % max_items_per_row; // Calculate the index of the item within the current row
-                var row_index = floor(i / max_items_per_row); // Calculate the index of the current row
-                var item_x = t_x + 151 + item_index * item_width; // Calculate the x position of the item
-                var item_y = t_y + 151 + row_index * (item_height + item_spacing); // Calculate the y position of the item
+        
+// ==================================================
+// DRAW ITEM LIST
+// ==================================================
 
-                draw_set_font(font);
-				
-				var _disabled = false;
+var _menu_disabled = (
+    !item_menu
+    && !toss
+    && !key_menu
+);
 
-				// Items are disabled in USE, TOSS or KEY mode
-				if (!item_menu && !toss && !key_menu)
-				{
-				    _disabled = true;
-				}
+if (selected_other < 2)
+{
+    // Normal items.
+    for (var i = 0; i < array_length(global.items_dark); i++)
+    {
+        var _item_index = i % max_items_per_row;
+        var _row_index = floor(i / max_items_per_row);
 
-				scr_draw_darkworld_character_text(
-				    item_x - 5,
-				    item_y,
-				    global.items_dark[i],
-				    c_white,
-				    _disabled
-				);
-				
-            }
-			
-			
-        } else {
-            // Draw the items
-            for (var n = 0; n < array_length(global.items_key); n++) {
-                var item_index_key = n % max_items_per_row; // Calculate the index of the item within the current row
-                var row_index_key = floor(n / max_items_per_row); // Calculate the index of the current row
-                var item_x_key = t_x + 151 + item_index_key * item_width; // Calculate the x position of the item
-                var item_y_key = t_y + 151 + row_index_key * (item_height + item_spacing); // Calculate the y position of the item
-                
-				var _disabled = false;
-				
-                if !(global.items_key[n] == "Cell Phone" and global.items_key[n] == "Lancer")
-				{
+        var _item_x = t_x + 151 + _item_index * item_width;
+        var _item_y = t_y + 151 + _row_index * (item_height + item_spacing);
 
-                    _disabled = true; //object that won't do anything
-                }
-                draw_set_font(font);
-                
+        var _item_name = global.items_dark[i];
 
-				if (!item_menu && !toss && !key_menu)
-				{
-				    _disabled = true;
-				}
+        // Normal items are currently considered usable.
+        var _usable = true;
+        var _foreground = c_white;
 
-				scr_draw_darkworld_character_text(
-				    item_x_key - 5,
-				    item_y_key,
-				    global.items_key[n],
-				    c_white,
-				    _disabled
-				);
-            }
-        }
-    
+        if (!_usable)
+            _foreground = #C0C0C0;
 
-    if (key_menu) 
-	{
-        // Check if the selected item is within bounds
-        if (key_selected >= 0 && key_selected < array_length(global.items_key)) {
-            // Display the description of the selected key item
-            scr_key_info(global.items_key[key_selected]);
-            draw_set_font(font);
-            draw_set_color(c_white);
+        scr_draw_darkworld_character_text(
+            _item_x - 5,
+            _item_y,
+            _item_name,
+            _foreground,
+            _foreground,
+            #332033,
+            #332033,
+            _menu_disabled
+        );
+    }
+}
+else
+{
+    // Key items.
+    for (var n = 0; n < array_length(global.items_key); n++)
+    {
+        var _item_index = n % max_items_per_row;
+        var _row_index = floor(n / max_items_per_row);
 
-				scr_draw_instant_darkworld_text(
-				    t_x + 20,
-				    t_y + 10,
-				    global.key_description
-				);
+        var _item_x = t_x + 151 + _item_index * item_width;
+        var _item_y = t_y + 151 + _row_index * (item_height + item_spacing);
 
-            if (array_contains(global.items_key, "Starwalker")) 
-			{
-                draw_sprite(spr_npc_originalstarwalker, 0, t_x + 20, t_y + 31);
-            }
-            if (array_contains(global.items_key, "Rouxls Kaard")) 
-			{
-                draw_sprite_ext(spr_Roulxs, 0, t_x + 445, t_y + 249, 1, 1, 0, c_white, 1);
-            }
-			if array_contains(global.items_key, "object")
-			{
-				draw_sprite_ext(spr_WHO, 0, t_x + 425, t_y + 249, 1, 1., 0, c_white, 1);
-			}
+        var _item_name = global.items_key[n];
+
+        // Get item-specific information.
+        var _info = scr_key_info(_item_name);
+
+        var _foreground = _info.foreground;
+
+        // Unusable items always use the disabled foreground.
+        if (!_info.usable)
+            _foreground = #C0C0C0;
+
+        scr_draw_darkworld_character_text(
+            _item_x - 5,
+            _item_y,
+            _item_name,
+            _foreground,
+            _foreground,
+            #332033,
+            #332033,
+            _menu_disabled
+        );
+    }
+}
+
+
+// ==================================================
+// KEY ITEM DESCRIPTION
+// ==================================================
+
+if (key_menu)
+{
+    if (key_selected >= 0
+        && key_selected < array_length(global.items_key))
+    {
+        var _selected_key = global.items_key[key_selected];
+        var _info = scr_key_info(_selected_key);
+
+        draw_set_font(font);
+        draw_set_color(c_white);
+
+        scr_draw_instant_darkworld_text(
+            t_x + 20,
+            t_y + 10,
+            _info.description
+        );
+    }
+
+    // Draw all owned key-item characters.
+    for (var i = 0; i < array_length(global.items_key); i++)
+    {
+        var _info = scr_key_info(global.items_key[i]);
+
+        if (_info.character_sprite != noone)
+        {
+            draw_sprite_ext(
+                _info.character_sprite,
+                0,
+                t_x + _info.character_x,
+                t_y + _info.character_y,
+                _info.character_scale,
+                _info.character_scale,
+                _info.character_rotation,
+                _info.character_color,
+                _info.character_alpha
+            );
         }
     }
+}
+
 
     if (item_menu || toss) 
 	{

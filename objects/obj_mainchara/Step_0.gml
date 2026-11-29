@@ -306,3 +306,4 @@ else
 */
 
 //show_debug_message("global.cutscene = " + string(global.cutscene));
+//show_debug_message("global.dialogue = " + string(global.dialogue));

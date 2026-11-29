@@ -67,7 +67,7 @@ global.member[3] = false;  //Toriel is in the party
 global.total_hp = global.hp_K;
 global.bulletzone = false;
 
-global.items_dark = ["Spincake", "DD-Burger","DD-Burger","ButJuice","ButJuice","Spaghetti code","Spaghetti code"]
+global.items_dark = ["SpinCake", "DD-Burger","DD-Burger","ButJuice","ButJuice","Spaghetti code","Spaghetti code"]
 global.items_key = ["Cell Phone","Lancer","Rouxls Kaard","Starwalker","TEST","TEST","TEST","TEST"]
 global.key_description = " "; // needs to be empty
 global.item_desc = " "; // needs to be empty

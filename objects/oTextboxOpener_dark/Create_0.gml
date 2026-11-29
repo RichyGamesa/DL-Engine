@@ -56,7 +56,7 @@ skippable = true;
 audio_stop = noone;
 
 depth = -9999;
-global.dialogue = true;
+//global.dialogue = true;
 
 can_move_after = true;
 

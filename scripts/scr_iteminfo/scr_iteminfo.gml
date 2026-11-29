@@ -108,7 +108,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 
 
             var healamount = (global.chapter == 1 ? 80 : 140)
-            if argument0 == stringsetloc("Spincake")
+            if argument0 == stringsetloc("SpinCake")
 			{
             global.item_desc = ("This cake will make your taste buds spin! Heals " + string(healamount) + "HP to the team")
             global.itemtarget = 2 //heals the whole party 

@@ -65,7 +65,7 @@ can_move_after = true;
 // Store the actual player instance, not the object asset.
 mainchara = instance_find(obj_mainchara, 0);
 
-global.dialogue = true;
+//global.dialogue = true;
 
 
 

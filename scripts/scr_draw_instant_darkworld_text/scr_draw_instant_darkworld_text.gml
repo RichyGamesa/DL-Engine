@@ -122,12 +122,15 @@ function scr_draw_instant_darkworld_text(
 
             // DRAW CHARACTER
             scr_draw_darkworld_character_text(
-                _draw_x,
-                _draw_y,
-                _ch,
-                _segment_color,
-                _disabled
-            );
+		    _draw_x,
+		    _draw_y,
+		    _ch,
+		    c_white,        // Foreground top
+		    _segment_color, // Foreground bottom
+		    #21215F,        // Background top
+		    #03037D,        // Background bottom
+		    _disabled
+		);
 
             _draw_x += _char_width;
         }

@@ -6,6 +6,7 @@ if global.darkworld
 else
     menu = obj_Light_menu;
 
+if transition_state <= 1
 if instance_exists(menu)
 {
     if instance_exists(obj_soul)

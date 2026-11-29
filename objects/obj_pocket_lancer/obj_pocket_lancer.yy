@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_Lancer_d",
-    "path":"sprites/spr_Lancer_d/spr_Lancer_d.yy",
+    "name":"spr_lancer_dt",
+    "path":"sprites/spr_lancer_dt/spr_lancer_dt.yy",
   },
   "spriteMaskId":null,
   "visible":true,

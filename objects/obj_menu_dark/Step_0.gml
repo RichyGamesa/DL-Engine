@@ -75,48 +75,47 @@ if (!active && item_menu_active)
         {
             if (selected_other > 0)
             {
-                if (selected_other == 1)
-                {
                     selected_other--;
 
                     if (instance_exists(obj_soul))
-                        scr_menu_soul_position(obj_soul.x - 90, obj_soul.y);
-                }
-                else
-                {
-                    selected_other--;
+                        scr_menu_soul_position(obj_soul.x - 120, obj_soul.y);
+						
+						audio_play_sound(snd_menumove, 10, false);
+               }
+			else
+			{
+			   selected_other = 2;	
+			   
+			    if (instance_exists(obj_soul))
+                        scr_menu_soul_position(x + 403, obj_soul.y);   //163 (start soul x) + 120 + 120 = 403
+						audio_play_sound(snd_menumove, 10, false);
+			}
 
-                    if (instance_exists(obj_soul))
-                        scr_menu_soul_position(obj_soul.x - 110, obj_soul.y);
-                }
             }
-
-            audio_play_sound(snd_menumove, 10, false);
-        }
         else if (keyboard_check_pressed(global.right))
         {
-            if (selected_other < 3)
+            if (selected_other < 2)
             {
-                if (selected_other == 0)
-                {
-                    selected_other++;
+                    selected_other++
 
                     if (instance_exists(obj_soul))
-                        scr_menu_soul_position(obj_soul.x + 90, obj_soul.y);
+                        scr_menu_soul_position(obj_soul.x + 120, obj_soul.y);
+						audio_play_sound(snd_menumove, 10, false);
                 }
-                else
-                {
-                    selected_other++;
+			else
+			{
+			       selected_other = 0
 
                     if (instance_exists(obj_soul))
-                        scr_menu_soul_position(obj_soul.x + 110, obj_soul.y);
-                }
-            }
+                        scr_menu_soul_position(x + 163, obj_soul.y);
+						audio_play_sound(snd_menumove, 10, false);
+			}
 
-            audio_play_sound(snd_menumove, 10, false);
         }
+            
     }
 
+//show_debug_message("selected other = " + string(selected_other))
 
     // --------------------------------------------------
     // Key item navigation
@@ -126,8 +125,8 @@ if (!active && item_menu_active)
     {
         if (keyboard_check_pressed(global.left))
         {
-            if (key_selected > 0)
-            {
+            if (key_selected % max_items_per_row != 0)
+                {
                 key_selected--;
 
                 if (instance_exists(obj_soul))
@@ -141,19 +140,22 @@ if (!active && item_menu_active)
         }
         else if (keyboard_check_pressed(global.right))
         {
-            if (key_selected + 1 < lenght_key)
-            {
-                key_selected++;
+				
+		 if (key_selected % max_items_per_row != max_items_per_row - 1
+             && key_selected < length - 1
+              )
+			   {
+	                key_selected++;
 
-                if (instance_exists(obj_soul))
-                    scr_menu_soul_position(
-                        obj_soul.x + ((item_width + item_spacing) - 5),
-                        obj_soul.y
-                    );
+	                if (instance_exists(obj_soul))
+	                    scr_menu_soul_position(
+	                        obj_soul.x + ((item_width + item_spacing) - 5),
+	                        obj_soul.y
+	                    );
 
-                audio_play_sound(snd_menumove, 10, false);
-            }
-        }
+	                audio_play_sound(snd_menumove, 10, false);
+	           }
+         }
 
         if (keyboard_check_pressed(global.down))
         {
@@ -324,7 +326,7 @@ else if (
 
                 item_menu_active = true;
 
-                scr_menu_soul_position(last_x, y + 133);
+                scr_menu_soul_position(last_x, y + 127);
 
                 keyboard_clear(ord("X"));
                 keyboard_clear(vk_shift);
@@ -521,14 +523,7 @@ if (active)
 if (item_menu_active)
 {
     // Create the SOUL if it does not exist.
-    scr_menu_soul_create(x + 160, y + 125, -99991);
-
-    // Keep the category selection within bounds.
-    if (selected_other > 2)
-    {
-        selected_other = 2;
-        scr_menu_soul_position(350, obj_soul.y);
-    }
+    scr_menu_soul_create(x + 163, y + 127, -99991);
 
 
     // --------------------------------------------------
@@ -537,10 +532,7 @@ if (item_menu_active)
 
     if (selected_other > 1 && !key_menu)
     {
-        if (
-            keyboard_check_pressed(vk_enter)
-            || keyboard_check_pressed(global.confirm)
-        )
+        if (keyboard_check_pressed(vk_enter)|| keyboard_check_pressed(global.confirm))
         {
             keyboard_clear(ord("Z"));
             keyboard_clear(vk_enter);
@@ -564,10 +556,7 @@ if (item_menu_active)
     {
         if (!item_menu && !toss)
         {
-            if (
-                keyboard_check(vk_enter)
-                || keyboard_check(ord("Z"))
-            )
+            if (keyboard_check(vk_enter)|| keyboard_check(ord("Z")))
             {
                 if (selected_other == 0 && length > 0)
                 {
@@ -592,7 +581,7 @@ if (item_menu_active)
 
                     last_x = obj_soul.x;
 
-                    scr_menu_soul_position(x + 110, y + 165);
+                    scr_menu_soul_position(x + 128, y + 167);
 
                     image_index = 4;
                 }
@@ -614,18 +603,7 @@ if (key_menu)
     {
         scr_key_info(global.items_key[key_selected]);
 
-        if (array_contains(global.items_key, "Lancer"))
-        {
-            if (!instance_exists(obj_pocket_lancer))
-            {
-                instance_create_depth(
-                    x + 300,
-                    y + 279,
-                    -10000,
-                    obj_pocket_lancer
-                );
-            }
-        }
+        scr_key_inventory_update();
 
         if (
             keyboard_check(global.confirm)
