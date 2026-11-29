@@ -1,28 +1,94 @@
-//@argument0 Text[0]
-//@argument1 Text[1] if you want it to be just one text write " "
-//@argument2 speaker_sprite[0] if it's just text write noone, otherwise write the sprite
-//@argument3 speaker_sprite[1] write noone even if the argument1 is = to " ", it won't matter just write a sprite.
-function item_textbox(argument0,argument1,argument2,argument3,argument4){
 
-if !instance_exists(oTextbox_dark)
+/// item_textbox(_texts, _speakers, _sound)
+///
+/// _texts: Array of dialogue pages.
+/// _speakers: Array of portrait sprites. Defaults to noone.
+/// _sound: Dialogue sound. Defaults to snd_text.
+
+function item_textbox(_texts, _speakers, _sound)
 {
-instance_create_depth(x,y,-999999,oTextbox_dark)
-}
+    // --------------------------------------------------
+    // DEFAULT ARGUMENTS
+    // --------------------------------------------------
 
-oTextbox_dark.text[0] = argument0
-if argument1 != " "
-{oTextbox_dark.text[1] = argument1}
+    if (argument_count < 2) _speakers = [];
+    if (argument_count < 3) _sound = snd_text;
 
-oTextbox_dark.speaker_sprite[0] = argument2;
+    // --------------------------------------------------
+    // GET OR CREATE TEXTBOX
+    // --------------------------------------------------
 
-if argument1 != " "
-{oTextbox_dark.speaker_sprite[1] = argument3}
+    var _textbox;
 
-oTextbox_dark.txtb_sound = argument4
+    if (instance_exists(oTextbox_dark))
+    {
+        _textbox = instance_find(oTextbox_dark, 0);
+    }
+    else
+    {
+        _textbox = instance_create_depth(x, y, -999999, oTextbox_dark);
+    }
 
-if instance_exists(obj_menu_dark)
-{instance_destroy(obj_menu_dark)}
-if instance_exists(obj_soul)
-{instance_destroy(obj_soul)}
+    // --------------------------------------------------
+    // PREPARE DIALOGUE
+    // --------------------------------------------------
 
+    var _page_count = array_length(_texts);
+
+    if (_page_count <= 0)
+    {
+        _page_count = 1;
+        _texts = [""];
+    }
+
+    _textbox.text = array_create(_page_count, "");
+    _textbox.speaker_sprite = array_create(_page_count, noone);
+
+    for (var _i = 0; _i < _page_count; _i++)
+    {
+        _textbox.text[_i] = _texts[_i];
+
+        if (_i < array_length(_speakers))
+        {
+            _textbox.speaker_sprite[_i] = _speakers[_i];
+        }
+    }
+
+    // --------------------------------------------------
+    // SOUND
+    // --------------------------------------------------
+
+    _textbox.txtb_sounds = _sound;
+
+    // --------------------------------------------------
+    // RESET STATE
+    // --------------------------------------------------
+
+    _textbox.page = 0;
+    _textbox.page_number = _page_count;
+
+    _textbox.draw_char = 0;
+    _textbox.old_draw_char = 0;
+
+    _textbox.punctuation_timer = 0;
+    _textbox.speaker_sprite_index = 0;
+
+    _textbox.echoes = [];
+    _textbox.echo_timer = 0;
+
+    _textbox.setup = false;
+
+    // --------------------------------------------------
+    // CLOSE MENU
+    // --------------------------------------------------
+
+    if (instance_exists(obj_menu_dark))
+    {
+        with (obj_menu_dark) instance_destroy();
+    }
+
+    if (instance_exists(obj_soul))
+    {
+        with (obj_soul) instance_destroy();
+    }
 }

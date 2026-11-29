@@ -221,7 +221,7 @@ global.items_dark = [] //Initialize the varible
 items_dark_list() //Actual list of items (This is the items they START with, not their inventory, never call this script)
 global.items_dark_save  = [ "Glowshard", "Glowshard"] //The extra menu contained in the save star
 items_dark_save_list() //Actual list of items in thesavefiles (This is the items they START with, not their inventory, never call this script)
-global.items_key = ["Cell Phone","Lancer","Roulxs Kaard","Star Walker"]
+global.items_key = ["Cell Phone","Starwalker","Lancer","Rouxls Kaard"]
 global.key_description = " "; // The description of the items (needs to be empty for initialization)
 global.item_desc = " "; // The description of the items (needs to be empty for initialization)
 global.itemtarget = 0; //How many party members it heals (0 is just for initialization)

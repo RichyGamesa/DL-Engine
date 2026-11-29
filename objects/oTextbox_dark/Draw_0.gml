@@ -55,7 +55,12 @@ draw_sprite_ext(
 // SPEAKER PORTRAIT
 // --------------------------------------------------
 
-var _has_portrait = (speaker_sprite[page] != noone);
+var _has_portrait = false;
+
+if (page >= 0 && page < array_length(speaker_sprite))
+{
+    _has_portrait = (speaker_sprite[page] != noone);
+}
 
 if (_has_portrait)
 {

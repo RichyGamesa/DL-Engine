@@ -13,15 +13,15 @@ if _item == "Cell Phone"
 {
   global.key_description = "* It can be used to make calls.";
 }
-if _item == "Star Walker"
+if _item == "Starwalker"
 {
-   global.key_description = "I'm the ORIGINAL                             starwalker";
+   global.key_description = "I'm the ORIGINAL&        (starwalker)";
 }
 if _item == "Lancer"
 {
-   global.key_description = "HO HO HO! Hello clowns!"
+   global.key_description = "Hoho!What a terrific boy's adventure.&Time to kick off my feet and relax..."
 }
-if _item == "Roulxs Kaard"
+if _item == "Rouxls Kaard"
 {
    global.key_description = "WE ARE BACKETH AT OUR OWN CASTLE TOWNETH ONCE MORE."
 }

@@ -7,7 +7,6 @@ if (instance_exists(obj_menu_dark))
     var t_y = camera_get_view_y(view_camera[0]);
 	var font = fnt_dt_mono_text_dark;
 
-    var item_width = (menu_width - 154) / max_items_per_row; // Width of each item
 
     var _y = t_y + 150; // Starting y position for the first item
     var _x = 0; // Starting x position for the first item
@@ -16,10 +15,11 @@ if (instance_exists(obj_menu_dark))
 	if (key_menu or item_menu or toss)
 	draw_sprite(sMenu_dark,8,t_x,t_y -6)
 
+
     draw_set_font(font);
     draw_set_color(c_white);
 
-
+    if !selecting_item or (!key_menu and !item_menu and !toss)
     draw_text(t_x + 520, t_y + 19, "D$ " + string(global.gold));
 
 
@@ -101,10 +101,11 @@ if (instance_exists(obj_menu_dark))
         var _hp = variable_global_get(_member.hpVar);
         var _max_hp = variable_global_get(_member.maxHpVar);
 		
-		show_debug_message(
+		/*show_debug_message(
     _member.name + " HP displayed: "
     + string(_hp) + "/" + string(_max_hp)
-);
+	
+);*/
 
         // Avoid division by zero and keep the bar within its limits.
         var _hp_ratio = 0;
@@ -281,8 +282,8 @@ if (item_menu_active)
 			{
                 var item_index = i % max_items_per_row; // Calculate the index of the item within the current row
                 var row_index = floor(i / max_items_per_row); // Calculate the index of the current row
-                var item_x = t_x + 134 + item_index * item_width; // Calculate the x position of the item
-                var item_y = t_y + 165 + row_index * (item_height + item_spacing); // Calculate the y position of the item
+                var item_x = t_x + 151 + item_index * item_width; // Calculate the x position of the item
+                var item_y = t_y + 151 + row_index * (item_height + item_spacing); // Calculate the y position of the item
 
                 draw_set_font(font);
 				
@@ -310,16 +311,18 @@ if (item_menu_active)
             for (var n = 0; n < array_length(global.items_key); n++) {
                 var item_index_key = n % max_items_per_row; // Calculate the index of the item within the current row
                 var row_index_key = floor(n / max_items_per_row); // Calculate the index of the current row
-                var item_x_key = t_x + 134 + item_index_key * item_width; // Calculate the x position of the item
-                var item_y_key = t_y + 165 + row_index_key * (item_height + item_spacing); // Calculate the y position of the item
+                var item_x_key = t_x + 151 + item_index_key * item_width; // Calculate the x position of the item
+                var item_y_key = t_y + 151 + row_index_key * (item_height + item_spacing); // Calculate the y position of the item
+                
+				var _disabled = false;
+				
+                if !(global.items_key[n] == "Cell Phone" and global.items_key[n] == "Lancer")
+				{
 
-                if (global.items_key[n] == "Cell Phone" || global.items_key[n] == "Lancer") {
-                    draw_set_color(c_white); // Set color to white for items that are interactable
-                } else {
-                    draw_set_color(c_silver); // Objects that don't do anything
+                    _disabled = true; //object that won't do anything
                 }
                 draw_set_font(font);
-                var _disabled = false;
+                
 
 				if (!item_menu && !toss && !key_menu)
 				{
@@ -345,13 +348,18 @@ if (item_menu_active)
             scr_key_info(global.items_key[key_selected]);
             draw_set_font(font);
             draw_set_color(c_white);
-            scr_draw_darkworld_character_text(t_x + 35, t_y + 5, global.key_description, 30, 450, 1, 1, 0);
 
-            if (array_contains(global.items_key, "Star Walker")) 
+				scr_draw_instant_darkworld_text(
+				    t_x + 20,
+				    t_y + 10,
+				    global.key_description
+				);
+
+            if (array_contains(global.items_key, "Starwalker")) 
 			{
                 draw_sprite(spr_npc_originalstarwalker, 0, t_x + 20, t_y + 31);
             }
-            if (array_contains(global.items_key, "Roulxs Kaard")) 
+            if (array_contains(global.items_key, "Rouxls Kaard")) 
 			{
                 draw_sprite_ext(spr_Roulxs, 0, t_x + 445, t_y + 249, 1, 1, 0, c_white, 1);
             }
@@ -371,8 +379,14 @@ if (item_menu_active)
 			{
                 // Display the description of the selected key item
                 scr_iteminfo(global.items_dark[item_selected]);
-                draw_set_font(font);
-                draw_text_ext_transformed(t_x + 35, t_y + 5, global.item_desc, 30, 435, 1, 1, 0);
+
+				draw_set_font(font);
+
+				scr_draw_instant_darkworld_text(
+				    t_x + 20,
+				    t_y + 10,
+				    global.item_desc
+				);
             }
         }
         show_debug_message("item target = " + string(global.itemtarget));
