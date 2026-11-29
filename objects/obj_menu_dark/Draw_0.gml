@@ -5,18 +5,23 @@ if (instance_exists(obj_menu_dark))
 {
     var t_x = camera_get_view_x(view_camera[0]);
     var t_y = camera_get_view_y(view_camera[0]);
+	var font = fnt_dt_mono_text_dark;
 
     var item_width = (menu_width - 154) / max_items_per_row; // Width of each item
 
     var _y = t_y + 150; // Starting y position for the first item
     var _x = 0; // Starting x position for the first item
+	
+	draw_sprite(sMenu_dark,selected_button,t_x,t_y -6)
+	if (key_menu or item_menu or toss)
+	draw_sprite(sMenu_dark,8,t_x,t_y -6)
 
-    draw_set_font(fnt_mainbig);
+    draw_set_font(font);
     draw_set_color(c_white);
 
-    if (image_index < 4) {
-        draw_text_transformed(t_x + 510, t_y + 35, "D$ " + string(global.gold), 1.8, 1.8, 0);
-    }
+
+    draw_text(t_x + 520, t_y + 19, "D$ " + string(global.gold));
+
 
     // Calculate position for Kris's health bar
     var bar_width_K = 80; // Default width for Kris's health bar
@@ -260,7 +265,7 @@ if (draw_hp)
 
     draw_set_alpha(1);
     draw_set_color(c_white);
-    draw_set_font(fnt_mainbig);
+    draw_set_font(font);
 }
 
 
@@ -268,7 +273,7 @@ if (draw_hp)
 //item menu
 if (item_menu_active) 
 {
-        draw_sprite_ext(spr_menu_item, 0, t_x + 86, t_y + 100, 1.7, 1.7, 0, c_white, 1);
+        draw_sprite_ext(spr_menu_item, 0, t_x + 60, t_y + 77, 2, 2, 0, c_white, 1);
 
         if (selected_other < 2) {
             // Draw the items
@@ -279,9 +284,24 @@ if (item_menu_active)
                 var item_x = t_x + 134 + item_index * item_width; // Calculate the x position of the item
                 var item_y = t_y + 165 + row_index * (item_height + item_spacing); // Calculate the y position of the item
 
-                draw_set_color(c_white); // Set color to white for items
-                draw_set_font(fnt_dt_mono);
-                draw_text_transformed(item_x - 5, item_y, global.items_dark[i], 1.2, 1.2, 0);
+                draw_set_font(font);
+				
+				var _disabled = false;
+
+				// Items are disabled in USE, TOSS or KEY mode
+				if (!item_menu && !toss && !key_menu)
+				{
+				    _disabled = true;
+				}
+
+				scr_draw_darkworld_character_text(
+				    item_x - 5,
+				    item_y,
+				    global.items_dark[i],
+				    c_white,
+				    _disabled
+				);
+				
             }
 			
 			
@@ -298,8 +318,21 @@ if (item_menu_active)
                 } else {
                     draw_set_color(c_silver); // Objects that don't do anything
                 }
-                draw_set_font(fnt_dt_mono);
-                draw_text_transformed(item_x_key - 5, item_y_key, global.items_key[n], 1.2, 1.2, 0);
+                draw_set_font(font);
+                var _disabled = false;
+
+				if (!item_menu && !toss && !key_menu)
+				{
+				    _disabled = true;
+				}
+
+				scr_draw_darkworld_character_text(
+				    item_x_key - 5,
+				    item_y_key,
+				    global.items_key[n],
+				    c_white,
+				    _disabled
+				);
             }
         }
     
@@ -310,9 +343,9 @@ if (item_menu_active)
         if (key_selected >= 0 && key_selected < array_length(global.items_key)) {
             // Display the description of the selected key item
             scr_key_info(global.items_key[key_selected]);
-            draw_set_font(fnt_dt_mono_BIG);
+            draw_set_font(font);
             draw_set_color(c_white);
-            draw_text_ext_transformed(t_x + 35, t_y + 20, global.key_description, 30, 450, 1, 1, 0);
+            scr_draw_darkworld_character_text(t_x + 35, t_y + 5, global.key_description, 30, 450, 1, 1, 0);
 
             if (array_contains(global.items_key, "Star Walker")) 
 			{
@@ -320,11 +353,11 @@ if (item_menu_active)
             }
             if (array_contains(global.items_key, "Roulxs Kaard")) 
 			{
-                draw_sprite_ext(spr_Roulxs, 0, t_x + 445, t_y + 249, 1.5, 1.5, 0, c_white, 1);
+                draw_sprite_ext(spr_Roulxs, 0, t_x + 445, t_y + 249, 1, 1, 0, c_white, 1);
             }
 			if array_contains(global.items_key, "object")
 			{
-				draw_sprite_ext(spr_WHO, 0, t_x + 425, t_y + 249, 1.5, 1.5, 0, c_white, 1);
+				draw_sprite_ext(spr_WHO, 0, t_x + 425, t_y + 249, 1, 1., 0, c_white, 1);
 			}
         }
     }
@@ -338,8 +371,8 @@ if (item_menu_active)
 			{
                 // Display the description of the selected key item
                 scr_iteminfo(global.items_dark[item_selected]);
-                draw_set_font(fnt_dt_mono_BIG);
-                draw_text_ext_transformed(t_x + 35, t_y + 20, global.item_desc, 30, 435, 1, 1, 0);
+                draw_set_font(font);
+                draw_text_ext_transformed(t_x + 35, t_y + 5, global.item_desc, 30, 435, 1, 1, 0);
             }
         }
         show_debug_message("item target = " + string(global.itemtarget));
@@ -349,7 +382,7 @@ if (item_menu_active)
 // Info menu
 if (power_menu_active) 
 {
-    draw_sprite_ext(spr_menu_power, 0, t_x + 86, t_y + 100, 1.7, 1.7, 0, c_white, 1);
+    draw_sprite_ext(spr_menu_power, 0, t_x + 86, t_y + 100, 2, 2, 0, c_white, 1);
     var member_name; // Define outside the loop
     var member_index; // Define outside the loop
     var kris_face_x = t_x + 270 - 110; // Corrected variable assignment
@@ -362,14 +395,14 @@ if (power_menu_active)
     if (selecting_magic == true) // Write description of the spell regardless if there are party members or not
     {
         // Draw the spell description
-        draw_set_font(fnt_dt_mono_BIG);
+        draw_set_font(font);
         if (spell_desc != "") 
         {
             draw_text_ext(t_x + 30, t_y + 20, spell_desc, 20, 450);
         }
     }
 
-    draw_set_font(fnt_dt_mono_BIG);
+    draw_set_font(font);
     draw_text_transformed(kris_face_x - 35, kris_face_y + 58,  "Attack:  ", 1.05, 1.05, 0);
     draw_text_transformed(kris_face_x - 35, kris_face_y + 82,  "Defense: ", 1.05, 1.05, 0);
     draw_text_transformed(kris_face_x - 35, kris_face_y + 105, "Magic:   ", 1.05, 1.05, 0);
@@ -382,7 +415,7 @@ if (power_menu_active)
     {
         if (global.num_active_members == 1) 
         {
-            draw_set_font(fnt_dt_mono_BIG);
+            draw_set_font(font);
             draw_text(kris_face_x, kris_face_y - 45, "Kris");
             draw_text(kris_face_x + 130, kris_face_y - 35, "LV " + string(draw_lv) + " - " + string(draw_title));
             draw_text_ext(kris_face_x + 130, kris_face_y - 20, global.member_info, 18, 230);
@@ -593,7 +626,7 @@ if (power_menu_active)
     // Draw Kris stats and spells if Kris is selected
     if (selected_info == 0 && global.num_active_members > 1) 
     {
-        draw_set_font(fnt_dt_mono_BIG);
+        draw_set_font(font);
 		draw_text(kris_face_x + 35, power_face_y - 45, "Kris");  //draw the name
 		draw_text(kris_face_x + 180, kris_face_y - 35, "LV " + string(draw_lv) + " - " + string(draw_title));
         draw_text_ext(kris_face_x + 180, kris_face_y - 20, global.member_info, 18, 230);
@@ -658,7 +691,7 @@ if (power_menu_active)
 //Equip menu
 if (equip_menu_active)
 {
- draw_sprite_ext(spr_menu_weapons, 0, t_x + 86, t_y + 100, 1.7, 1.7, 0, c_white, 1);
+ draw_sprite_ext(spr_menu_weapons, 0, t_x + 86, t_y + 100, 2, 2, 0, c_white, 1);
   var member_name; // Define outside the loop
     var member_index; // Define outside the loop
     var kris_face_x = t_x + 270 - 110; // Corrected variable assignment
@@ -668,7 +701,7 @@ if (equip_menu_active)
 	
 	
 	
-	  draw_set_font(fnt_dt_mono_BIG);
+	  draw_set_font(font);
     draw_text_transformed(kris_face_x - 35, kris_face_y + 58,  "Attack:  ", 1.05, 1.05, 0);
     draw_text_transformed(kris_face_x - 35, kris_face_y + 82,  "Defense: ", 1.05, 1.05, 0);
     draw_text_transformed(kris_face_x - 35, kris_face_y + 105, "Magic:   ", 1.05, 1.05, 0);
@@ -682,7 +715,7 @@ if (equip_menu_active)
     {
         if (global.num_active_members == 1) 
         {
-            draw_set_font(fnt_dt_mono_BIG);
+            draw_set_font(font);
             draw_text(kris_face_x, kris_face_y - 45, "Kris");
 			
             draw_sprite_ext(simbol_atk, 0, kris_face_x + 133, kris_face_y - 45, 1.9, 1.9, 0, c_white, 1);
@@ -1325,7 +1358,7 @@ if (equip_menu_active)
             
 		if (selected_member_equip == 0 && global.num_active_members > 1) 
     {
-        draw_set_font(fnt_dt_mono_BIG);
+        draw_set_font(font);
 		draw_text(kris_face_x + 35, power_face_y - 45, "Kris");  //draw the name			
        
 	          draw_sprite_ext(spr_simbol_sword, 0, kris_face_x + 183, kris_face_y - 45, 1.9, 1.9, 0, c_white, 1);
@@ -1593,7 +1626,7 @@ if (equip_menu_active)
 
 	
 // Draw list
-draw_set_font(fnt_dt_mono_BIG);
+draw_set_font(font);
 if (surface_exists(viewport_surface)) 
 {
     // Set the surface as the target for drawing
@@ -1730,7 +1763,7 @@ draw_surface(viewport_surface, view_x, view_y);
 //Option menu
 if options_menu_active == true
 {
-  draw_sprite_ext(spr_menu_settings, 0, t_x + 86, t_y + 100, 1.7, 1.7, 0, c_white, 1);
+  draw_sprite_ext(spr_menu_settings, 0, t_x + 86, t_y + 100, 2, 2, 0, c_white, 1);
   
   draw_set_font(fnt_dt_mono)
   if !controls

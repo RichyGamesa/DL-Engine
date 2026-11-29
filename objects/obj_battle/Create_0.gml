@@ -8,6 +8,7 @@ x = t_x-50
 y = t_y
 music = Deltarune_ch3_battle_theme;
 
+font = fnt_dt_mono_text_dark
 
 if instance_exists(obj_fake_kris)
 {obj_fake_kris.cutscene = true}

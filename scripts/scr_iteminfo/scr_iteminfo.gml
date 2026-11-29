@@ -521,7 +521,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
             
 			if argument0 == stringsetloc("DogDollar")
 			{
-            global.item_desc = stringsetloc("A dollar with a certain dog on it. Its global.value decreases each Chapter.")
+            global.item_desc = stringsetloc("A dollar with a certain dog on it. Its value decreases each Chapter.")
             global.itemtarget = 0
             global.value = floor((200 / global.chapter))
 			amessage2temp = "Fake money?"

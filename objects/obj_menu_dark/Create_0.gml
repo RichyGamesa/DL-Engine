@@ -11,7 +11,7 @@ selected_button = 0;
 selected_other = 0;
 button_count = 4; // Assuming there are four buttons (ITEMS, EQUIP, POWER, OPTIONS)
 active = true
-image_alpha = 0;
+
 depth = -9999; 
 
 draw_hp = false;

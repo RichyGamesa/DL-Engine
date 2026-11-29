@@ -22,8 +22,12 @@ if active == true
 	{
         if selected_button != 0
 		{
-            selected_button = (selected_button - 1 + button_count) % button_count;
+            selected_button -= 1;
         }
+		else
+		{
+		    selected_button = 3;
+		}
         audio_play_sound(snd_menumove,10,false);
         if image_index != 0 
 		{
@@ -33,13 +37,13 @@ if active == true
 	{
         if selected_button != 3
 		{
-            selected_button = (selected_button + 1) % button_count;
+            selected_button += 1;
         }
-        audio_play_sound(snd_menumove,10,false);
-        if image_index != 3
+		else
 		{
-            image_index = image_index + 1;
-        }
+			selected_button = 0;
+		}
+        audio_play_sound(snd_menumove,10,false);
     }
 }
 
@@ -234,7 +238,9 @@ if keyboard_check(vk_shift) or keyboard_check(global.cancel)
                 equip_menu_active = false;
                 power_menu_active = false;
                 options_menu_active = false;
+				if instance_exists(obj_soul)
                 instance_destroy(obj_soul);
+				selected_button -= 4;
 				keyboard_clear(ord("X"))
 		        keyboard_clear(vk_shift)
         
@@ -266,6 +272,7 @@ if keyboard_check(vk_shift) or keyboard_check(global.cancel)
 	 
 	    power_menu_active = false;
 		active = true;
+		selected_button -= 4;
 		if instance_exists(obj_soul)
 		{
 		  instance_destroy(obj_soul)	
@@ -300,6 +307,7 @@ if keyboard_check(vk_shift) or keyboard_check(global.cancel)
         selecting_person = false;
         equip_menu_active = false;
 		active = true;
+		selected_button -= 4;
 		if instance_exists(obj_soul)
 		{
 		  instance_destroy(obj_soul)	
@@ -349,6 +357,7 @@ if keyboard_check(vk_shift) or keyboard_check(global.cancel)
 	  	options_menu_active = false
 		active = true
 		option_selected = 0;
+		selected_button -= 4;
 		if instance_exists(obj_soul)
 		{
 		  instance_destroy(obj_soul)	
@@ -407,6 +416,8 @@ if active == true
                     keyboard_clear(vk_enter);
                     break;
             }
+			
+			selected_button += 4;
         }
     }
 }
@@ -416,7 +427,7 @@ if item_menu_active == true
 {
     if instance_exists(obj_soul) == false
 	{
-        instance_create_depth(x + 160, y + 133, -99991, obj_soul);
+        instance_create_depth(x + 160, y + 125, -99991, obj_soul);
     }
     if selected_other > 2 
 	{

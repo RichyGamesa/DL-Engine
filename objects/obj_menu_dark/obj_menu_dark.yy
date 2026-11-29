@@ -34,10 +34,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"sMenu_dark",
-    "path":"sprites/sMenu_dark/sMenu_dark.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

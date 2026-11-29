@@ -4,7 +4,7 @@
 draw_self();
 
 // Set the font for the TP text
-draw_set_font(fnt_dt_mono_BIG);
+draw_set_font(font);
 draw_set_color(c_white)
 if (global.tp >= 100) {
     draw_set_color(c_orange);
@@ -202,7 +202,7 @@ if itemlist
 	else 
 	if selecting_person_item == true
 	{
-	draw_set_font(fnt_dt_mono_BIG)
+	draw_set_font(font)
 	
 	if global.num_active_members == 1
 	{
