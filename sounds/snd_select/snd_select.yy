@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_select",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"hud",
+    "path":"folders/Sounds/hud.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

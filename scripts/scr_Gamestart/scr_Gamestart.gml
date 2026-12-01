@@ -257,3 +257,26 @@ global.tp = 0;
 
 scr_memb();
 
+global.PlayerName = "Kris";
+global.PlayerLV = 1;
+global.playerTime = 0;
+
+global.PlayerZone = " "
+global.PlayerRoom = " "
+global.hours = 0;
+global.minutes = 0
+global.seconds = 0
+global.PlayerTime = string( date_get_hour( date_current_datetime()))
+
+global.PlayerLastName = global.PlayerName
+global.PlayerLastLv = global.PlayerLV
+global.PlayerLastTime = global.PlayerTime	
+	
+global.PlayerLastZone = global.PlayerZone
+global.PlayerLastRoom = global.PlayerRoom
+
+
+global.checkpoint_pending = false;
+global.checkpoint_x = 0;
+global.checkpoint_y = 0;
+global.checkpoint_move = true;

@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.696032,
+  "duration":1.6960317,
   "exportDir":"",
   "name":"snd_queen_laugh_0_bc",
   "parent":{

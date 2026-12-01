@@ -1,53 +1,72 @@
+
+/// scr_save_checkpoint()
+
 function scr_save_checkpoint()
 {
-    // Remove the previous checkpoint.
-    if (file_exists("checkpoint"))
+    // ==================================================
+    // FILE
+    // ==================================================
+
+    var _file = "checkpoint";
+
+    if (file_exists(_file))
     {
-        file_delete("checkpoint");
+        file_delete(_file);
     }
 
-    var _checkpoint_x = obj_mainchara.x;
-    var _checkpoint_y = obj_mainchara.y;
-    var _checkpoint_room = room;
+    ini_open(_file);
 
-    ini_open("checkpoint");
+    // ==================================================
+    // PLAYER POSITION
+    // ==================================================
 
-    // Player position and room.
-    ini_write_real("Checkpoint", "x", _checkpoint_x);
-    ini_write_real("Checkpoint", "y", _checkpoint_y);
-    ini_write_real("Checkpoint", "room", _checkpoint_room);
-    ini_write_real("Checkpoint", "move", obj_mainchara.can_move);
+    ini_write_real("Checkpoint", "X", obj_mainchara.x);
+    ini_write_real("Checkpoint", "Y", obj_mainchara.y);
+    ini_write_real("Checkpoint", "Room", room);
+    ini_write_real("Checkpoint", "Move", obj_mainchara.can_move);
 
-    // Active party.
+    // ==================================================
+    // PARTY MEMBERS
+    // ==================================================
+
     var _party_count = array_length(global.party_order);
 
-    ini_write_real("Checkpoint", "party_count", _party_count);
+    ini_write_real("Party", "Count", _party_count);
 
     for (var i = 0; i < _party_count; i++)
     {
         var _character = global.party_order[i];
-        var _member = scr_get_member_data(_character);
 
-        // Save the party order by name.
-        ini_write_string("Party", "member_" + string(i), _character);
+        ini_write_string("Party", "Member_" + string(i), _character);
 
-        // Save this member's HP.
-        if (!is_undefined(_member))
+        // Kris.
+        if (_character == "Kris")
         {
-            ini_write_real(
-                "Party",
-                _character + "_hp",
-                variable_global_get(_member.hpVar)
-            );
+            ini_write_real("Party", "HP_K", global.hp_K);
+            ini_write_real("Party", "MaxHP_K", global.maxhp_K);
+        }
 
-            ini_write_real(
-                "Party",
-                _character + "_maxhp",
-                variable_global_get(_member.maxHpVar)
-            );
+        // Susie.
+        else if (_character == "Susie")
+        {
+            ini_write_real("Party", "HP_S", global.hp_S);
+            ini_write_real("Party", "MaxHP_S", global.maxhp_S);
+        }
+
+        // Ralsei.
+        else if (_character == "Ralsei")
+        {
+            ini_write_real("Party", "HP_R", global.hp_R);
+            ini_write_real("Party", "MaxHP_R", global.maxhp_R);
+        }
+
+        // Toriel.
+        else if (_character == "Toriel")
+        {
+            ini_write_real("Party", "HP_T", global.hp_T);
+            ini_write_real("Party", "MaxHP_T", global.maxhp_T);
         }
     }
 
-    // Close the checkpoint file.
     ini_close();
 }

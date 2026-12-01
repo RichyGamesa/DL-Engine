@@ -1,6 +1,6 @@
 {
   "$GMFont":"",
-  "%Name":"_name",
+  "%Name":"font_name",
   "AntiAlias":0,
   "applyKerning":0,
   "ascender":34,
@@ -117,7 +117,7 @@
   "last":0,
   "lineHeight":45,
   "maintainGms1Font":false,
-  "name":"_name",
+  "name":"font_name",
   "parent":{
     "name":"Fonts",
     "path":"folders/Fonts.yy",

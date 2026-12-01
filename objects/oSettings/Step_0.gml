@@ -153,3 +153,48 @@ if room != rm_chapters
 {
 scr_spell_map()
 }
+
+// ==================================================
+// PLAY TIME
+// ==================================================
+
+if (room != rm_death && room != rm_chapters && room != rm_naming)
+{
+    seconds++;
+
+    if (seconds >= fps)
+    {
+        global.seconds++;
+        seconds = 0;
+    }
+
+    // Minutes.
+    if (global.seconds >= 60)
+    {
+        global.seconds = 0;
+        global.minutes++;
+    }
+
+    // Hours.
+    if (global.minutes >= 60)
+    {
+        global.minutes = 0;
+        global.hours++;
+    }
+
+    // Update displayed play time.
+    if (global.hours > 0)
+    {
+        global.PlayerTime =
+            string(global.hours) + ":" +
+            string_format(global.minutes, 2, 0) + ":" +
+            string_format(global.seconds, 2, 0);
+    }
+    else
+    {
+        global.PlayerTime =
+            string(global.minutes) + ":" +
+            string_format(global.seconds, 2, 0);
+    }
+}
+

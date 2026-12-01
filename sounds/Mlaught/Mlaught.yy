@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"Mlaught",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"Intro noises",
+    "path":"folders/Sounds/Intro noises.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

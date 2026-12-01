@@ -1,80 +1,101 @@
+
+/// scr_load_checkpoint()
+
 function scr_load_checkpoint()
 {
+    // ==================================================
+    // FILE
+    // ==================================================
+
     if (!file_exists("checkpoint"))
+    {
         return -1;
+    }
 
     ini_open("checkpoint");
 
-    // Restore player position and movement.
-    global.checkpoint_x = ini_read_real("Checkpoint", "x", 0);
-    global.checkpoint_y = ini_read_real("Checkpoint", "y", 0);
-    var _room = ini_read_real("Checkpoint", "room", room);
-    global.checkpoint_move = ini_read_real("Checkpoint", "move", true);
+    // ==================================================
+    // PLAYER POSITION
+    // ==================================================
 
-    // Mark checkpoint position as waiting to be applied.
+    global.checkpoint_x = ini_read_real("Checkpoint", "X", 0);
+    global.checkpoint_y = ini_read_real("Checkpoint", "Y", 0);
+
+    var _room = ini_read_real("Checkpoint", "Room", room);
+
+    global.checkpoint_move = ini_read_real("Checkpoint", "Move", true);
+
+    // Position must be applied after room transition.
     global.checkpoint_pending = true;
 
-    // Restore party order.
-    var _party_count = ini_read_real("Checkpoint", "party_count", 1);
+    // ==================================================
+    // PARTY MEMBERS
+    // ==================================================
 
-    global.party_order = [];
+    var _party_count = ini_read_real("Party", "Count", 1);
+
+    global.party_order = array_create(_party_count);
 
     for (var i = 0; i < _party_count; i++)
     {
-        var _character = ini_read_string(
+        global.party_order[i] = ini_read_string(
             "Party",
-            "member_" + string(i),
+            "Member_" + string(i),
             ""
         );
-
-        if (_character != "")
-        {
-            array_push(global.party_order, _character);
-        }
     }
 
     global.num_active_members = array_length(global.party_order);
 
-    // Restore HP for saved party members.
-    for (var i = 0; i < array_length(global.party_order); i++)
-    {
-        var _character = global.party_order[i];
-        var _member = scr_get_member_data(_character);
+    // ==================================================
+    // RESTORE HP
+    // ==================================================
 
-        if (!is_undefined(_member))
-        {
-            var _hp = ini_read_real(
-                "Party",
-                _character + "_hp",
-                variable_global_get(_member.hpVar)
-            );
+    global.hp_K = ini_read_real("Party", "HP_K", global.hp_K);
+    global.maxhp_K = ini_read_real("Party", "MaxHP_K", global.maxhp_K);
 
-            var _max_hp = ini_read_real(
-                "Party",
-                _character + "_maxhp",
-                variable_global_get(_member.maxHpVar)
-            );
+    global.hp_S = ini_read_real("Party", "HP_S", global.hp_S);
+    global.maxhp_S = ini_read_real("Party", "MaxHP_S", global.maxhp_S);
 
-            variable_global_set(_member.hpVar, _hp);
-            variable_global_set(_member.maxHpVar, _max_hp);
-        }
-    }
+    global.hp_R = ini_read_real("Party", "HP_R", global.hp_R);
+    global.maxhp_R = ini_read_real("Party", "MaxHP_R", global.maxhp_R);
+
+    global.hp_T = ini_read_real("Party", "HP_T", global.hp_T);
+    global.maxhp_T = ini_read_real("Party", "MaxHP_T", global.maxhp_T);
 
     ini_close();
 
-    // Update total HP.
+    // ==================================================
+    // TOTAL HP
+    // ==================================================
+
     global.total_hp = 0;
 
     for (var i = 0; i < array_length(global.party_order); i++)
     {
-        var _member = scr_get_member_data(global.party_order[i]);
-
-        if (!is_undefined(_member))
+        switch (global.party_order[i])
         {
-            global.total_hp += variable_global_get(_member.hpVar);
+            case "Kris":
+                global.total_hp += global.hp_K;
+            break;
+
+            case "Susie":
+                global.total_hp += global.hp_S;
+            break;
+
+            case "Ralsei":
+                global.total_hp += global.hp_R;
+            break;
+
+            case "Toriel":
+                global.total_hp += global.hp_T;
+            break;
         }
     }
 
-    // Return the room for the transition.
+    // ==================================================
+    // RETURN ROOM
+    // ==================================================
+
     return _room;
 }

@@ -10,3 +10,6 @@ var _window_x = (display_get_width() - window_get_width()) / 2;
 var _window_y = (display_get_height() - window_get_height()) / 2;
 
 window_set_position(_window_x, _window_y);
+
+
+seconds = 0
