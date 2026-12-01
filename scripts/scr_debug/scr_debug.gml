@@ -3,14 +3,14 @@ if (!variable_global_exists("fake")) {
 }
 
 if (global.fake) {
-    /* if (keyboard_check_direct(ord("S"))) {
-        game_save("Debug_file")
+     if (keyboard_check_direct(ord("S"))) {
+        SAVE()
     }
 
     if (keyboard_check_direct(ord("L"))) {
-        game_load("Debug_file")
+        LOAD()
     }
-    */
+    
 
     if (keyboard_check_direct(ord("R"))) {
         game_restart();

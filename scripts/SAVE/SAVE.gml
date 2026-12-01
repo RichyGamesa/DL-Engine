@@ -66,6 +66,7 @@ function SAVE()
 
     ini_write_real("Time", "Seconds", global.seconds);
     ini_write_real("Time", "Minutes", global.minutes);
+	ini_write_real("Time", "Hours", global.hours);
     ini_write_string("Time", "PlayerTime", global.PlayerTime);
 
     // ==================================================

@@ -259,13 +259,13 @@ scr_memb();
 
 global.PlayerName = "Kris";
 global.PlayerLV = 1;
-global.playerTime = 0;
+global.playerTime = "00:00:00";
 
-global.PlayerZone = " "
+global.PlayerZone = "---"
 global.PlayerRoom = " "
-global.hours = 0;
-global.minutes = 0
-global.seconds = 0
+global.hours = 00;
+global.minutes = 00;
+global.seconds = 00;
 global.PlayerTime = string( date_get_hour( date_current_datetime()))
 
 global.PlayerLastName = global.PlayerName

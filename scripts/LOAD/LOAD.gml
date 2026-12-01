@@ -65,14 +65,15 @@ function LOAD()
     global.light_vessel_name = ini_read_string("Player", "LightVesselName", global.light_vessel_name);
 
     global.PlayerLV = ini_read_real("Player", "LV", global.PlayerLV);
-    global.playerTime = ini_read_real("Player", "Time", global.playerTime);
+    global.playerTime = ini_read_real("Player", "Time", "00:00:00");
 
     // ==================================================
     // TIME
     // ==================================================
 
-    global.seconds = ini_read_real("Time", "Seconds", global.seconds);
-    global.minutes = ini_read_real("Time", "Minutes", global.minutes);
+    global.seconds = ini_read_real("Time", "Seconds", 00);
+    global.minutes = ini_read_real("Time", "Minutes", 00);
+	global.hours = ini_read_real("Time", "Hours", 00);
     global.PlayerTime = ini_read_string("Time", "PlayerTime", global.PlayerTime);
 
     // ==================================================

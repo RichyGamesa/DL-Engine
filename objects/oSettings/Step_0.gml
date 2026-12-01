@@ -181,20 +181,30 @@ if (room != rm_death && room != rm_chapters && room != rm_naming)
         global.minutes = 0;
         global.hours++;
     }
-
+    
+	
+	var hours = global.hours;
+	var minutes = global.minutes
+	var sec = global.seconds
+	
     // Update displayed play time.
-    if (global.hours > 0)
-    {
-        global.PlayerTime =
-            string(global.hours) + ":" +
-            string_format(global.minutes, 2, 0) + ":" +
-            string_format(global.seconds, 2, 0);
-    }
-    else
-    {
-        global.PlayerTime =
-            string(global.minutes) + ":" +
-            string_format(global.seconds, 2, 0);
-    }
+	
+	if (global.seconds < 10)
+	{
+	sec = "0" + string(global.seconds)
+	}
+	
+	if (global.minutes < 10)
+	{
+	minutes = "0" + string(global.minutes)
+	}
+	
+    if (global.hours < 10)
+	{
+	hours = "0" + string(global.hours)
+	}
+	
+	
+	global.PlayerTime = string(hours) + ":" + string(minutes) + ":" + string(sec);
 }
 
