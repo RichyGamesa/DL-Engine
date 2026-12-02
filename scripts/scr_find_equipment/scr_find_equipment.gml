@@ -1,37 +1,15 @@
+/// scr_find_equipment(_member_name)
 
-function scr_find_equipment(argument0){
-
-var name = argument0
-
-switch (name)
+function scr_find_equipment(_member_name)
 {
-case "Kris":
+    var _member_data = scr_get_member_data(_member_name);
 
-weapon =  global.weapon[0]
-armor_I = global.armor_1[0]
-armor_II = global.armor_2[0]
-break
+    if (is_undefined(_member_data))
+        return;
 
-case "Susie":
+    var _index = _member_data.equipIndex;
 
-weapon =  global.weapon[1]
-armor_I = global.armor_1[1]
-armor_II = global.armor_2[1]
-break
-
-case "Ralsei":
-
-weapon =  global.weapon[2]
-armor_I = global.armor_1[2]
-armor_II = global.armor_2[2]
-break
-
-case "Toriel":
-
-weapon =  global.weapon[3]
-armor_I = global.armor_1[3]
-armor_II = global.armor_2[3]
-break
-
-}
+    weapon = global.weapon[_index];
+    armor_I = global.armor_1[_index];
+    armor_II = global.armor_2[_index];
 }

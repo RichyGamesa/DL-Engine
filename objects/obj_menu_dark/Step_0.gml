@@ -944,6 +944,7 @@ if (toss)
 }
 
 
+
 // ==================================================
 // 10. EQUIP MENU
 // ==================================================
@@ -953,7 +954,13 @@ if (equip_menu_active)
     var _soul_x = x + 270 - 150;
     var _soul_y = y + 276 - 5 - 102;
 
-    scr_find_equipment(global.party_order[selected_member_equip]);
+    // Get the currently selected party member.
+    var _member_name = global.party_order[selected_member_equip];
+    var _member_data = scr_get_member_data(_member_name);
+    var _member_index = _member_data.equipIndex;
+
+    // Update the equipment displayed for this character.
+    scr_find_equipment(_member_name);
 
 
     // --------------------------------------------------
@@ -969,13 +976,11 @@ if (equip_menu_active)
         else if (global.num_active_members == 2)
         {
             distance_soul = 55;
-
             scr_menu_soul_create(_soul_x, _soul_y - 20, -999999);
         }
         else if (global.num_active_members == 3)
         {
             distance_soul = 45;
-
             scr_menu_soul_create(_soul_x, _soul_y - 20, -999999);
         }
     }
@@ -983,7 +988,9 @@ if (equip_menu_active)
 
     // Only one party member means there is no selection to make.
     if (global.num_active_members == 1)
+    {
         selected_member_equip = 0;
+    }
 
 
     // --------------------------------------------------
@@ -1028,8 +1035,7 @@ if (equip_menu_active)
 
         if (keyboard_check(ord("Z")) || keyboard_check(vk_enter))
         {
-            scr_findmember(global.party_order[selected_member_equip]);
-
+            // The selected character is already determined by party_order.
             selecting_person = false;
             selecting_bars = true;
 
@@ -1051,24 +1057,9 @@ if (equip_menu_active)
 
     else if (selecting_bars)
     {
-        if (selected_bar == 0)
-        {
-            line_1 = true;
-            line_2 = false;
-            line_3 = false;
-        }
-        else if (selected_bar == 1)
-        {
-            line_1 = false;
-            line_2 = true;
-            line_3 = false;
-        }
-        else if (selected_bar == 2)
-        {
-            line_1 = false;
-            line_2 = false;
-            line_3 = true;
-        }
+        line_1 = (selected_bar == 0);
+        line_2 = (selected_bar == 1);
+        line_3 = (selected_bar == 2);
 
         if (keyboard_check(global.up))
         {
@@ -1078,7 +1069,10 @@ if (equip_menu_active)
             {
                 selected_bar--;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y - 25);
+                scr_menu_soul_position(
+                    obj_soul.x,
+                    obj_soul.y - 25
+                );
             }
 
             scr_sound_play(snd_menumove);
@@ -1092,7 +1086,10 @@ if (equip_menu_active)
             {
                 selected_bar++;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y + 25);
+                scr_menu_soul_position(
+                    obj_soul.x,
+                    obj_soul.y + 25
+                );
             }
 
             scr_sound_play(snd_menumove);
@@ -1104,7 +1101,7 @@ if (equip_menu_active)
 
             selecting_bars = false;
 
-            if (line_1)
+            if (selected_bar == 0)
             {
                 scroll_y = 0;
                 weapon_selected = 0;
@@ -1131,46 +1128,37 @@ if (equip_menu_active)
 
     else if (selecting_weapon)
     {
-        var _max_scroll_y = max(
-            0,
-            array_length(global.weapons) * item_height - view_height
-        );
+        var _weapon_count = array_length(global.weapons);
 
-        if (weapon_selected >= 0 && weapon_selected < array_length(global.weapons))
+        // Update information for the currently highlighted weapon.
+        if (weapon_selected >= 0 && weapon_selected < _weapon_count)
         {
-            show_debug_message(
-                "Selected weapon = " + string(global.weapons[weapon_selected])
-            );
-
             scr_weaponinfo(global.weapons[weapon_selected]);
         }
 
+        // Navigation.
         if (keyboard_check(global.up))
         {
             if (weapon_selected > 0)
             {
                 weapon_selected--;
 
-                scroll_y = max(scroll_y - item_height, 0);
-
                 keyboard_clear(global.up);
-
                 scr_sound_play(snd_menumove);
             }
         }
         else if (keyboard_check(global.down))
         {
-            if (weapon_selected < array_length(global.weapons) - 1)
+            if (weapon_selected < _weapon_count - 1)
             {
                 weapon_selected++;
 
-                scroll_y = min(scroll_y + item_height, _max_scroll_y);
-
                 keyboard_clear(global.down);
-
                 scr_sound_play(snd_menumove);
             }
         }
+
+        scr_equip_update_scroll(weapon_selected, _weapon_count);
 
 
         // --------------------------------------------------
@@ -1181,15 +1169,17 @@ if (equip_menu_active)
         {
             amessagetemp_alpha = 1;
 
-            // Kris.
-            if (equipping_kris)
+            if (weapon_selected >= 0 && weapon_selected < _weapon_count)
             {
-                if (weaponchar1temp)
+                // Check whether this weapon can be used by this character.
+                if (global.weapon_characters[_member_index])
                 {
-                    global.weapons[weapon_selected] = global.weapon[0];
-                    global.weapon[0] = weaponnametemp;
+                    // Swap the selected weapon with the equipped one.
+                    global.weapons[weapon_selected] = global.weapon[_member_index];
+                    global.weapon[_member_index] = weaponnametemp;
 
-                    scr_equip_weapon();
+                    // Apply the new weapon's stats.
+                    scr_equip_weapon(_member_name);
 
                     weapon_selected = 0;
 
@@ -1199,103 +1189,36 @@ if (equip_menu_active)
                     scr_menu_soul_position(x + 326, last_y);
 
                     if (!audio_is_playing(snd_heavyswing))
+                    {
                         audio_play_sound(snd_heavyswing, 2, false);
+                    }
                 }
                 else
                 {
                     if (!audio_is_playing(snd_cantselect))
+                    {
                         audio_play_sound(snd_cantselect, 2, false);
+                    }
                 }
             }
 
-            // Susie.
-            if (equipping_susie)
+            // Preserve the character reaction messages.
+            switch (_member_name)
             {
-                if (weaponchar2temp)
-                {
-                    global.weapons[weapon_selected] = global.weapon[1];
-                    global.weapon[1] = weaponnametemp;
+                case "Susie":
+                    acomment = true;
+                    lastamessage2temp = amessage2temp;
+                break;
 
-                    scr_equip_weapon();
+                case "Ralsei":
+                    acomment = true;
+                    lastamessage3temp = amessage3temp;
+                break;
 
-                    weapon_selected = 0;
-
-                    selecting_weapon = false;
-                    selecting_bars = true;
-
-                    scr_menu_soul_position(x + 326, last_y);
-
-                    if (!audio_is_playing(snd_heavyswing))
-                        audio_play_sound(snd_heavyswing, 2, false);
-                }
-                else
-                {
-                    if (!audio_is_playing(snd_cantselect))
-                        audio_play_sound(snd_cantselect, 2, false);
-                }
-
-                acomment = true;
-                lastamessage2temp = amessage2temp;
-            }
-
-            // Ralsei.
-            if (equipping_ralsei)
-            {
-                if (weaponchar3temp)
-                {
-                    global.weapons[weapon_selected] = global.weapon[2];
-                    global.weapon[2] = weaponnametemp;
-
-                    scr_equip_weapon();
-
-                    weapon_selected = 0;
-
-                    selecting_weapon = false;
-                    selecting_bars = true;
-
-                    scr_menu_soul_position(x + 326, last_y);
-
-                    if (!audio_is_playing(snd_heavyswing))
-                        audio_play_sound(snd_heavyswing, 2, false);
-                }
-                else
-                {
-                    if (!audio_is_playing(snd_cantselect))
-                        audio_play_sound(snd_cantselect, 2, false);
-                }
-
-                acomment = true;
-                lastamessage3temp = amessage3temp;
-            }
-
-            // Toriel.
-            if (equipping_toriel)
-            {
-                if (weaponchar5temp)
-                {
-                    global.weapons[weapon_selected] = global.weapon[3];
-                    global.weapon[3] = weaponnametemp;
-
-                    scr_equip_weapon();
-
-                    weapon_selected = 0;
-
-                    selecting_weapon = false;
-                    selecting_bars = true;
-
-                    scr_menu_soul_position(x + 326, last_y);
-
-                    if (!audio_is_playing(snd_heavyswing))
-                        audio_play_sound(snd_heavyswing, 2, false);
-                }
-                else
-                {
-                    if (!audio_is_playing(snd_cantselect))
-                        audio_play_sound(snd_cantselect, 2, false);
-                }
-
-                acomment = true;
-                lastamessage5temp = amessage5temp;
+                case "Toriel":
+                    acomment = true;
+                    lastamessage5temp = amessage5temp;
+                break;
             }
 
             keyboard_clear(ord("Z"));
@@ -1310,38 +1233,37 @@ if (equip_menu_active)
 
     else if (selecting_armor)
     {
-        var _max_scroll_y = max(
-            0,
-            array_length(global.armors) * item_height - view_height
-        );
+        var _armor_count = array_length(global.armors);
 
-        if (armor_selected >= 0 && armor_selected < array_length(global.armors))
+        // Update information for the currently highlighted armor.
+        if (armor_selected >= 0 && armor_selected < _armor_count)
         {
             scr_armorinfo(global.armors[armor_selected]);
         }
 
+        // Navigation.
         if (keyboard_check(global.up))
         {
             if (armor_selected > 0)
             {
                 armor_selected--;
 
-                scroll_y = max(scroll_y - item_height, 0);
-
                 keyboard_clear(global.up);
+                scr_sound_play(snd_menumove);
             }
         }
         else if (keyboard_check(global.down))
         {
-            if (armor_selected < array_length(global.armors) - 1)
+            if (armor_selected < _armor_count - 1)
             {
                 armor_selected++;
 
-                scroll_y = min(scroll_y + item_height, _max_scroll_y);
-
                 keyboard_clear(global.down);
+                scr_sound_play(snd_menumove);
             }
         }
+
+        scr_equip_update_scroll(armor_selected, _armor_count);
 
 
         // --------------------------------------------------
@@ -1352,28 +1274,27 @@ if (equip_menu_active)
         {
             amessagetemp_alpha = 1;
 
-            // Kris.
-            if (equipping_kris)
+            if (armor_selected >= 0 && armor_selected < _armor_count)
             {
-                if (armorchar1temp)
+                // Check whether this armor can be used by this character.
+                if (global.armor_characters[_member_index])
                 {
-                    if (line_2)
-                    {
-                        global.armors[armor_selected] = global.armor_1[0];
-                        global.armor_1[0] = armornametemp;
+                    // The selected bar determines which armor slot is used.
+                    equipping_armor_slot = selected_bar;
 
-                        equipping_armor_slot = 1;
+                    if (equipping_armor_slot == 1)
+                    {
+                        global.armors[armor_selected] = global.armor_1[_member_index];
+                        global.armor_1[_member_index] = armornametemp;
+                    }
+                    else if (equipping_armor_slot == 2)
+                    {
+                        global.armors[armor_selected] = global.armor_2[_member_index];
+                        global.armor_2[_member_index] = armornametemp;
                     }
 
-                    if (line_3)
-                    {
-                        global.armors[armor_selected] = global.armor_2[0];
-                        global.armor_2[0] = armornametemp;
-
-                        equipping_armor_slot = 2;
-                    }
-
-                    scr_equip_armor();
+                    // Apply the new armor's stats.
+                    scr_equip_armor(_member_name, equipping_armor_slot);
 
                     armor_selected = 0;
 
@@ -1383,147 +1304,33 @@ if (equip_menu_active)
                     scr_menu_soul_position(x + 326, last_y);
 
                     if (!audio_is_playing(snd_heavyswing))
+                    {
                         audio_play_sound(snd_heavyswing, 2, false);
-                }
-                else
-                {
-                    scr_sound_play(snd_cantselect);
-                }
-            }
-
-            // Susie.
-            if (equipping_susie)
-            {
-                if (armorchar2temp)
-                {
-                    if (line_2)
-                    {
-                        global.armors[armor_selected] = global.armor_1[1];
-                        global.armor_1[1] = armornametemp;
-
-                        equipping_armor_slot = 1;
                     }
-
-                    if (line_3)
-                    {
-                        global.armors[armor_selected] = global.armor_2[1];
-                        global.armor_2[1] = armornametemp;
-
-                        equipping_armor_slot = 2;
-                    }
-
-                    scr_equip_armor();
-
-                    armor_selected = 0;
-
-                    selecting_armor = false;
-                    selecting_bars = true;
-
-                    scr_menu_soul_position(x + 326, last_y);
-
-                    if (!audio_is_playing(snd_heavyswing))
-                        audio_play_sound(snd_heavyswing, 2, false);
-                }
-                else
-                {
-                    scr_sound_play(snd_cantselect);
-                }
-
-                acomment = true;
-                lastamessage2temp = amessage2temp;
-            }
-
-            // Ralsei.
-            if (equipping_ralsei)
-            {
-                if (armorchar3temp)
-                {
-                    if (line_2)
-                    {
-                        global.armors[armor_selected] = global.armor_1[2];
-                        global.armor_1[2] = armornametemp;
-
-                        equipping_armor_slot = 1;
-                    }
-
-                    if (line_3)
-                    {
-                        global.armors[armor_selected] = global.armor_2[2];
-                        global.armor_2[2] = armornametemp;
-
-                        equipping_armor_slot = 2;
-                    }
-
-                    scr_equip_armor();
-
-                    armor_selected = 0;
-
-                    selecting_armor = false;
-                    selecting_bars = true;
-
-                    scr_menu_soul_position(x + 326, last_y);
-
-                    if (!audio_is_playing(snd_heavyswing))
-                        audio_play_sound(snd_heavyswing, 2, false);
                 }
                 else
                 {
                     if (!audio_is_playing(snd_cantselect))
+                    {
                         audio_play_sound(snd_cantselect, 2, false);
+                    }
                 }
-
-                acomment = true;
-                lastamessage3temp = amessage3temp;
             }
 
-            // Toriel.
-            if (equipping_toriel)
-            {
-                if (armorchar5temp)
-                {
-                    if (line_2)
-                    {
-                        global.armors[armor_selected] = global.armor_1[3];
-                        global.armor_1[3] = armornametemp;
+            // Store the reaction for the currently selected member.
+			var _reaction_text = variable_instance_get(id, _member_data.reactionVar);
 
-                        equipping_armor_slot = 1;
-                    }
+			_member_data.reaction = _reaction_text;
+			reaction_member_index = selected_member_equip;
 
-                    if (line_3)
-                    {
-                        global.armors[armor_selected] = global.armor_2[3];
-                        global.armor_2[3] = armornametemp;
-
-                        equipping_armor_slot = 2;
-                    }
-
-                    scr_equip_armor();
-
-                    armor_selected = 0;
-
-                    selecting_armor = false;
-                    selecting_bars = true;
-
-                    scr_menu_soul_position(x + 326, last_y);
-
-                    if (!audio_is_playing(snd_heavyswing))
-                        audio_play_sound(snd_heavyswing, 2, false);
-                }
-                else
-                {
-                    if (!audio_is_playing(snd_cantselect))
-                        audio_play_sound(snd_cantselect, 2, false);
-                }
-
-                acomment = true;
-                lastamessage5temp = amessage5temp;
-            }
+			acomment = (_reaction_text != "");
 
             keyboard_clear(ord("Z"));
             keyboard_clear(vk_enter);
         }
     }
 }
+
 
 
 // ==================================================

@@ -1,6 +1,11 @@
 function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
 {
-    weaponchar4temp = false
+	amessage1temp = "";
+    weaponchar1temp = false; // Kris
+	weaponchar2temp = false; // Susie
+	weaponchar3temp = false; // Ralsei
+	weaponchar4temp = false; // Noelle
+	weaponchar5temp = false; // Toriel
     weaponnametemp = stringsetloc(" ")
     switch argument0
     {
@@ -22,7 +27,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
              global.weaponabilitytemp = " "
             global.weaponabilityicontemp = spr_symbol_mini_empty;
             global.weaponicontemp = spr_symbol_mini_empty;
@@ -45,7 +50,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = true
             weaponchar2temp = false
             weaponchar3temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_sword
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -68,7 +73,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = false
             weaponchar2temp = false
             weaponchar3temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_axe
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -91,7 +96,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = false
             weaponchar2temp = false
             weaponchar3temp = true
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_scarf
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -138,7 +143,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = true
             weaponchar2temp = false
             weaponchar3temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_sword
             global.weaponabilityicontemp = spr_symbol_mini_buff
              global.weaponabilitytemp = stringsetloc("Spookiness UP")
@@ -161,7 +166,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = false
             weaponchar2temp = true
             weaponchar3temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_axe
             global.weaponabilityicontemp = spr_symbol_mini_buff
              global.weaponabilitytemp = stringsetloc("Guts Up")
@@ -184,7 +189,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = false
             weaponchar2temp = true
             weaponchar3temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_axe
             global.weaponabilityicontemp = spr_symbol_mini_down
              global.weaponabilitytemp = stringsetloc("Buster TP DOWN")
@@ -207,7 +212,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = true
             weaponchar2temp = false
             weaponchar3temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_sword
             global.weaponabilityicontemp = spr_symbol_mini_buff
              global.weaponabilitytemp = stringsetloc("Money Earned UP")
@@ -230,7 +235,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = false
             weaponchar2temp = false
             weaponchar3temp = true
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_scarf
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -253,7 +258,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = false
             weaponchar2temp = false
             weaponchar3temp = true
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_scarf
             global.weaponabilityicontemp = spr_symbol_mini_buff
              global.weaponabilitytemp = stringsetloc("Fluffiness UP")
@@ -276,7 +281,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar1temp = true
             weaponchar2temp = false
             weaponchar3temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_sword
             global.weaponabilityicontemp = spr_symbol_mini_debuff
              global.weaponabilitytemp = stringsetloc("Trance")
@@ -300,7 +305,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = true
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_ring
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -324,7 +329,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = true
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_ring
             global.weaponabilityicontemp = spr_symbol_mini_ring
              global.weaponabilitytemp = stringsetloc("Trance")
@@ -348,7 +353,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_sword
             global.weaponabilityicontemp = spr_symbol_mini_buff
              global.weaponabilitytemp = stringsetloc("Defense")
@@ -372,7 +377,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = true
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_scarf
             global.weaponabilityicontemp = spr_symbol_mini_smiley
              global.weaponabilitytemp = stringsetloc("Smiley")
@@ -396,7 +401,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_sword
             global.weaponabilityicontemp = spr_symbol_mini_evil
              global.weaponabilitytemp = stringsetloc("Annoying")
@@ -420,7 +425,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = true
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_axe
             global.weaponabilityicontemp = spr_symbol_mini_evil
              global.weaponabilitytemp = stringsetloc("BadIdea")
@@ -444,7 +449,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = true
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_scarf
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -468,7 +473,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = true
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_scarf
             global.weaponabilityicontemp = spr_symbol_mini_buff
              global.weaponabilitytemp = stringsetloc("Prickly")
@@ -492,7 +497,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_sword
             global.weaponabilityicontemp = spr_symbol_mini_down
              global.weaponabilitytemp = stringsetloc("Failure")
@@ -516,7 +521,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = true
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_scarf
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -540,7 +545,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = true
-			weaponchara5temp = false
+			weaponchar5temp = false
             global.weaponicontemp = spr_symbol_mini_ring
             global.weaponabilityicontemp = spr_symbol_mini_empty
              global.weaponabilitytemp = " "
@@ -564,7 +569,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = true
+			weaponchar5temp = true
              global.weaponabilitytemp = " "
             global.weaponabilityicontemp = spr_symbol_mini_empty
             global.weaponicontemp = spr_symbol_mini_book
@@ -588,7 +593,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
              global.weaponabilitytemp = " "
             global.weaponabilityicontemp = spr_symbol_mini_empty
             global.weaponicontemp = spr_symbol_mini_sword
@@ -612,13 +617,21 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             weaponchar2temp = false //if susie can equip
             weaponchar3temp = false //If ralsei can equip
             weaponchar4temp = false //if noelle can equip
-			weaponchara5temp = false //If toriel can equip
+			weaponchar5temp = false //If toriel can equip
             global.weaponabilitytemp = "Creepyness"//The name of the ability, if it gives you one
             global.weaponabilityicontemp = spr_symbol_mini_evil //The symbol of the weapon ability, so the little simbol near the ability
             global.weaponicontemp = spr_symbol_mini_sword //The icon next to the weapon name, Sword for kris, Axe for susie, scarf for ralsei, ring for noelle...
             global.value = 0 //The global.value for selling it to shops
             break
     }
+	
+	
+	global.weapon_characters = [
+    weaponchar1temp,
+    weaponchar2temp,
+    weaponchar3temp,
+    weaponchar5temp
+];
 
 }
 
