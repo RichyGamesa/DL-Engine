@@ -2,43 +2,13 @@
 
 function scr_equip_draw_descriptions(_camera_x, _camera_y)
 {
-    if (selecting_weapon)
-    {
-        scr_weaponinfo(global.weapons[weapon_selected]);
-
-        draw_text_ext_transformed(
-            _camera_x + 35,
-            _camera_y + 20,
-            global.weapondesctemp,
-            30,
-            435,
-            1,
-            1,
-            0
-        );
-    }
-    else if (selecting_armor)
-    {
-        scr_armorinfo(global.armors[armor_selected]);
-
-        draw_text_ext_transformed(
-            _camera_x + 35,
-            _camera_y + 20,
-            global.armordesctemp,
-            30,
-            435,
-            1,
-            1,
-            0
-        );
-    }
-    else if (line_1 && !selecting_person)
+    if (line_1 && selecting_bars)
     {
         scr_weaponinfo(weapon);
 
         draw_text_ext_transformed(
             _camera_x + 35,
-            _camera_y + 20,
+            _camera_y + 15,
             global.weapondesctemp,
             30,
             435,
@@ -53,7 +23,7 @@ function scr_equip_draw_descriptions(_camera_x, _camera_y)
 
         draw_text_ext_transformed(
             _camera_x + 35,
-            _camera_y + 20,
+            _camera_y + 15,
             global.armordesctemp,
             30,
             435,
@@ -68,7 +38,7 @@ function scr_equip_draw_descriptions(_camera_x, _camera_y)
 
         draw_text_ext_transformed(
             _camera_x + 35,
-            _camera_y + 20,
+            _camera_y + 15,
             global.armordesctemp,
             30,
             435,

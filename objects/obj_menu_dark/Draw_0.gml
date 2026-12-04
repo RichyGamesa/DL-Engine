@@ -465,6 +465,7 @@ if (key_menu)
 if (equip_menu_active)
 {
     // Menu background.
+	/*
     draw_sprite_ext(
         spr_menu_weapons,
         0,
@@ -475,7 +476,7 @@ if (equip_menu_active)
         0,
         c_white,
         1
-    );
+    );**/
 
     // Stat labels.
     scr_equip_draw_stat_labels(t_x, t_y, font);

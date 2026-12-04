@@ -336,38 +336,6 @@ else if (
 
 
     // --------------------------------------------------
-    // Power submenu
-    // --------------------------------------------------
-
-    if (power_menu_active)
-    {
-        if (!selecting_magic)
-        {
-            power_menu_active = false;
-            active = true;
-
-            selected_button -= 4;
-
-            scr_menu_soul_destroy();
-
-            keyboard_clear(ord("X"));
-            keyboard_clear(vk_shift);
-        }
-        else
-        {
-            scr_menu_soul_position(last_x, y + 150);
-
-            image_index = 2;
-            selected_power = -999;
-            selecting_magic = false;
-
-            keyboard_clear(ord("X"));
-            keyboard_clear(vk_shift);
-        }
-    }
-
-
-    // --------------------------------------------------
     // Equip submenu
     // --------------------------------------------------
 
@@ -405,6 +373,38 @@ else if (
             selecting_weapon = false;
             selecting_armor = false;
             selecting_bars = true;
+
+            keyboard_clear(ord("X"));
+            keyboard_clear(vk_shift);
+        }
+    }
+	
+	
+	// --------------------------------------------------
+    // Power submenu
+    // --------------------------------------------------
+
+    if (power_menu_active)
+    {
+        if (!selecting_magic)
+        {
+            power_menu_active = false;
+            active = true;
+
+            selected_button -= 4;
+
+            scr_menu_soul_destroy();
+
+            keyboard_clear(ord("X"));
+            keyboard_clear(vk_shift);
+        }
+        else
+        {
+            scr_menu_soul_position(last_x, y + 150);
+
+            image_index = 2;
+            selected_power = -999;
+            selecting_magic = false;
 
             keyboard_clear(ord("X"));
             keyboard_clear(vk_shift);
@@ -955,12 +955,34 @@ if (equip_menu_active)
     var _soul_y = y + 276 - 5 - 102;
 
     // Get the currently selected party member.
-    var _member_name = global.party_order[selected_member_equip];
-    var _member_data = scr_get_member_data(_member_name);
-    var _member_index = _member_data.equipIndex;
+	if (
+	    selected_member_equip < 0
+	    || selected_member_equip >= array_length(global.party_order)
+	)
+	{
+	    selected_member_equip = 0;
+	}
 
-    // Update the equipment displayed for this character.
-    scr_find_equipment(_member_name);
+	var _member_name = global.party_order[selected_member_equip];
+	var _member_data = scr_get_member_data(_member_name);
+
+	// Validate member data.
+	if (is_undefined(_member_data))
+	    exit;
+
+	// Validate equipment index.
+	if (!variable_struct_exists(_member_data, "equipIndex"))
+	{
+	    show_debug_message(
+	        "ERROR: Missing equipIndex for member: " + string(_member_name)
+	    );
+	    exit;
+	}
+
+	var _member_index = _member_data.equipIndex;
+
+	// Update the equipment displayed for this character.
+	scr_find_equipment(_member_name);
 
 
     // --------------------------------------------------

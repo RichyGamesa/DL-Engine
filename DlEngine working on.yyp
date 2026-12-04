@@ -101,6 +101,8 @@
     {"$GMFolder":"","%Name":"Hud","folderPath":"folders/Sprites/Hud.yy","name":"Hud","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"menu_dark","folderPath":"folders/Sprites/Hud/menu_dark.yy","name":"menu_dark","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"simbols","folderPath":"folders/Sprites/Hud/menu_dark/simbols.yy","name":"simbols","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"armors","folderPath":"folders/Sprites/Hud/menu_dark/simbols/armors.yy","name":"armors","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"weapons","folderPath":"folders/Sprites/Hud/menu_dark/simbols/weapons.yy","name":"weapons","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"spr_chapterIcon","folderPath":"folders/Sprites/Hud/spr_chapterIcon.yy","name":"spr_chapterIcon","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"spr_ui_star","folderPath":"folders/Sprites/Hud/spr_ui_star.yy","name":"spr_ui_star","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Kris","folderPath":"folders/Sprites/Kris.yy","name":"Kris","resourceType":"GMFolder","resourceVersion":"2.0",},

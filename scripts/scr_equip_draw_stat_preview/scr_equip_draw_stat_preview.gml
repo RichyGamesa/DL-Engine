@@ -86,25 +86,25 @@ function scr_equip_draw_stat_preview(_stats, _x, _y)
 	{
 	    draw_set_color(c_white);
 
-	    draw_text_transformed(_x, _y + 58, string(_base_atk), 1.05, 1.05, 0);
-	    draw_text_transformed(_x, _y + 82, string(_base_df), 1.05, 1.05, 0);
-	    draw_text_transformed(_x, _y + 105, string(_base_mag), 1.05, 1.05, 0);
+	    draw_text_transformed(_x, _y + 65, string(_base_atk), 1, 1, 0);
+	    draw_text_transformed(_x, _y + 92, string(_base_df), 1, 1, 0);
+	    draw_text_transformed(_x, _y + 119.5, string(_base_mag), 1, 1, 0);
 	}
 	else if (!_can_equip)
 	{
 	    // Incompatible equipment: show current stats only.
 	    draw_set_color(c_white);
 
-	    draw_text_transformed(_x, _y + 58, string(_base_atk), 1.05, 1.05, 0);
-	    draw_text_transformed(_x, _y + 82, string(_base_df), 1.05, 1.05, 0);
-	    draw_text_transformed(_x, _y + 105, string(_base_mag), 1.05, 1.05, 0);
+	    draw_text_transformed(_x, _y + 65, string(_base_atk), 1, 1, 0);
+	    draw_text_transformed(_x, _y + 92, string(_base_df), 1, 1, 0);
+	    draw_text_transformed(_x, _y + 119.5, string(_base_mag), 1, 1, 0);
 	}
 	else
 	{
 	    // Compatible equipment: show preview and difference.
-	    scr_equip_draw_stat_comparison(_x, _y + 58, _base_atk, _preview_atk, true);
-	    scr_equip_draw_stat_comparison(_x, _y + 82, _base_df, _preview_df, true);
-	    scr_equip_draw_stat_comparison(_x, _y + 105, _base_mag, _preview_mag, true);
+	    scr_equip_draw_stat_comparison(_x, _y + 65, _base_atk, _preview_atk, true);
+	    scr_equip_draw_stat_comparison(_x, _y + 92, _base_df, _preview_df, true);
+	    scr_equip_draw_stat_comparison(_x, _y + 119.5, _base_mag, _preview_mag, true);
 	}
 
 	draw_set_color(c_white);

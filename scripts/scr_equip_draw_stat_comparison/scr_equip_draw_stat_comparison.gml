@@ -12,8 +12,8 @@ function scr_equip_draw_stat_comparison(_x, _y, _current, _preview, _can_equip)
             _x,
             _y,
             string(_current),
-            1.05,
-            1.05,
+            1,
+            1,
             0
         );
 
@@ -45,8 +45,8 @@ function scr_equip_draw_stat_comparison(_x, _y, _current, _preview, _can_equip)
         _x,
         _y,
         _display_text,
-        1.05,
-        1.05,
+        1,
+        1,
         0
     );
 

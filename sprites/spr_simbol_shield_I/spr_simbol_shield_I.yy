@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"simbols",
-    "path":"folders/Sprites/Hud/menu_dark/simbols.yy",
+    "name":"armors",
+    "path":"folders/Sprites/Hud/menu_dark/simbols/armors.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

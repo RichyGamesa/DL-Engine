@@ -123,8 +123,8 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
                 0,
                 0,
                 _item_y,
-                1.5,
-                1.5,
+                2,
+                2,
                 0,
                 _item_color,
                 1
@@ -138,9 +138,9 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
                 global.armoricontemp,
                 0,
                 0,
-                _item_y,
-                1.5,
-                1.5,
+                _item_y+5,
+                2,
+                2,
                 0,
                 _item_color,
                 1
@@ -153,10 +153,10 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
             draw_sprite_ext(
                 _weapon_icon,
                 0,
-                0,
-                _item_y - 3,
-                1.9,
-                1.9,
+                1,
+                _item_y +6,
+                2,
+                2,
                 0,
                 _item_color,
                 1
@@ -168,7 +168,7 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
         // DRAW ITEM NAME
         // --------------------------------------------------
 
-        draw_text(20, _item_y, _item_name);
+        draw_text(21, _item_y+2, _item_name);
     }
 
 

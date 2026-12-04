@@ -4,8 +4,8 @@ function scr_equip_draw_members(_camera_x, _camera_y, _font)
 {
     var _party_count = array_length(global.party_order);
 
-    var _face_x = _camera_x + ((_party_count <= 1) ? 160 : 110);
-    var _face_y = _camera_y + 169;
+    var _face_x = _camera_x + ((_party_count <= 1) ? 145 : 90);
+    var _face_y = _camera_y + 165;
 
     var _stats_x = _face_x + ((_party_count <= 1) ? 85 : 135);
 
@@ -41,16 +41,13 @@ function scr_equip_draw_members(_camera_x, _camera_y, _font)
 
         // Portrait position.
         var _portrait_x;
+		_portrait_x = _face_x;
 
-        if (_member_name == "Kris")
-        {
-            _portrait_x = _face_x;
-        }
-        else if (_party_count == 2)
+        if (_party_count == 2)
         {
             _portrait_x = _camera_x + 165;
         }
-        else
+        else if (_party_count > 2)
         {
             _portrait_x = _camera_x + 100 + i * 50;
         }
@@ -73,47 +70,34 @@ function scr_equip_draw_members(_camera_x, _camera_y, _font)
         );
 
         // Only draw the detailed stats for the selected character.
-        if (i == selected_member_equip)
-        {
-            var _stats = scr_equip_get_member_stats(_member_name);
+		if (i == selected_member_equip)
+		{
+		    var _stats = scr_equip_get_member_stats(_member_name);
 
-            if (is_undefined(_stats))
-                continue;
+		    if (is_undefined(_stats))
+		        continue;
 
-            draw_set_color(c_white);
+		    draw_set_color(c_white);
 
-            // Character name.
-            draw_text(_face_x + 35, _face_y - 45, _member_name);
+		    // Character name.
+		    draw_text(_face_x - 10, _face_y - 58, _member_name);
 
-            // Attack icon.
-            draw_sprite_ext(
-                _stats.attackIcon,
-                0,
-                _face_x + 183,
-                _face_y - 45,
-                1.9,
-                1.9,
-                0,
-                c_white,
-                1
-            );
+		    // Equipment and abilities.
+		    scr_equip_draw_equipment(
+		        _face_x,
+		        _face_y,
+		        _font,
+		        _camera_x,
+		        _camera_y
+		    );
 
-            // Equipment and abilities.
-            scr_equip_draw_equipment(
-                _face_x,
-                _face_y,
-                _font,
-                _camera_x,
-                _camera_y
-            );
-
-            // Stats.
-            scr_equip_draw_stat_preview(
-                _stats,
-                _stats_x,
-                _face_y
-            );
-        }
+		    // Stats.
+		    scr_equip_draw_stat_preview(
+		        _stats,
+		        _stats_x,
+		        _face_y
+		    );
+		}
     }
 
     draw_set_color(c_white);
