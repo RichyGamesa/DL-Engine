@@ -145,35 +145,33 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
 	    );
 
 	    if (!_weapon_active)
-	        _weapon_color = c_gray;
+	        _weapon_color = #404040;
 
 	    draw_sprite_ext(
 	        _weapon_icon,
 	        0,
-	        _x - 4,
-	        _y + 133,
+	        _x - 71,
+	        _y + 154,
 	        2, 2, 0,
-	        _weapon_active ? c_orange : c_gray,
+	        _weapon_active ? c_orange : #404040,
 	        1
 	    );
 
 	    draw_set_color(_weapon_color);
 
 	    draw_text_transformed(
-	        _x + 15,
-	        _y + 129,
+	        _x - 45,
+	        _y + 146,
 	        (_weapon_ability == " " || _weapon_ability == "")
 	            ? stringsetloc("(No ability.)")
 	            : _weapon_ability,
-	        1.15, 1.15, 0
+	        1, 1, 0
 	    );
 
 	    draw_set_color(c_white);
 
 	    // Weapon description.
 	    if (_weapon_selected || (line_1 && !selecting_person))
-	    {
-	        if (!_weapon_selected || _weapon_can_equip)
         {
             draw_text_ext_transformed(
                 _camera_x + 35,
@@ -183,7 +181,6 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
                 435,
                 1, 1, 0
             );
-        }
 	    }
 
 
@@ -223,27 +220,27 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
 	        );
 
 	        if (!_armor1_active)
-	            _armor1_color = c_gray;
+	            _armor1_color = #404040;
 
 	        draw_sprite_ext(
 	            _armor1_icon,
 	            0,
-	            _x - 4,
+	            _x - 71,
 	            _y + 150,
-	            1.9, 1.9, 0,
-	            _armor1_active ? c_orange : c_gray,
+	            2, 2, 0,
+	            _armor1_active ? c_orange : #404040,
 	            1
 	        );
 
 	        draw_set_color(_armor1_color);
 
 	        draw_text_transformed(
-	            _x + 15,
+	            _x - 45,
 	            _y + 149,
 	            (_armor1_ability == " " || _armor1_ability == "")
 	                ? stringsetloc("(No ability.)")
 	                : _armor1_ability,
-	            1.15, 1.15, 0
+	            1, 1, 0
 	        );
 	    }
 
@@ -285,27 +282,27 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
 	        );
 
 	        if (!_armor2_active)
-	            _armor2_color = c_gray;
+	            _armor2_color = #404040;
 
 	        draw_sprite_ext(
 	            _armor2_icon,
 	            0,
-	            _x - 4,
+	            _x - 71,
 	            _y + 170,
 	            1.9, 1.9, 0,
-	            _armor2_active ? c_orange : c_gray,
+	            _armor2_active ? c_orange : #404040,
 	            1
 	        );
 
 	        draw_set_color(_armor2_color);
 
 	        draw_text_transformed(
-	            _x + 15,
+	            _x - 45,
 	            _y + 169,
 	            (_armor2_ability == " " || _armor2_ability == "")
 	                ? stringsetloc("(No ability.)")
 	                : _armor2_ability,
-	            1.15, 1.15, 0
+	            1, 1, 0
 	        );
 	    }
 
