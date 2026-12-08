@@ -226,7 +226,7 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
 	            _armor1_icon,
 	            0,
 	            _x - 71,
-	            _y + 150,
+	            _y + 181,
 	            2, 2, 0,
 	            _armor1_active ? c_orange : #404040,
 	            1
@@ -236,7 +236,7 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
 
 	        draw_text_transformed(
 	            _x - 45,
-	            _y + 149,
+	            _y + 173,
 	            (_armor1_ability == " " || _armor1_ability == "")
 	                ? stringsetloc("(No ability.)")
 	                : _armor1_ability,
@@ -288,8 +288,8 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
 	            _armor2_icon,
 	            0,
 	            _x - 71,
-	            _y + 170,
-	            1.9, 1.9, 0,
+	            _y + 208,
+	            2, 2, 0,
 	            _armor2_active ? c_orange : #404040,
 	            1
 	        );
@@ -298,7 +298,7 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
 
 	        draw_text_transformed(
 	            _x - 45,
-	            _y + 169,
+	            _y + 200,
 	            (_armor2_ability == " " || _armor2_ability == "")
 	                ? stringsetloc("(No ability.)")
 	                : _armor2_ability,

@@ -14,7 +14,7 @@ function scr_equip_ability_color(_current_ability, _new_ability, _is_selected, _
 
     // Normal menu: existing abilities are white, missing abilities grey.
     if (!_is_selected)
-        return _current_has_ability ? c_white : c_gray;
+        return _current_has_ability ? c_white : #404040;
 
     // Selected equipment: compare the old and new abilities.
     if (!_current_has_ability && !_new_has_ability)
