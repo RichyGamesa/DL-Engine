@@ -5,6 +5,9 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
 {
     if (!surface_exists(viewport_surface))
         return;
+	
+	if (!equip_menu_active)
+	    return;
 
     draw_set_font(font);
 

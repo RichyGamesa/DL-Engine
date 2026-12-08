@@ -47,6 +47,7 @@
     {"name":"scr_draw_instant_darkworld_text","order":2,"path":"scripts/scr_draw_instant_darkworld_text/scr_draw_instant_darkworld_text.yy",},
     {"name":"scr_equip_ability_color","order":12,"path":"scripts/scr_equip_ability_color/scr_equip_ability_color.yy",},
     {"name":"scr_equip_apply_stats","order":11,"path":"scripts/scr_equip_apply_stats/scr_equip_apply_stats.yy",},
+    {"name":"scr_equip_draw_ability","order":13,"path":"scripts/scr_equip_draw_ability/scr_equip_draw_ability.yy",},
     {"name":"scr_equip_draw_descriptions","order":6,"path":"scripts/scr_equip_draw_descriptions/scr_equip_draw_descriptions.yy",},
     {"name":"scr_equip_draw_equipment","order":5,"path":"scripts/scr_equip_draw_equipment/scr_equip_draw_equipment.yy",},
     {"name":"scr_equip_draw_list","order":8,"path":"scripts/scr_equip_draw_list/scr_equip_draw_list.yy",},

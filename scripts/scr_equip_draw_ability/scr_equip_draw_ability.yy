@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_findmember",
+  "%Name":"scr_equip_draw_ability",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_findmember",
+  "name":"scr_equip_draw_ability",
   "parent":{
     "name":"equiping",
     "path":"folders/Scripts/Menu_dark/equiping.yy",

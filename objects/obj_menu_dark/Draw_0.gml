@@ -484,9 +484,6 @@ if (equip_menu_active)
     // Party members, equipment and stat previews.
     scr_equip_draw_members(t_x, t_y, font);
 
-    // Equipment descriptions.
-    scr_equip_draw_descriptions(t_x, t_y);
-
     // Confirmation reactions.
     scr_equip_draw_reactions(t_x, t_y);
 }
