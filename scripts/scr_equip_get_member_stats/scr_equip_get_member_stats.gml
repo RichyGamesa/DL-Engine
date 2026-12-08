@@ -8,6 +8,14 @@ function scr_equip_get_member_stats(_member_name)
         return undefined;
 
     var _suffix = _member_data.suffix;
+	
+	show_debug_message(
+    "STATS MEMBER: " + string(_member_name)
+    + " | SUFFIX: " + string(_suffix)
+    + " | ATK: " + string(variable_global_get("real_atk_" + _suffix))
+    + " | DF: " + string(variable_global_get("real_df_" + _suffix))
+    + " | MAG: " + string(variable_global_get("real_mag_" + _suffix))
+);
 
     return {
         name: _member_data.name,

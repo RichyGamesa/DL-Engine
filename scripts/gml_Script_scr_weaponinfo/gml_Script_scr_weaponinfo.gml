@@ -36,7 +36,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
         case "Wood Blade":
             weaponnametemp = stringsetloc("Wood Blade")
             global.weapondesctemp = stringsetloc("A wooden practice blade with a carbon- reinforced core.")
-            amessage2tempt = stringsetloc("... You have a SWORD!?")
+            amessage2temp = stringsetloc("... You have a SWORD!?")
             amessage3temp = stringsetloc("That's yours, Kris...")
             amessage4temp = stringsetloc("(It has bite marks...)")
 			amessage5temp = stringsetloc("It's quite sharp")

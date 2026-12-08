@@ -1,7 +1,7 @@
 
-/// scr_equip_draw_stat_preview(_stats, _x, _y)
+/// scr_equip_draw_stat_preview(_stats, _x, _y, _member_name)
 
-function scr_equip_draw_stat_preview(_stats, _x, _y)
+function scr_equip_draw_stat_preview(_stats, _x, _y, _member_name)
 {
     // ==================================================
     // CURRENT STATS
@@ -21,7 +21,6 @@ function scr_equip_draw_stat_preview(_stats, _x, _y)
     // SELECTED MEMBER
     // ==================================================
 
-    var _member_name = global.party_order[selected_member_equip];
     var _member_data = scr_get_member_data(_member_name);
 
     if (is_undefined(_member_data))

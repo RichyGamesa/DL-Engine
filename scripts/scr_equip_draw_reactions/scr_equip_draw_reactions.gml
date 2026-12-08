@@ -2,13 +2,15 @@
 
 function scr_equip_draw_reactions(_camera_x, _camera_y)
 {
+	
     if (!selecting_armor && !selecting_weapon)
         return;
 
     if (!keyboard_check(global.confirm))
         return;
 
-    if (instance_exists(obj_follower_suzy))
+    // Susie
+    if (scr_is_member_active("Susie"))
     {
         draw_text(
             member_bar_x + 10,
@@ -17,7 +19,8 @@ function scr_equip_draw_reactions(_camera_x, _camera_y)
         );
     }
 
-    if (instance_exists(obj_follower_ralsei))
+    // Ralsei
+    if (scr_is_member_active("Ralsei"))
     {
         draw_text(
             member_bar_x + 10,
@@ -26,7 +29,8 @@ function scr_equip_draw_reactions(_camera_x, _camera_y)
         );
     }
 
-    if (instance_exists(obj_follower_Toriel_dark))
+    // Toriel
+    if (scr_is_member_active("Toriel"))
     {
         draw_text(
             member_bar_x + 10,

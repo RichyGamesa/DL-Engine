@@ -1,7 +1,6 @@
+/// scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_name)
 
-/// scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
-
-function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
+function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_name) 
 {
     draw_set_font(_font);
     draw_set_color(c_white);
@@ -10,7 +9,6 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y)
     // SELECTION STATE
     // ==================================================
 
-    var _member_name = global.party_order[selected_member_equip];
     var _member_data = scr_get_member_data(_member_name);
 
     if (is_undefined(_member_data))

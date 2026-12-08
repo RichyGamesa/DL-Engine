@@ -57,6 +57,7 @@
     {"name":"scr_equip_draw_stat_labels","order":3,"path":"scripts/scr_equip_draw_stat_labels/scr_equip_draw_stat_labels.yy",},
     {"name":"scr_equip_draw_stat_preview","order":4,"path":"scripts/scr_equip_draw_stat_preview/scr_equip_draw_stat_preview.yy",},
     {"name":"scr_equip_get_member_stats","order":1,"path":"scripts/scr_equip_get_member_stats/scr_equip_get_member_stats.yy",},
+    {"name":"scr_equip_save_weapon_reaction","order":1,"path":"scripts/scr_equip_save_weapon_reaction/scr_equip_save_weapon_reaction.yy",},
     {"name":"scr_equip_update_scroll","order":10,"path":"scripts/scr_equip_update_scroll/scr_equip_update_scroll.yy",},
     {"name":"scr_follower_sprites","order":2,"path":"scripts/scr_follower_sprites/scr_follower_sprites.yy",},
     {"name":"scr_get_member_data","order":5,"path":"scripts/scr_get_member_data/scr_get_member_data.yy",},

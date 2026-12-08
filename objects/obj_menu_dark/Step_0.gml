@@ -1224,24 +1224,7 @@ if (equip_menu_active)
                 }
             }
 
-            // Preserve the character reaction messages.
-            switch (_member_name)
-            {
-                case "Susie":
-                    acomment = true;
-                    lastamessage2temp = amessage2temp;
-                break;
-
-                case "Ralsei":
-                    acomment = true;
-                    lastamessage3temp = amessage3temp;
-                break;
-
-                case "Toriel":
-                    acomment = true;
-                    lastamessage5temp = amessage5temp;
-                break;
-            }
+            scr_equip_save_weapon_reaction(_member_name);
 
             keyboard_clear(ord("Z"));
             keyboard_clear(vk_enter);

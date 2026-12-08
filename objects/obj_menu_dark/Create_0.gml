@@ -106,6 +106,8 @@ view_width = 250; // Width of the viewport
 viewport_surface = surface_create(view_width, view_height); // Create the viewport surface
 last_y = 0; //The last Y of the SOUL
 scroll_y = 0
+
+equip_reaction_text = "";
             
 weaponnametemp = stringsetloc("Little sword")
 weaponchar1temp = false  //Kris can equip

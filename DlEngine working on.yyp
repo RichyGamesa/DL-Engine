@@ -428,6 +428,7 @@
     {"id":{"name":"scr_equip_draw_stat_labels","path":"scripts/scr_equip_draw_stat_labels/scr_equip_draw_stat_labels.yy",},},
     {"id":{"name":"scr_equip_draw_stat_preview","path":"scripts/scr_equip_draw_stat_preview/scr_equip_draw_stat_preview.yy",},},
     {"id":{"name":"scr_equip_get_member_stats","path":"scripts/scr_equip_get_member_stats/scr_equip_get_member_stats.yy",},},
+    {"id":{"name":"scr_equip_save_weapon_reaction","path":"scripts/scr_equip_save_weapon_reaction/scr_equip_save_weapon_reaction.yy",},},
     {"id":{"name":"scr_equip_update_scroll","path":"scripts/scr_equip_update_scroll/scr_equip_update_scroll.yy",},},
     {"id":{"name":"scr_equip_weapon","path":"scripts/scr_equip_weapon/scr_equip_weapon.yy",},},
     {"id":{"name":"scr_find_equipment","path":"scripts/scr_find_equipment/scr_find_equipment.yy",},},
