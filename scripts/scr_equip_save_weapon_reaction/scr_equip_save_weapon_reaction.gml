@@ -19,7 +19,10 @@ function scr_equip_save_weapon_reaction(_member_name)
         break;
     }
 
-    equip_reaction_text = _reaction_text;
+    var _member = scr_get_member_data(_member_name);
+
+    _member.reaction = _reaction_text;
+
     reaction_member_index = selected_member_equip;
 
     acomment = (_reaction_text != "");

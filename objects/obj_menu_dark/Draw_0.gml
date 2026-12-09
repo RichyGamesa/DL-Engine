@@ -485,7 +485,7 @@ if (equip_menu_active)
     scr_equip_draw_members(t_x, t_y, font);
 
     // Confirmation reactions.
-    scr_equip_draw_reactions(t_x, t_y);
+    //scr_equip_draw_reactions(t_x, t_y);
 }
 
 // Equipment list.

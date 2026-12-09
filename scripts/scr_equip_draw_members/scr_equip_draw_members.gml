@@ -48,14 +48,14 @@ function scr_equip_draw_members(_camera_x, _camera_y, _font)
 
         if (_party_count == 2)
 		{
-		    _portrait_x = _camera_x + 125 + i * 125;
+		    _portrait_x = _camera_x + 110 + i * 125;
 		}
         else if (_party_count > 2)
         {
-            _portrait_x = _camera_x + 100 + i * 100;
+            _portrait_x = _camera_x + 114 + i * 50;
         }
 
-        var _portrait_y = _face_y;
+        var _portrait_y = _face_y + 15;
 
         // Draw the character portrait.
         var _portrait_sprite = _member.face;
