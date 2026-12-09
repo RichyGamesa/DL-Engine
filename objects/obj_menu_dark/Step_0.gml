@@ -44,8 +44,6 @@ if (active)
 
         audio_play_sound(snd_menumove, 10, false);
 
-        if (image_index != 0)
-            image_index--;
     }
     else if (keyboard_check_pressed(global.right))
     {
@@ -350,6 +348,16 @@ else if (
             active = true;
 
             selected_button -= 4;
+			
+			selecting_weapon = false;
+            selecting_armor = false;
+			
+			scroll_y = 0;
+
+			weapon_selected = 0;
+			armor_selected = 0;
+
+			equipment_y = -1;
 
             scr_menu_soul_destroy();
         }
@@ -357,8 +365,8 @@ else if (
         {
             scr_menu_soul_position(last_x, y + 150);
 
-            image_index = 1;
-            selected_bar = 0;
+            //image_index = 1;
+            //selected_bar = 0;
 
             selecting_bars = false;
             selecting_person = true;
@@ -367,11 +375,12 @@ else if (
             keyboard_clear(vk_shift);
         }
         else if (selecting_weapon || selecting_armor)
-        {
-            scr_menu_soul_position(x + 326, last_y);
+		{
+		    // Remember the current position in the equipment list.
+		    equipment_y = obj_soul.y - y;
 
-            selecting_weapon = false;
-            selecting_armor = false;
+		    scr_menu_soul_position(x + 315, last_y);
+
             selecting_bars = true;
 
             keyboard_clear(ord("X"));
@@ -402,7 +411,7 @@ else if (
         {
             scr_menu_soul_position(last_x, y + 150);
 
-            image_index = 2;
+            //image_index = 2;
             selected_power = -999;
             selecting_magic = false;
 
@@ -543,7 +552,7 @@ if (item_menu_active)
 
             scr_menu_soul_position(x + 128, y + 167);
 
-            image_index = 4;
+            //image_index = 4;
         }
     }
 
@@ -569,7 +578,7 @@ if (item_menu_active)
 
                     scr_menu_soul_position(x + 128, y + 167);
 
-                    image_index = 4;
+                    //image_index = 4;
                 }
 
                 if (selected_other == 1 && length > 0)
@@ -583,7 +592,7 @@ if (item_menu_active)
 
                     scr_menu_soul_position(x + 128, y + 167);
 
-                    image_index = 4;
+                    //image_index = 4;
                 }
 
                 selecting_item = true;
@@ -888,7 +897,7 @@ if (item_menu)
 
             selecting_member = false;
 
-            image_index = 0;
+            //image_index = 0;
 
             key_selected = 0;
             item_selected = 0;
@@ -930,7 +939,7 @@ if (toss)
 
         audio_play_sound(snd_heavyswing, 2, false);
 
-        image_index = 0;
+        //image_index = 0;
 
         key_selected = 0;
         item_selected = 0;
@@ -993,17 +1002,17 @@ if (equip_menu_active)
     {
         if (global.num_active_members == 1)
         {
-            scr_menu_soul_create(_soul_x + 53, y + 150, -999999);
+            scr_menu_soul_create(_soul_x + 48, y + 150, -999999);
         }
         else if (global.num_active_members == 2)
         {
-            distance_soul = 55;
-            scr_menu_soul_create(_soul_x, _soul_y - 20, -999999);
+            distance_soul = 100;
+            scr_menu_soul_create(_soul_x - 5, _soul_y - 15, -999999);
         }
         else if (global.num_active_members == 3)
         {
-            distance_soul = 45;
-            scr_menu_soul_create(_soul_x, _soul_y - 20, -999999);
+            distance_soul = 50;
+            scr_menu_soul_create(_soul_x - 5, _soul_y - 15, -999999);
         }
     }
 
@@ -1021,7 +1030,7 @@ if (equip_menu_active)
 
     if (selecting_person)
     {
-        if (keyboard_check(global.left))
+        if (keyboard_check_pressed(global.left))
         {
             keyboard_clear(global.left);
 
@@ -1034,11 +1043,20 @@ if (equip_menu_active)
                     obj_soul.y
                 );
             }
+			else
+			{
+				 selected_member_equip = global.num_active_members;
+
+	                scr_menu_soul_position(
+	                    obj_soul.x + distance_soul*(global.num_active_members-1),
+	                    obj_soul.y
+	                );	
+			}
 
             scr_sound_play(snd_menumove);
         }
 
-        if (keyboard_check(global.right))
+        if (keyboard_check_pressed(global.right))
         {
             keyboard_clear(global.right);
 
@@ -1051,11 +1069,20 @@ if (equip_menu_active)
                     obj_soul.y
                 );
             }
+			else
+			{
+				 selected_member_equip = 0;
+
+	                scr_menu_soul_position(
+	                    obj_soul.x - distance_soul*(global.num_active_members-1),
+	                    obj_soul.y
+	                );	
+			}
 
             scr_sound_play(snd_menumove);
         }
 
-        if (keyboard_check(ord("Z")) || keyboard_check(vk_enter))
+        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
         {
             // The selected character is already determined by party_order.
             selecting_person = false;
@@ -1063,9 +1090,9 @@ if (equip_menu_active)
 
             last_x = obj_soul.x;
 
-            scr_menu_soul_position(x + 326, y + 276 - 138);
+            scr_menu_soul_position(x + 315, y + 276 - 145);
 
-            image_index = 4;
+            //image_index = 4;
 
             keyboard_clear(ord("Z"));
             keyboard_clear(vk_enter);
@@ -1083,7 +1110,7 @@ if (equip_menu_active)
         line_2 = (selected_bar == 1);
         line_3 = (selected_bar == 2);
 
-        if (keyboard_check(global.up))
+        if (keyboard_check_pressed(global.up))
         {
             keyboard_clear(global.up);
 
@@ -1093,14 +1120,23 @@ if (equip_menu_active)
 
                 scr_menu_soul_position(
                     obj_soul.x,
-                    obj_soul.y - 25
+                    obj_soul.y - 30
+                );
+            }
+			else
+			{
+                selected_bar = 2;
+
+                scr_menu_soul_position(
+                    obj_soul.x,
+                    obj_soul.y + 60
                 );
             }
 
             scr_sound_play(snd_menumove);
         }
 
-        if (keyboard_check(global.down))
+        if (keyboard_check_pressed(global.down))
         {
             keyboard_clear(global.down);
 
@@ -1110,33 +1146,81 @@ if (equip_menu_active)
 
                 scr_menu_soul_position(
                     obj_soul.x,
-                    obj_soul.y + 25
+                    obj_soul.y + 30
+                );
+				
+            }
+			else
+			{
+                selected_bar = 0;
+
+                scr_menu_soul_position(
+                    obj_soul.x,
+                    obj_soul.y - 60
                 );
             }
 
             scr_sound_play(snd_menumove);
         }
+		
+		if (selected_bar == 0)
+            {
+                selecting_weapon = true;
+				selecting_armor = false;
+            }
+            else
+            {
+                selecting_armor = true;
+				selecting_weapon = false;
+            }
 
-        if (keyboard_check(ord("Z")) || keyboard_check(vk_enter))
+        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
         {
             last_y = obj_soul.y;
 
             selecting_bars = false;
+			
+			// Determine which equipment list is being opened.
+			var _next_equipment_list = "armor";
 
-            if (selected_bar == 0)
-            {
-                scroll_y = 0;
-                weapon_selected = 0;
-                selecting_weapon = true;
-            }
-            else
-            {
-                scroll_y = 0;
-                armor_selected = 0;
-                selecting_armor = true;
-            }
+			if (selected_bar == 0)
+			    _next_equipment_list = "weapon";
 
-            scr_menu_soul_position(x + 332, y + 233);
+			// Reset only when changing between weapon and armor lists.
+			if (equipment_list_type != _next_equipment_list)
+			{
+			    scroll_y = 0;
+
+			    if (_next_equipment_list == "weapon")
+			        weapon_selected = 0;
+			    else
+			        armor_selected = 0;
+
+			    equipment_y = -1;
+			}
+
+			// Remember the currently selected list.
+			equipment_list_type = _next_equipment_list;
+
+			// Enter the selected list.
+			selecting_bars = false;
+
+			if (_next_equipment_list == "weapon")
+			{
+			    selecting_weapon = true;
+			    selecting_armor = false;
+			}
+			else
+			{
+			    selecting_weapon = false;
+			    selecting_armor = true;
+			}
+
+			// Restore the SOUL's previous position if this is the same list.
+			if (equipment_y >= 0)
+			    scr_menu_soul_position(x + 350, y + equipment_y);
+			else
+			    scr_menu_soul_position(x + 350, y + 250);
 
             keyboard_clear(ord("Z"));
             keyboard_clear(vk_enter);
@@ -1159,35 +1243,59 @@ if (equip_menu_active)
         }
 
         // Navigation.
-        if (keyboard_check(global.up))
-        {
-            if (weapon_selected > 0)
-            {
-                weapon_selected--;
+		if (keyboard_check(global.up))
+		{
+		    if (weapon_selected > 0)
+		    {
+		        var _previous_scroll = scroll_y;
 
-                keyboard_clear(global.up);
-                scr_sound_play(snd_menumove);
-            }
-        }
-        else if (keyboard_check(global.down))
-        {
-            if (weapon_selected < _weapon_count - 1)
-            {
-                weapon_selected++;
+		        weapon_selected--;
 
-                keyboard_clear(global.down);
-                scr_sound_play(snd_menumove);
-            }
-        }
+		        keyboard_clear(global.up);
+		        scr_sound_play(snd_menumove);
 
-        scr_equip_update_scroll(weapon_selected, _weapon_count);
+		        scr_equip_update_scroll(weapon_selected, _weapon_count);
+
+		        // Move the SOUL only if the viewport did not change.
+		        if (scroll_y == _previous_scroll)
+		        {
+		            scr_menu_soul_position(
+		                obj_soul.x,
+		                obj_soul.y - item_height
+		            );
+		        }
+		    }
+		}
+		else if (keyboard_check(global.down))
+		{
+		    if (weapon_selected < _weapon_count - 1)
+		    {
+		        var _previous_scroll = scroll_y;
+
+		        weapon_selected++;
+
+		        keyboard_clear(global.down);
+		        scr_sound_play(snd_menumove);
+
+		        scr_equip_update_scroll(weapon_selected, _weapon_count);
+
+		        // Move the SOUL only if the viewport did not change.
+		        if (scroll_y == _previous_scroll)
+		        {
+		            scr_menu_soul_position(
+		                obj_soul.x,
+		                obj_soul.y + item_height
+		            );
+		        }
+		    }
+		}
 
 
         // --------------------------------------------------
         // Equip selected weapon
         // --------------------------------------------------
 
-        if (keyboard_check(ord("Z")) || keyboard_check(vk_enter))
+        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
         {
             amessagetemp_alpha = 1;
 
@@ -1203,12 +1311,14 @@ if (equip_menu_active)
                     // Apply the new weapon's stats.
                     scr_equip_weapon(_member_name);
 
-                    weapon_selected = 0;
+                    //weapon_selected = 0;
 
                     selecting_weapon = false;
                     selecting_bars = true;
+					
+					equipment_y = obj_soul.y - y;
+                    scr_menu_soul_position(x + 315, last_y);
 
-                    scr_menu_soul_position(x + 326, last_y);
 
                     if (!audio_is_playing(snd_heavyswing))
                     {
@@ -1247,35 +1357,57 @@ if (equip_menu_active)
         }
 
         // Navigation.
-        if (keyboard_check(global.up))
-        {
-            if (armor_selected > 0)
-            {
-                armor_selected--;
+		if (keyboard_check(global.up))
+		{
+		    if (armor_selected > 0)
+		    {
+		        var _previous_scroll = scroll_y;
 
-                keyboard_clear(global.up);
-                scr_sound_play(snd_menumove);
-            }
-        }
-        else if (keyboard_check(global.down))
-        {
-            if (armor_selected < _armor_count - 1)
-            {
-                armor_selected++;
+		        armor_selected--;
 
-                keyboard_clear(global.down);
-                scr_sound_play(snd_menumove);
-            }
-        }
+		        keyboard_clear(global.up);
+		        scr_sound_play(snd_menumove);
 
-        scr_equip_update_scroll(armor_selected, _armor_count);
+		        scr_equip_update_scroll(armor_selected, _armor_count);
+
+		        if (scroll_y == _previous_scroll)
+		        {
+		            scr_menu_soul_position(
+		                obj_soul.x,
+		                obj_soul.y - item_height
+		            );
+		        }
+		    }
+		}
+		else if (keyboard_check(global.down))
+		{
+		    if (armor_selected < _armor_count - 1)
+		    {
+		        var _previous_scroll = scroll_y;
+
+		        armor_selected++;
+
+		        keyboard_clear(global.down);
+		        scr_sound_play(snd_menumove);
+
+		        scr_equip_update_scroll(armor_selected, _armor_count);
+
+		        if (scroll_y == _previous_scroll)
+		        {
+		            scr_menu_soul_position(
+		                obj_soul.x,
+		                obj_soul.y + item_height
+		            );
+		        }
+		    }
+		}
 
 
         // --------------------------------------------------
         // Equip selected armor
         // --------------------------------------------------
 
-        if (keyboard_check(ord("Z")) || keyboard_check(vk_enter))
+        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
         {
             amessagetemp_alpha = 1;
 
@@ -1301,12 +1433,13 @@ if (equip_menu_active)
                     // Apply the new armor's stats.
                     scr_equip_armor(_member_name, equipping_armor_slot);
 
-                    armor_selected = 0;
+                    //armor_selected = 0;
 
                     selecting_armor = false;
                     selecting_bars = true;
 
-                    scr_menu_soul_position(x + 326, last_y);
+                    equipment_y = obj_soul.y - y;
+                    scr_menu_soul_position(x + 315, last_y);
 
                     if (!audio_is_playing(snd_heavyswing))
                     {
@@ -1447,7 +1580,7 @@ if (power_menu_active)
             selecting_magic = true;
             selected_power = 0;
 
-            image_index = 4;
+            //image_index = 4;
         }
     }
 

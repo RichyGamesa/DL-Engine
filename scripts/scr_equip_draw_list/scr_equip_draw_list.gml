@@ -171,7 +171,7 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
         // DRAW ITEM NAME
         // --------------------------------------------------
 
-        draw_text(21, _item_y+2, _item_name);
+        draw_text(21, _item_y-1, _item_name);
     }
 
 

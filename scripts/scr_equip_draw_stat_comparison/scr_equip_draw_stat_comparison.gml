@@ -6,7 +6,7 @@ function scr_equip_draw_stat_comparison(_x, _y, _current, _preview, _can_equip)
     draw_set_color(c_white);
 
     // Cannot equip: display only the current stat.
-    if (!_can_equip)
+    if (!_can_equip) or selecting_bars
     {
         draw_text_transformed(
             _x,

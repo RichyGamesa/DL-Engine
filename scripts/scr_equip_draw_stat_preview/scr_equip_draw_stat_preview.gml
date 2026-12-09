@@ -81,7 +81,7 @@ function scr_equip_draw_stat_preview(_stats, _x, _y, _member_name)
 	// DRAW STATS
 	// ==================================================
 
-	if (!selecting_weapon && !selecting_armor)
+	if (!selecting_weapon && !selecting_armor) 
 	{
 	    draw_set_color(c_white);
 
@@ -89,7 +89,7 @@ function scr_equip_draw_stat_preview(_stats, _x, _y, _member_name)
 	    draw_text_transformed(_x, _y + 92, string(_base_df), 1, 1, 0);
 	    draw_text_transformed(_x, _y + 119.5, string(_base_mag), 1, 1, 0);
 	}
-	else if (!_can_equip)
+	else if (!_can_equip) or selecting_bars
 	{
 	    // Incompatible equipment: show current stats only.
 	    draw_set_color(c_white);

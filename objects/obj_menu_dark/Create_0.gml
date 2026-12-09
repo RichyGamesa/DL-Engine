@@ -98,14 +98,18 @@ line_3 = 0
 weapon_selected = 0
 armor_selected = 0;
 equipping_armor_slot = 0;
-item_height = 25; // Height of each item
-view_height = 150; // Height of the viewport
+item_height = 28; // Height of each item
+view_height = 170; // Height of the viewport
 view_x = x + 363;
 view_y = y + 230;
 view_width = 250; // Width of the viewport
 viewport_surface = surface_create(view_width, view_height); // Create the viewport surface
 last_y = 0; //The last Y of the SOUL
 scroll_y = 0
+
+// Equipment list memory.
+equipment_list_type = "";
+equipment_y = -1;
 
 equip_reaction_text = "";
             

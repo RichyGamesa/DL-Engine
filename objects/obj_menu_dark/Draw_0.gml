@@ -312,150 +312,150 @@ if (item_menu_active)
 		draw_set_colour(c_white)
 
         
-// ==================================================
-// DRAW ITEM LIST
-// ==================================================
+		// ==================================================
+		// DRAW ITEM LIST
+		// ==================================================
 
-var _menu_disabled = (
-    !item_menu
-    && !toss
-    && !key_menu
-);
+		var _menu_disabled = (
+		    !item_menu
+		    && !toss
+		    && !key_menu
+		);
 
-if (selected_other < 2)
-{
-    // Normal items.
-    for (var i = 0; i < array_length(global.items_dark); i++)
-    {
-        var _item_index = i % max_items_per_row;
-        var _row_index = floor(i / max_items_per_row);
-
-        var _item_x = t_x + 151 + _item_index * item_width;
-        var _item_y = t_y + 151 + _row_index * (item_height + item_spacing);
-
-        var _item_name = global.items_dark[i];
-
-        // Normal items are currently considered usable.
-        var _usable = true;
-        var _foreground = c_white;
-
-        if (!_usable)
-            _foreground = #C0C0C0;
-
-        scr_draw_darkworld_character_text(
-            _item_x - 5,
-            _item_y,
-            _item_name,
-            _foreground,
-            _foreground,
-            #332033,
-            #332033,
-            _menu_disabled
-        );
-    }
-}
-else
-{
-    // Key items.
-    for (var n = 0; n < array_length(global.items_key); n++)
-    {
-        var _item_index = n % max_items_per_row;
-        var _row_index = floor(n / max_items_per_row);
-
-        var _item_x = t_x + 151 + _item_index * item_width;
-        var _item_y = t_y + 151 + _row_index * (item_height + item_spacing);
-
-        var _item_name = global.items_key[n];
-
-        // Get item-specific information.
-        var _info = scr_key_info(_item_name);
-
-        var _foreground = _info.foreground;
-
-        // Unusable items always use the disabled foreground.
-        if (!_info.usable)
-            _foreground = #C0C0C0;
-
-        scr_draw_darkworld_character_text(
-            _item_x - 5,
-            _item_y,
-            _item_name,
-            _foreground,
-            _foreground,
-            #332033,
-            #332033,
-            _menu_disabled
-        );
-    }
-}
-
-
-// ==================================================
-// KEY ITEM DESCRIPTION
-// ==================================================
-
-if (key_menu)
-{
-    if (key_selected >= 0
-        && key_selected < array_length(global.items_key))
-    {
-        var _selected_key = global.items_key[key_selected];
-        var _info = scr_key_info(_selected_key);
-
-        draw_set_font(font);
-        draw_set_color(c_white);
-
-        scr_draw_instant_darkworld_text(
-            t_x + 20,
-            t_y + 10,
-            _info.description
-        );
-    }
-
-    // Draw all owned key-item characters.
-    for (var i = 0; i < array_length(global.items_key); i++)
-    {
-        var _info = scr_key_info(global.items_key[i]);
-
-        if (_info.character_sprite != noone)
-        {
-            draw_sprite_ext(
-                _info.character_sprite,
-                0,
-                t_x + _info.character_x,
-                t_y + _info.character_y,
-                _info.character_scale,
-                _info.character_scale,
-                _info.character_rotation,
-                _info.character_color,
-                _info.character_alpha
-            );
-        }
-    }
-}
-
-
-    if (item_menu || toss) 
-	{
-        if (selecting_item || selecting_member) 
+		if (selected_other < 2)
 		{
-            // Check if the selected item is within bounds
-            if (item_selected >= 0 && item_selected < array_length(global.items_dark)) 
+		    // Normal items.
+		    for (var i = 0; i < array_length(global.items_dark); i++)
+		    {
+		        var _item_index = i % max_items_per_row;
+		        var _row_index = floor(i / max_items_per_row);
+
+		        var _item_x = t_x + 151 + _item_index * item_width;
+		        var _item_y = t_y + 151 + _row_index * (item_height + item_spacing);
+
+		        var _item_name = global.items_dark[i];
+
+		        // Normal items are currently considered usable.
+		        var _usable = true;
+		        var _foreground = c_white;
+
+		        if (!_usable)
+		            _foreground = #C0C0C0;
+
+		        scr_draw_darkworld_character_text(
+		            _item_x - 5,
+		            _item_y,
+		            _item_name,
+		            _foreground,
+		            _foreground,
+		            #332033,
+		            #332033,
+		            _menu_disabled
+		        );
+		    }
+		}
+		else
+		{
+		    // Key items.
+		    for (var n = 0; n < array_length(global.items_key); n++)
+		    {
+		        var _item_index = n % max_items_per_row;
+		        var _row_index = floor(n / max_items_per_row);
+
+		        var _item_x = t_x + 151 + _item_index * item_width;
+		        var _item_y = t_y + 151 + _row_index * (item_height + item_spacing);
+
+		        var _item_name = global.items_key[n];
+
+		        // Get item-specific information.
+		        var _info = scr_key_info(_item_name);
+
+		        var _foreground = _info.foreground;
+
+		        // Unusable items always use the disabled foreground.
+		        if (!_info.usable)
+		            _foreground = #C0C0C0;
+
+		        scr_draw_darkworld_character_text(
+		            _item_x - 5,
+		            _item_y,
+		            _item_name,
+		            _foreground,
+		            _foreground,
+		            #332033,
+		            #332033,
+		            _menu_disabled
+		        );
+		    }
+		}
+
+
+		// ==================================================
+		// KEY ITEM DESCRIPTION
+		// ==================================================
+
+		if (key_menu)
+		{
+		    if (key_selected >= 0
+		        && key_selected < array_length(global.items_key))
+		    {
+		        var _selected_key = global.items_key[key_selected];
+		        var _info = scr_key_info(_selected_key);
+
+		        draw_set_font(font);
+		        draw_set_color(c_white);
+
+		        scr_draw_instant_darkworld_text(
+		            t_x + 20,
+		            t_y + 10,
+		            _info.description
+		        );
+		    }
+
+		    // Draw all owned key-item characters.
+		    for (var i = 0; i < array_length(global.items_key); i++)
+		    {
+		        var _info = scr_key_info(global.items_key[i]);
+
+		        if (_info.character_sprite != noone)
+		        {
+		            draw_sprite_ext(
+		                _info.character_sprite,
+		                0,
+		                t_x + _info.character_x,
+		                t_y + _info.character_y,
+		                _info.character_scale,
+		                _info.character_scale,
+		                _info.character_rotation,
+		                _info.character_color,
+		                _info.character_alpha
+		            );
+		        }
+		    }
+		}
+
+
+	    if (item_menu || toss) 
+		{
+	        if (selecting_item || selecting_member) 
 			{
-                // Display the description of the selected key item
-                scr_iteminfo(global.items_dark[item_selected]);
+	            // Check if the selected item is within bounds
+	            if (item_selected >= 0 && item_selected < array_length(global.items_dark)) 
+				{
+	                // Display the description of the selected key item
+	                scr_iteminfo(global.items_dark[item_selected]);
 
-				draw_set_font(font);
+					draw_set_font(font);
 
-				scr_draw_instant_darkworld_text(
-				    t_x + 20,
-				    t_y + 10,
-				    global.item_desc
-				);
-            }
-        }
-        show_debug_message("item target = " + string(global.itemtarget));
-    }
+					scr_draw_instant_darkworld_text(
+					    t_x + 20,
+					    t_y + 10,
+					    global.item_desc
+					);
+	            }
+	        }
+	        show_debug_message("item target = " + string(global.itemtarget));
+	    }
 }
 
 // ==================================================

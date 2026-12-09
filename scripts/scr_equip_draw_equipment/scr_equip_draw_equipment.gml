@@ -16,11 +16,17 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
 
     var _member_index = _member_data.equipIndex;
 
-    var _is_selecting_equipment = selecting_weapon || selecting_armor;
+	var _weapon_selected = selecting_weapon && !selecting_bars;
 
-    var _weapon_selected = selecting_weapon;
-    var _armor1_selected = selecting_armor && selected_bar == 1;
-    var _armor2_selected = selecting_armor && selected_bar == 2;
+	var _armor1_selected =
+	    selecting_armor && !selecting_bars && selected_bar == 1;
+
+	var _armor2_selected =
+	    selecting_armor && !selecting_bars && selected_bar == 2;
+
+	var _is_selecting_equipment =
+	    _weapon_selected || _armor1_selected || _armor2_selected;
+
 
     // ==================================================
     // CURRENT MEMBER EQUIPMENT
@@ -357,18 +363,31 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
     );
 
 
+    
     // ==================================================
     // SELECTED ARMOR DESCRIPTION
     // ==================================================
 
-    if (selecting_armor || (line_2 && !selecting_person) || (line_3 && !selecting_person))
+    if (
+        _armor1_selected
+        || _armor2_selected
+        || (line_2 && !selecting_person)
+        || (line_3 && !selecting_person)
+    )
     {
         var _selected_armor;
 
-        if (selecting_armor)
+        // Preview the inventory armor.
+        if (_armor1_selected || _armor2_selected)
         {
+            var _armor_count = array_length(global.armors);
+
+            if (armor_selected < 0 || armor_selected >= _armor_count)
+                return;
+
             _selected_armor = global.armors[armor_selected];
         }
+        // Display the currently equipped armor.
         else if (line_2)
         {
             _selected_armor = armor_I;
@@ -383,7 +402,7 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
         var _selected_armor_can_equip =
             global.armor_characters[_member_index];
 
-        if (!selecting_armor || _selected_armor_can_equip)
+        if (!_is_selecting_equipment || _selected_armor_can_equip)
         {
             draw_text_ext_transformed(
                 _camera_x + 35,
@@ -394,6 +413,7 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
             );
         }
     }
+
 
     draw_set_color(c_white);
 }
