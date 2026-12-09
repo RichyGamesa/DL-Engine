@@ -34,7 +34,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_menu_item",
+    "path":"sprites/spr_menu_item/spr_menu_item.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

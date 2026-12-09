@@ -385,7 +385,7 @@ function scr_weaponinfo(argument0) //gml_Script_scr_weaponinfo
             break
         case "MechaSaber":
             weaponnametemp = stringsetloc("MechaSaber")
-            global.weapondesctemp = stringsetloc("The blade extends when you press the hilt. CHA-CHK!")
+            global.weapondesctemp = stringsetloc("The blade extends when you press the hilt.&CHA-CHK!")
             amessage2temp = stringsetloc("* chk chk chk chk* Nah.")
             amessage3temp = stringsetloc("You'd look cool holding it, Kris!")
             amessage4temp = stringsetloc("* chk* A-AHH! Scared myself...")

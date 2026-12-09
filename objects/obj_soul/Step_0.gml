@@ -38,6 +38,13 @@ if (global.bulletzone)
     }
 }
 
+// Handle SOUL animation.
+if (menu_animation)
+{
+    image_speed = 1;
+}
+
+
 // Handle invincibility frames.
 if (global.InvFrames > 0)
 {
@@ -46,7 +53,7 @@ if (global.InvFrames > 0)
     // Play the SOUL's flashing animation.
     image_speed = 1;
 }
-else
+else if (!menu_animation)  //if you are not animating the soul
 {
     // Return to the normal SOUL sprite.
     image_speed = 0;

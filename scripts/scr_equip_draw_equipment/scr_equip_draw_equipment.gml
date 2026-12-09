@@ -52,6 +52,18 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
             2, 2, 0, c_white, 1
         );
     }
+	
+	scr_weaponinfo(weapon);
+
+    var equipped_weapon_icon = global.weaponicontemp;
+	
+	draw_sprite_ext(
+	    equipped_weapon_icon,
+	    0,
+		_x + 198,
+        _y - 47,
+		2,2,0,c_white,1
+	)
 
     draw_text(
         _x + 220,
@@ -68,6 +80,18 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
             2, 2, 0, c_white, 1
         );
     }
+	
+	scr_armorinfo(armor_I);
+
+    var equipped_armor1_ability = global.armoricontemp;
+	
+	draw_sprite_ext(
+	    equipped_armor1_ability,
+	    0,
+		_x + 198,
+        _y - 17,
+		2,2,0,c_white,1
+	)
 
     draw_text(
         _x + 220,
@@ -84,13 +108,27 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
             2, 2, 0, c_white, 1
         );
     }
+	
+	scr_armorinfo(armor_II);
+
+    var equipped_armor2_ability = global.armoricontemp;
+	
+	draw_sprite_ext(
+	    equipped_armor2_ability,
+	    0,
+		_x + 198,
+        _y + 13,
+		2,2,0,c_white,1
+	)
 
     draw_text(
         _x + 220,
         _y + 7,
         armor_II == " " ? "-------" : armor_II
     );
-
+	
+	
+    
 
     // ==================================================
     // WEAPON ABILITY
@@ -177,18 +215,6 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
         _weapon_icon_color,
         _weapon_text_color
     );
-
-    // Weapon description.
-    if (_weapon_selected || (line_1 && !selecting_person))
-    {
-        draw_text_ext_transformed(
-            _camera_x + 35,
-            _camera_y + 20,
-            _preview_weapon_description,
-            30, 435,
-            1, 1, 0
-        );
-    }
 
 
     // ==================================================
@@ -363,56 +389,6 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
     );
 
 
-    
-    // ==================================================
-    // SELECTED ARMOR DESCRIPTION
-    // ==================================================
-
-    if (
-        _armor1_selected
-        || _armor2_selected
-        || (line_2 && !selecting_person)
-        || (line_3 && !selecting_person)
-    )
-    {
-        var _selected_armor;
-
-        // Preview the inventory armor.
-        if (_armor1_selected || _armor2_selected)
-        {
-            var _armor_count = array_length(global.armors);
-
-            if (armor_selected < 0 || armor_selected >= _armor_count)
-                return;
-
-            _selected_armor = global.armors[armor_selected];
-        }
-        // Display the currently equipped armor.
-        else if (line_2)
-        {
-            _selected_armor = armor_I;
-        }
-        else
-        {
-            _selected_armor = armor_II;
-        }
-
-        scr_armorinfo(_selected_armor);
-
-        var _selected_armor_can_equip =
-            global.armor_characters[_member_index];
-
-        if (!_is_selecting_equipment || _selected_armor_can_equip)
-        {
-            draw_text_ext_transformed(
-                _camera_x + 35,
-                _camera_y + 20,
-                global.armordesctemp,
-                30, 435,
-                1, 1, 0
-            );
-        }
-    }
 
 
     draw_set_color(c_white);

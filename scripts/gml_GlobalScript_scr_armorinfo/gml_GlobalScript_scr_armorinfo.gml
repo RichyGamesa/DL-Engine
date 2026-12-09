@@ -506,7 +506,7 @@ function scr_armorinfo(argument0) //gml_Script_scr_armorinfo
             break
         case "Dealmaker":
             armornametemp = stringsetloc("Dealmaker")
-            global.armordesctemp = stringsetloc("Fashionable pink and yellow glasses. Greatly increase $ gained, and...?")
+            global.armordesctemp = stringsetloc("Fashionable pink and yellow glasses.&Greatly increase $ gained, and...?")
             amessage2temp = stringsetloc("Money, that's what I need.")
             amessage3temp = stringsetloc("Two pairs of glasses?")
             amessage4temp = stringsetloc("(Seems... familiar?)")

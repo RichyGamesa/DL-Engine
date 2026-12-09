@@ -1,5 +1,5 @@
 // Draw Event (obj_menu_dark)
-draw_self();
+//draw_self();
 
 if (instance_exists(obj_menu_dark))
 {
@@ -166,12 +166,12 @@ for (var i = 0; i < _party_count; i++)
         _face,
         0,
         _bar_x - 38,
-        _bar_y - 15
+        _bar_y - 10
     );
 
     draw_text(
         _bar_x - 30,
-        _bar_y + 10,
+        _bar_y + 15,
         _member.name
     );
 
@@ -209,7 +209,7 @@ for (var i = 0; i < _party_count; i++)
 
             draw_text_ext(
                 _bar_x - 30,
-                _bar_y + 30,
+                _bar_y + 35,
                 _reaction,
                 10,
                 _member.reactionWidth
@@ -271,7 +271,7 @@ if (draw_hp)
 //item menu
 if (item_menu_active) 
 {
-        draw_sprite_ext(spr_menu_item, 0, t_x + 60, t_y + 77, 2, 2, 0, c_white, 1);
+        draw_sprite_ext(spr_menu_item, image_index, t_x + 60, t_y + 77, 2, 2, 0, c_white, 1);
 		
 		
 		var menu_words_y = 109
@@ -465,10 +465,9 @@ if (item_menu_active)
 if (equip_menu_active)
 {
     // Menu background.
-	/*
     draw_sprite_ext(
         spr_menu_weapons,
-        0,
+        image_index,
         t_x + 50,
         t_y + 79,
         2,
@@ -476,13 +475,16 @@ if (equip_menu_active)
         0,
         c_white,
         1
-    );**/
+    );
 
     // Stat labels.
     scr_equip_draw_stat_labels(t_x, t_y, font);
 
     // Party members, equipment and stat previews.
     scr_equip_draw_members(t_x, t_y, font);
+	
+	// Equipment descriptions.
+	scr_equip_draw_descriptions(t_x, t_y,font);	
 
     // Confirmation reactions.
     //scr_equip_draw_reactions(t_x, t_y);
@@ -490,6 +492,8 @@ if (equip_menu_active)
 
 // Equipment list.
 scr_equip_draw_list();
+
+scr_equip_draw_scroll_indicator();
 
 // Info menu
 if (power_menu_active) 

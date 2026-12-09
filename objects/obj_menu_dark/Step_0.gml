@@ -313,7 +313,7 @@ else if (
                 || (item_menu && selecting_item)
             )
             {
-                image_index = 0;
+                //image_index = 0;
 
                 key_selected = 0;
                 item_selected = 0;
@@ -362,18 +362,24 @@ else if (
             scr_menu_soul_destroy();
         }
         else if (selecting_bars)
-        {
-            scr_menu_soul_position(last_x, y + 150);
+		{
+		    scr_menu_soul_position(last_x, y + 150);
 
-            //image_index = 1;
-            //selected_bar = 0;
+		    selecting_bars = false;
+		    selecting_person = true;
 
-            selecting_bars = false;
-            selecting_person = true;
+		    // Clear the previous equipment list state.
+		    //selecting_weapon = false;
+		    //selecting_armor = false;
 
-            keyboard_clear(ord("X"));
-            keyboard_clear(vk_shift);
-        }
+		    //equipment_y = -1;
+		    //equipment_list_type = "";
+		    //scroll_y = 0;
+
+		    keyboard_clear(ord("X"));
+		    keyboard_clear(global.cancel);
+		    keyboard_clear(vk_shift);
+		}
         else if (selecting_weapon || selecting_armor)
 		{
 		    // Remember the current position in the equipment list.
@@ -1030,67 +1036,89 @@ if (equip_menu_active)
 
     if (selecting_person)
     {
-        if (keyboard_check_pressed(global.left))
-        {
-            keyboard_clear(global.left);
+		obj_soul.sprite_index = spr_soul_arrows;
+		obj_soul.menu_animation = true;
+		obj_soul.image_speed = 1;
+		
+        // Previous party member.
+		if (keyboard_check_pressed(global.left))
+		{
+		    keyboard_clear(global.left);
 
-            if (selected_member_equip > 0)
-            {
-                selected_member_equip--;
+		    if (array_length(global.party_order) > 1)
+		    {
+		        if (selected_member_equip > 0)
+		        {
+		            selected_member_equip--;
 
-                scr_menu_soul_position(
-                    obj_soul.x - distance_soul,
-                    obj_soul.y
-                );
-            }
-			else
-			{
-				 selected_member_equip = global.num_active_members;
+		            scr_menu_soul_position(
+		                obj_soul.x - distance_soul,
+		                obj_soul.y
+		            );
+		        }
+		        else
+		        {
+		            selected_member_equip = array_length(global.party_order) - 1;
 
-	                scr_menu_soul_position(
-	                    obj_soul.x + distance_soul*(global.num_active_members-1),
-	                    obj_soul.y
-	                );	
-			}
+		            scr_menu_soul_position(
+		                obj_soul.x + distance_soul * (selected_member_equip),
+		                obj_soul.y
+		            );
+		        }
 
-            scr_sound_play(snd_menumove);
-        }
+		        scr_sound_play(snd_menumove);
+		    }
+		}
 
-        if (keyboard_check_pressed(global.right))
-        {
-            keyboard_clear(global.right);
 
-            if (selected_member_equip < global.num_active_members - 1)
-            {
-                selected_member_equip++;
+		// Next party member.
+		if (keyboard_check_pressed(global.right))
+		{
+		    keyboard_clear(global.right);
 
-                scr_menu_soul_position(
-                    obj_soul.x + distance_soul,
-                    obj_soul.y
-                );
-            }
-			else
-			{
-				 selected_member_equip = 0;
+		    if (array_length(global.party_order) > 1)
+		    {
+		        if (selected_member_equip < array_length(global.party_order) - 1)
+		        {
+		            selected_member_equip++;
 
-	                scr_menu_soul_position(
-	                    obj_soul.x - distance_soul*(global.num_active_members-1),
-	                    obj_soul.y
-	                );	
-			}
+		            scr_menu_soul_position(
+		                obj_soul.x + distance_soul,
+		                obj_soul.y
+		            );
+		        }
+		        else
+		        {
+		            selected_member_equip = 0;
 
-            scr_sound_play(snd_menumove);
-        }
+		            scr_menu_soul_position(
+		                obj_soul.x - distance_soul * (array_length(global.party_order) - 1),
+		                obj_soul.y
+		            );
+		        }
+
+		        scr_sound_play(snd_menumove);
+		    }
+		}
 
         if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
         {
+			snd_play(snd_select);
+			
             // The selected character is already determined by party_order.
             selecting_person = false;
             selecting_bars = true;
 
             last_x = obj_soul.x;
-
+            
+			if last_y == 0
             scr_menu_soul_position(x + 315, y + 276 - 145);
+			else
+			scr_menu_soul_position(x + 315, last_y);
+			obj_soul.sprite_index = spr_soul;
+			obj_soul.menu_animation = false;
+			obj_soul.image_speed = 0;
+			obj_soul.image_index = 0;
 
             //image_index = 4;
 
@@ -1109,6 +1137,8 @@ if (equip_menu_active)
         line_1 = (selected_bar == 0);
         line_2 = (selected_bar == 1);
         line_3 = (selected_bar == 2);
+		
+		last_y = obj_soul.y;
 
         if (keyboard_check_pressed(global.up))
         {
@@ -1176,8 +1206,9 @@ if (equip_menu_active)
 
         if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
         {
-            last_y = obj_soul.y;
-
+			
+			snd_play(snd_select);
+			
             selecting_bars = false;
 			
 			// Determine which equipment list is being opened.
@@ -1320,9 +1351,9 @@ if (equip_menu_active)
                     scr_menu_soul_position(x + 315, last_y);
 
 
-                    if (!audio_is_playing(snd_heavyswing))
+                    if (!audio_is_playing(snd_smallswing))
                     {
-                        audio_play_sound(snd_heavyswing, 2, false);
+                        audio_play_sound(snd_smallswing, 2, false);
                     }
                 }
                 else
@@ -1441,9 +1472,9 @@ if (equip_menu_active)
                     equipment_y = obj_soul.y - y;
                     scr_menu_soul_position(x + 315, last_y);
 
-                    if (!audio_is_playing(snd_heavyswing))
+                    if (!audio_is_playing(snd_smallswing))
                     {
-                        audio_play_sound(snd_heavyswing, 2, false);
+                        audio_play_sound(snd_smallswing, 2, false);
                     }
                 }
                 else

@@ -25,7 +25,7 @@ amessage3temp = ""
 amessage5temp= "" // Initialize with appropriate default global.value or empty string
 
 amessagetemp_alpha = 1; // fully opaque initially
-amessagetemp_duration = 3; // display duration in seconds
+amessagetemp_duration = 4.5; // display duration in seconds
 amessagetemp_fade_speed = 0.5; // fade speed in alpha per second§
 acomment = false;
 
@@ -138,3 +138,5 @@ run = "";
 controls = false;
 selected_a_control = false;
 selected_color = c_aqua //The color of the selected option 
+
+image_alpha = 0;

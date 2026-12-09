@@ -52,7 +52,7 @@ function scr_equip_draw_members(_camera_x, _camera_y, _font)
 		var _portrait_color = c_white;
 		
 		 if (_member_index != selected_member_equip)
-		 _portrait_color = #808080;
+		 _portrait_color = #404040;
 
         // --------------------------------------------------
         // DRAW PORTRAIT

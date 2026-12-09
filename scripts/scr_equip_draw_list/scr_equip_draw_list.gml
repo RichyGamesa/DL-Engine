@@ -103,13 +103,21 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
         // DETERMINE ITEM COLOR
         // --------------------------------------------------
 
-        if (!selecting_weapon && !selecting_armor)
+        if (_item_name == " ")
+        {
+            _item_color = #404040;
+        }
+        else if (!selecting_weapon && !selecting_armor)
         {
             _item_color = c_gray;
         }
-        else if (!_can_equip || _item_name == " ")
+        else if (!_can_equip)
         {
             _item_color = c_gray;
+        }
+        else
+        {
+            _item_color = c_white;
         }
 
 
@@ -133,7 +141,7 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
                 1
             );
 
-            _item_name = "------------";
+            _item_name = "---------";
         }
         else if (_is_armor)
         {
@@ -184,4 +192,5 @@ function scr_equip_draw_list(font = fnt_dt_mono_text_dark)
     draw_set_color(c_white);
 
     draw_surface(viewport_surface, view_x, view_y);
+
 }
