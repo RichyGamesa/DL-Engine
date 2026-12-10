@@ -3,6 +3,9 @@
 
 function scr_equip_draw_descriptions(_camera_x, _camera_y, font = fnt_dt_mono_text_dark)
 {
+	if (selecting_person)
+	return;
+	
     var _description = "";
 
     // ==================================================

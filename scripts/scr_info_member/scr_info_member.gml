@@ -11,7 +11,7 @@ if argument0 = "Susie"
 {
 draw_lv = global.member_LV[1]
 draw_title = global.member_title[1]
-global.member_info = "The RUDE warrior that stopped ATTACKing"
+global.member_info = "The RUDE warrior of HOPE"
 	
 }
 if argument0 = "Ralsei"

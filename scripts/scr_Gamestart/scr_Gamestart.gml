@@ -178,6 +178,38 @@ scr_spell_map()
 scr_get_spells("Kris")
 
 
+// ==================================================
+// CHARACTERISTICS
+// ==================================================
+
+global.characteristics_Kris =
+[
+    {},
+	{},
+    { name: "Guts", value: 2, icon: spr_symbol_mini_guts }
+];
+
+global.characteristics_Susie =
+[
+    { name: "Rudeness", value: 89, icon: spr_symbol_mini_evil },
+    { name: "Purple", value: true, icon: spr_symbol_mini_evil },
+    { name: "Guts", value: 2, icon: spr_symbol_mini_guts }
+];
+
+global.characteristics_Ralsei =
+[
+    { name: "Sweetness", value: 97, icon: spr_symbol_mini_sweet },
+    { name: "Fluffiness", value: 2, icon: spr_symbol_mini_fluffy },
+    { name: "Guts", value: 0, icon: spr_symbol_mini_guts }
+];
+
+global.characteristics_Toriel =
+[
+    { name: "Fireness", value: 0, icon: spr_symbol_mini_guts },
+    { name: "Protectiveness", value: 0, icon: spr_symbol_mini_shield },
+    { name: "Guts", value: 0, icon: spr_symbol_mini_guts }
+];
+
 
 global.member[0] = true;   //Kris is in the party
 global.member_LV[0] = 3;

@@ -12,14 +12,14 @@ if (instance_exists(obj_menu_dark))
     var _x = 0; // Starting x position for the first item
 	
 	draw_sprite(sMenu_dark,selected_button,t_x,t_y -6)
-	if (key_menu or item_menu or toss) or (selecting_bars) or (selecting_weapon or selecting_armor)
+	if (key_menu or item_menu or toss) or ((selecting_bars) or (selecting_weapon or selecting_armor) and !selecting_person) or selecting_magic
 	draw_sprite(sMenu_dark,8,t_x,t_y -6)
 
 
     draw_set_font(font);
     draw_set_color(c_white);
 
-    if !selecting_item and (!key_menu and !item_menu and !toss) and !selecting_bars and (!selecting_armor) and !selecting_weapon
+    if !selecting_item and (!key_menu and !item_menu and !toss) and (!selecting_bars and ((!selecting_armor) and !selecting_weapon) or selecting_person) and !selecting_magic
     draw_text(t_x + 520, t_y + 19, "D$ " + string(global.gold));
 	
 	/*
@@ -466,7 +466,7 @@ if (equip_menu_active)
 {
     // Menu background.
     draw_sprite_ext(
-        spr_menu_weapons,
+        spr_menu_equip,
         image_index,
         t_x + 50,
         t_y + 79,
@@ -495,313 +495,50 @@ scr_equip_draw_list();
 
 scr_equip_draw_scroll_indicator();
 
-// Info menu
-if (power_menu_active) 
+// ==================================================
+// POWER MENU
+// ==================================================
+
+if (power_menu_active)
 {
-    draw_sprite_ext(spr_menu_power, 0, t_x + 86, t_y + 100, 2, 2, 0, c_white, 1);
-    var member_name; // Define outside the loop
-    var member_index; // Define outside the loop
-    var kris_face_x = t_x + 270 - 110; // Corrected variable assignment
-    var kris_face_y = t_y + 276 - 5 - 102;
-    var simbol_atk = spr_symbol_mini_sword;
-    var empty_text = "---------";
-	// Get the current time in milliseconds
-    var time = current_time;
-
-    if (selecting_magic == true) // Write description of the spell regardless if there are party members or not
-    {
-        // Draw the spell description
-        draw_set_font(font);
-        if (spell_desc != "") 
-        {
-            draw_text_ext(t_x + 30, t_y + 20, spell_desc, 20, 450);
-        }
-    }
-
-    draw_set_font(font);
-    draw_text_transformed(kris_face_x - 35, kris_face_y + 58,  "Attack:  ", 1.05, 1.05, 0);
-    draw_text_transformed(kris_face_x - 35, kris_face_y + 82,  "Defense: ", 1.05, 1.05, 0);
-    draw_text_transformed(kris_face_x - 35, kris_face_y + 105, "Magic:   ", 1.05, 1.05, 0);
-    draw_sprite_ext(spr_symbol_mini_shield, 0, kris_face_x - 55, kris_face_y + 82, 1.9, 1.9, 0, c_white, 1);
-    draw_sprite_ext(spr_symbol_mini_mag, 0, kris_face_x - 55, kris_face_y + 105, 1.9, 1.9, 0, c_white, 1);
-
-    var atk, df, mag; // Variables to hold stats
-
-    if (scr_is_member_active("Kris")) 
-    {
-        if (global.num_active_members == 1) 
-        {
-            draw_set_font(font);
-            draw_text(kris_face_x, kris_face_y - 45, "Kris");
-            draw_text(kris_face_x + 130, kris_face_y - 35, "LV " + string(draw_lv) + " - " + string(draw_title));
-            draw_text_ext(kris_face_x + 130, kris_face_y - 20, global.member_info, 18, 230);
-            draw_sprite_ext(simbol_atk, 0, kris_face_x - 55, kris_face_y + 58, 1.9, 1.9, 0, c_white, 1);
-            
-            // Empty text lines for Kris with a 10% chance for "DOG"
-            draw_set_color(c_gray);
-            var line_1_info = draw_text_transformed(kris_face_x - 35, kris_face_y + 129, empty_text, 1.15, 1.15, 0);
-			if dog < 9
-			{
-            var line_2_info = draw_text_transformed(kris_face_x - 35, kris_face_y + 153, empty_text, 1.15, 1.15, 0);
-			}
-			if dog >= 9
-			{
-			draw_set_color(c_white)
-		    
-			draw_sprite_ext(spr_symbol_mini_dog, 0, kris_face_x - 55, kris_face_y + 153, 1.9, 1.9, 0, c_white, 1);
-            var line_2_info = draw_text_transformed(kris_face_x - 35, kris_face_y + 153, "Dog", 1.15, 1.15, 0);
-			// Calculate whether 1.5 seconds (1500 ms) have passed
-            if ((time div 1500) mod 2 == 0) {
-            // Draw the first frame (index 0)
-           draw_sprite_ext(spr_dog_sleep,0,kris_face_x + 85, kris_face_y + 153, 1.5, 1.5, 0,c_white,1);
-           } else {
-           // Draw the second frame (index 1)
-            draw_sprite_ext(spr_dog_sleep,1,kris_face_x + 85, kris_face_y + 153, 1.5, 1.5, 0,c_white,1);
-           }
-			draw_set_color(c_gray);
-			}
-		    
-            draw_set_color(c_white);
-			draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x - 55, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-		    var line_3_info = draw_text_transformed(kris_face_x - 35, kris_face_y + 174, "Guts:    ", 1.15, 1.15, 0);
-            draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x + 85, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-			draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x + 105, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-
-            // Fetch Kris's stats
-            atk = global.real_atk_K;
-            df = global.real_df_K;
-            mag = global.real_mag_K;
-
-            draw_text_transformed(kris_face_x + 85, kris_face_y + 58, string(atk), 1.05, 1.05, 0);
-            draw_text_transformed(kris_face_x + 85, kris_face_y + 82, string(df), 1.05, 1.05, 0);
-            draw_text_transformed(kris_face_x + 85, kris_face_y + 105, string(mag), 1.05, 1.05, 0);
-
-            // Get the selected party member's name
-            var members_name = global.party_order[selected_info];
-
-            // Ensure member_name is correctly used here
-            var member_spells = global.spells_map[? members_name];
-
-            // Draw the spells and descriptions
-            for (var k = 0; k < array_length(member_spells); k++) 
-            {
-                var spell = member_spells[k]; // Define the spell variable here
-                var spell_text = string(spell.tpCost) + "% " + string(spell.name);
-                draw_set_color(c_gray);
-                draw_text_transformed(t_x + 335, t_y + 245 + (k * 25), spell_text, 1.1, 1.1, 0);
-                draw_set_color(c_white);
-                if (k == selected_power) 
-                {
-                    spell_desc = spell.description;
-                }
-            }
-        } 
-        else 
-        {
-            kris_face_x = t_x + 270 - 160;
-        }
-        draw_sprite_ext(spr_kris_head, 0, kris_face_x, kris_face_y, 2, 2, 0, c_white, 1);
-    }
-
-    // Draw other members based on global.party_order
-    for (var i = 0; i < array_length(global.party_order); i++) 
-    {
-        var member_order = global.party_order[i]; // Correct assignment of member name
-        member_index = -1;
-
-        // Find the index of the member in global.memberData
-        for (var j = 1; j < array_length(global.memberData); j++) 
-        {
-            if (global.memberData[j].name == member_order) 
-            {
-                member_index = j;
-                break;
-            }
-        }
-
-        if (member_index != -1 && global.member[member_index]) 
-        {
-            var member = global.memberData[member_index];
-            var power_face_sprite = member.face;
-            var power_face_x = 0;
-            var power_face_y = t_y + 276 - 5 - 102;
-
-            if (global.num_active_members == 2) 
-            {
-                power_face_x = t_x + 315 - 150;
-            } 
-            else 
-            {
-                power_face_x = t_x + 100 + i * 50;
-            }
-
-            // Fetch the stats for the member
-            if (member.name == "Kris") 
-			{
-                atk = global.real_atk_K;
-                df = global.real_df_K;
-                mag = global.real_mag_K;
-            } 
-			else if (member.name == "Susie") 
-			{
-                simbol_atk = spr_simbol_axe;
-                atk = global.real_atk_S;
-                df = global.real_df_S;
-                mag = global.real_mag_S;
-            } 
-			else if (member.name == "Ralsei") 
-			{
-                simbol_atk = spr_simbol_scarf;
-                atk = global.real_atk_R;
-                df = global.real_df_R;
-                mag = global.real_mag_R;
-            } 
-			else if (member.name == "Toriel")
-			{
-                simbol_atk = spr_simbol_book;
-                atk = global.real_atk_T;
-                df = global.real_df_T;
-                mag = global.real_mag_T;
-             }
-
-            // Check if this is the selected member
-            if (i == selected_info) 
-            {
-                draw_text_transformed(kris_face_x + 135, kris_face_y + 58,  string(atk), 1.05, 1.05, 0);
-                draw_text_transformed(kris_face_x + 135, kris_face_y + 82,  string(df), 1.05, 1.05, 0);
-                draw_text_transformed(kris_face_x + 135, kris_face_y + 105, string(mag), 1.05, 1.05, 0);
-                draw_sprite_ext(simbol_atk, 0, kris_face_x - 5, kris_face_y + 58, 1.6, 1.6, 0, c_white, 1);
-
-             // Draw different texts and sprites for each party member
-            if (member.name == "Susie")
-			{
-				draw_sprite_ext(spr_symbol_mini_evil, 0, kris_face_x - 5, kris_face_y + 129, 1.9, 1.9, 0, c_white, 1);
-                var susie_line_1 = draw_text_transformed(kris_face_x + 15, kris_face_y + 129, "Rudeness:", 1.15, 1.15, 0);
-				draw_text_transformed(kris_face_x + 135, kris_face_y + 129, "89", 1.05, 1.05, 0);
-				draw_sprite_ext(spr_symbol_mini_evil, 0, kris_face_x - 5, kris_face_y + 153, 1.9, 1.9, 0, c_white, 1);
-                var susie_line_2 = draw_text_transformed(kris_face_x + 15, kris_face_y + 153, "Purple:  ", 1.15, 1.15, 0);
-				draw_text_transformed(kris_face_x + 135, kris_face_y + 153, "Yes", 1.05, 1.05, 0);
-				draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x - 5, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-                var susie_line_3 = draw_text_transformed(kris_face_x + 15, kris_face_y + 174, "Guts:    ", 1.15, 1.15, 0);
-                draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x + 135, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-				draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x + 155, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-			} 
-			else if (member.name == "Ralsei") 
-			{
-                draw_sprite_ext(spr_symbol_mini_sweet, 0, kris_face_x - 5, kris_face_y + 129, 1.9, 1.9, 0, c_white, 1);
-                var ralsei_line_1 = draw_text_transformed(kris_face_x + 15, kris_face_y + 129, "Sweetness:  ", 1.05, 1.05, 0);
-				draw_text_transformed(kris_face_x + 135, kris_face_y + 129, "97", 1.05, 1.05, 0);
-				draw_sprite_ext(spr_symbol_mini_fluffy, 0, kris_face_x - 5, kris_face_y + 153, 1.9, 1.9, 0, c_white, 1);
-                var ralsei_line_2 = draw_text_transformed(kris_face_x + 15, kris_face_y + 153, "Fluffiness: ", 0.9, 0.9, 0);
-				draw_sprite_ext(spr_symbol_mini_fluffy, 0, kris_face_x + 135, kris_face_y + 153, 1.9, 1.9, 0, c_white, 1);
-				draw_sprite_ext(spr_symbol_mini_fluffy, 0, kris_face_x + 155, kris_face_y + 153, 1.9, 1.9, 0, c_white, 1);
-                draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x - 5, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-		        var ralsei_line_3 = draw_text_transformed(kris_face_x + 15, kris_face_y + 174, "Guts:    ", 1.15, 1.15, 0);
-
-            } 
-			else if (member.name == "Toriel") 
-			{
-
-                var toriel_line_1 = draw_text_transformed(kris_face_x + 15, kris_face_y + 129, "Fireness:        ", 1.15, 1.15, 0);
-                var toriel_line_2 = draw_text_transformed(kris_face_x + 15, kris_face_y + 153, "Protectiveness:  ", 1.15, 1.15, 0);
-                var toriel_line_3 = draw_text_transformed(kris_face_x + 15, kris_face_y + 174, "Guts:            ", 1.15, 1.15, 0);
-
-            }
-
-            //Draw party member names and description
-            draw_text(kris_face_x + 35, power_face_y - 45, member.name);
-            draw_text(kris_face_x + 180, kris_face_y - 35, "LV " + string(draw_lv) + " - " + string(draw_title));
-            draw_text_ext(kris_face_x + 180, kris_face_y - 20, global.member_info, 18, 230);
+	 // Menu background.
+    draw_sprite_ext(
+        spr_menu_power,
+        image_index,
+        t_x + 50,
+        t_y + 79,
+        2,
+        2,
+        0,
+        c_white,
+        1
+    );
 
 
-                // Draw the spells and descriptions
-                var members_name = global.party_order[selected_info];
-                var member_spells = global.spells_map[? members_name];
-                for (var k = 0; k < array_length(member_spells); k++) 
-                {
-                    var spell = member_spells[k]; // Define the spell variable here
-                    var spell_text = string(spell.tpCost) + "% " + string(spell.name);
-                    draw_set_color(c_gray);
-                    draw_text_ext_transformed(t_x + 335, t_y + 245 + (k * 25), spell_text,17,250, 1.05, 1.05, 0);
-                    draw_set_color(c_white);
-                    if (k == selected_power) 
-                    {
-                        spell_desc = spell.description;
-                    }
-                }
-            }
+    // Party members and their information.
+    scr_power_draw_members(t_x, t_y, font);
 
-            //Draw the face
-			draw_sprite_ext(power_face_sprite, 0, power_face_x, power_face_y - 8, 2, 2, 0, c_white, 1);
-           
+    // Spell list.
+    scr_power_draw_spells(t_x, t_y, font);
+	
+	//
+	scr_power_draw_stat_labels(t_x, t_y, font);
 
+    //
+    scr_power_draw_members(t_x, t_y, font);
 
-        }
-    }
+    //
+    scr_power_draw_stats(
+        t_x,
+        t_y,
+        font,
+        global.party_order[selected_info]
+    );
 
-    // Draw Kris stats and spells if Kris is selected
-    if (selected_info == 0 && global.num_active_members > 1) 
-    {
-        draw_set_font(font);
-		draw_text(kris_face_x + 35, power_face_y - 45, "Kris");  //draw the name
-		draw_text(kris_face_x + 180, kris_face_y - 35, "LV " + string(draw_lv) + " - " + string(draw_title));
-        draw_text_ext(kris_face_x + 180, kris_face_y - 20, global.member_info, 18, 230);
-			
-        draw_sprite_ext(spr_symbol_mini_sword, 0, kris_face_x - 5, kris_face_y + 58, 1.9, 1.9, 0, c_white, 1);
-
-            // Fetch Kris's stats
-            atk = global.real_atk_K;
-            df = global.real_df_K;
-            mag = global.real_mag_K;
-
-        draw_text_transformed(kris_face_x + 135, kris_face_y + 58, string(atk), 1.05, 1.05, 0);
-        draw_text_transformed(kris_face_x + 135, kris_face_y + 82, string(df), 1.05, 1.05, 0);
-        draw_text_transformed(kris_face_x + 135, kris_face_y + 105, string(mag), 1.05, 1.05, 0);
-        
-		    // Empty text lines for Kris with a 10% chance for "DOG"
-            draw_set_color(c_gray);
-            var line_1_info = draw_text_transformed(kris_face_x + 15, kris_face_y + 129, empty_text, 1.15, 1.15, 0);
-			if dog < 9
-			{
-            var line_2_info = draw_text_transformed(kris_face_x + 15, kris_face_y + 153, empty_text, 1.15, 1.15, 0);
-			}
-			if dog >= 9
-			{
-			draw_set_color(c_white)
-			draw_sprite_ext(spr_symbol_mini_dog,0,kris_face_x - 5, kris_face_y + 153,1.9,1.9,0,c_white,1)
-            var line_2_info = draw_text_transformed(kris_face_x + 15, kris_face_y + 153, "Dog", 1.15, 1.15, 0);
-			// Calculate whether 1.5 seconds (1500 ms) have passed
-            if ((time div 1500) mod 2 == 0) {
-            // Draw the first frame (index 0)
-           draw_sprite_ext(spr_dog_sleep,0,kris_face_x + 135, kris_face_y + 153, 1.5, 1.5, 0,c_white,1);
-           } else {
-           // Draw the second frame (index 1)
-            draw_sprite_ext(spr_dog_sleep,1,kris_face_x + 135, kris_face_y + 153, 1.5, 1.5, 0,c_white,1);
-           }
-			draw_set_color(c_gray);
-			}
-			draw_set_color(c_white);
-			draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x - 5, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-		    var line_3_info = draw_text_transformed(kris_face_x + 15, kris_face_y + 174, "Guts:    ", 1.15, 1.15, 0);
-            draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x + 135, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-			draw_sprite_ext(spr_symbol_mini_guts, 0, kris_face_x + 155, kris_face_y + 174, 1.9, 1.9, 0, c_white, 1);
-            
-		
-        // Draw the spells and descriptions
-        var member_spells = global.spells_map[? "Kris"];
-        for (var k = 0; k < array_length(member_spells); k++) 
-        {
-            var spell = member_spells[k]; // Define the spell variable here
-            var spell_text = string(spell.tpCost) + "% " + string(spell.name);
-            draw_set_color(c_gray);
-            draw_text_transformed(t_x + 335, t_y + 245 + (k * 25), spell_text, 1.1, 1.1, 0);
-            draw_set_color(c_white);
-            if (k == selected_power) 
-            {
-                spell_desc = spell.description;
-            }
-        }
-    }
+    // Selected spell description.
+    scr_power_draw_descriptions(t_x, t_y, font);
+	
+	scr_power_draw_characteristics(t_x, t_y, font,global.party_order[selected_info])
 }
 
 

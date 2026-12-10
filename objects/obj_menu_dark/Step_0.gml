@@ -396,35 +396,38 @@ else if (
 	
 	
 	// --------------------------------------------------
-    // Power submenu
-    // --------------------------------------------------
+	// Power submenu
+	// --------------------------------------------------
 
-    if (power_menu_active)
-    {
-        if (!selecting_magic)
-        {
-            power_menu_active = false;
-            active = true;
+	if (power_menu_active)
+	{
+	    if (!selecting_magic)
+	    {
+	        //selected_info = 0;
 
-            selected_button -= 4;
+	        power_menu_active = false;
+	        active = true;
 
-            scr_menu_soul_destroy();
+	        selected_button -= 4;
 
-            keyboard_clear(ord("X"));
-            keyboard_clear(vk_shift);
-        }
-        else
-        {
-            scr_menu_soul_position(last_x, y + 150);
+	        scr_menu_soul_destroy();
 
-            //image_index = 2;
-            selected_power = -999;
-            selecting_magic = false;
+	        keyboard_clear(ord("X"));
+	        keyboard_clear(vk_shift);
+	    }
+	    else
+	    {
+	        // Return to the previously selected character.
+	        selecting_magic = false;
+	        selected_power = -999;
 
-            keyboard_clear(ord("X"));
-            keyboard_clear(vk_shift);
-        }
-    }
+	        scr_menu_soul_position(last_x, y + 150);
+
+	        keyboard_clear(ord("X"));
+	        keyboard_clear(vk_shift);
+	        keyboard_clear(global.cancel);
+	    }
+	}
 
 
     // --------------------------------------------------
@@ -506,7 +509,7 @@ if (active)
                     active = false;
 
                     power_menu_active = true;
-                    selected_info = 0;
+                    //selected_info = 0;
                     selecting_magic = false;
 
                     dog = random_range(1, 10);
@@ -1502,15 +1505,30 @@ if (equip_menu_active)
 
 
 
+
 // ==================================================
 // 11. POWER / INFO MENU
 // ==================================================
 
 if (power_menu_active)
 {
-    // Get the selected party member's spells.
+    // ==================================================
+    // INITIALIZATION
+    // ==================================================
+
+    // Validate the selected party member.
+    if (
+        selected_info < 0
+        || selected_info >= array_length(global.party_order)
+    )
+    {
+        selected_info = 0;
+    }
+
+    // Get the selected character.
     name_selected = global.party_order[selected_info];
 
+    // Get this character's spells.
     var _spell_array = scr_get_spells(name_selected);
 
     array_spell = array_length(_spell_array);
@@ -1519,138 +1537,197 @@ if (power_menu_active)
         array_spell = 1;
 
 
-    // --------------------------------------------------
-    // Create SOUL
-    // --------------------------------------------------
 
-    var _soul_x = x + 270 - 150;
-    var _soul_y = y + 276 - 5 - 102;
+		
+    
+	// ==================================================
+	// SOUL POSITION
+	// ==================================================
 
-    if (!instance_exists(obj_soul))
-    {
-        if (global.num_active_members == 1)
-        {
-            scr_menu_soul_create(_soul_x + 53, y + 150, -999999);
-        }
-        else if (global.num_active_members == 2)
-        {
-            distance_soul = 55;
+	var _soul_x = x + 270 - 150;
+	var _soul_y = y + 276 - 5 - 102;
 
-            scr_menu_soul_create(_soul_x, _soul_y - 20, -999999);
-        }
-        else if (global.num_active_members == 3)
-        {
-            distance_soul = 45;
-
-            scr_menu_soul_create(_soul_x, _soul_y - 20, -999999);
-        }
-    }
+	// Use the same spacing as the Equip menu.
+	if (global.num_active_members == 2)
+		   distance_soul = 100;
+	else if (global.num_active_members == 3)
+		   distance_soul = 50;
 
 
-    // Only one party member means there is no selection to make.
-    if (global.num_active_members == 1)
-        selected_info = 0;
+	// ==================================================
+	// CREATE SOUL
+	// ==================================================
 
-    if (instance_exists(obj_soul))
-        show_debug_message("X SOUL = " + string(obj_soul.x));
+	if (!instance_exists(obj_soul))
+	{
+		   if (global.num_active_members == 1)
+		   {
+		       scr_menu_soul_create(_soul_x + 48, y + 150, -999999);
+		   }
+		   else
+		   {
+		       scr_menu_soul_create(_soul_x - 5, _soul_y - 15, -999999);
+		   }
+	}
 
 
-    // --------------------------------------------------
-    // Select party member
-    // --------------------------------------------------
+    // ==================================================
+    // SELECT PARTY MEMBER
+    // ==================================================
 
     if (!selecting_magic)
     {
-        if (keyboard_check(global.left))
+        // Only one party member means there is no selection to make.
+        if (global.num_active_members == 1)
         {
-            keyboard_clear(global.left);
+            selected_info = 0;
+        }
 
+        // Use the animated arrows while selecting a character.
+        obj_soul.sprite_index = spr_soul_arrows;
+        obj_soul.menu_animation = true;
+        obj_soul.image_speed = 1;
+
+
+        // --------------------------------------------------
+        // Navigation
+        // --------------------------------------------------
+        
+		var max_member = array_length(global.party_order) - 1;
+		
+        if (keyboard_check_pressed(global.left))
+        {
+			scr_sound_play(snd_menumove);
+			
             if (selected_info > 0)
             {
                 selected_info--;
-
-                scr_menu_soul_position(
-                    obj_soul.x - distance_soul,
-                    obj_soul.y
-                );
+ 
             }
+			else
+			{
+				selected_info = max_member
+			}
 
-            audio_play_sound(snd_menumove, 2, false);
+            keyboard_clear(global.left);
         }
 
-        if (keyboard_check(global.right))
+        if (keyboard_check_pressed(global.right))
         {
-            keyboard_clear(global.right);
-
-            if (selected_info < global.num_active_members - 1)
+			scr_sound_play(snd_menumove);
+			
+            if (selected_info < max_member)
             {
                 selected_info++;
 
-                scr_menu_soul_position(
-                    obj_soul.x + distance_soul,
-                    obj_soul.y
-                );
-
                 dog = random_range(1, 10);
+
+                
             }
+			else
+			{
+				selected_info = 0;
+			}
 
-            audio_play_sound(snd_menumove, 2, false);
+            keyboard_clear(global.right);
         }
+		
+		// --------------------------------------------------
+		// Calculate SOUL position
+		// --------------------------------------------------
+
+		if (global.num_active_members == 1)
+		{
+		    scr_menu_soul_position(
+		        _soul_x + 48,
+		        y + 150
+		    );
+		}
+		else
+		{
+		    scr_menu_soul_position(
+		        _soul_x - 5 + (selected_info * distance_soul),
+		        _soul_y - 15
+		    );
+		}
 
 
-        // Enter the magic selection.
+
+        // --------------------------------------------------
+        // Enter abilities
+        // --------------------------------------------------
+
         if (
-            keyboard_check(vk_enter)
-            || keyboard_check(ord("Z"))
+            keyboard_check_pressed(ord("Z"))
+            || keyboard_check_pressed(vk_enter)
         )
         {
-            last_x = obj_soul.x;
-
-            scr_menu_soul_position(x + 306, y + 245);
-
             selecting_magic = true;
             selected_power = 0;
 
-            //image_index = 4;
+            // Use the normal SOUL for the abilities list.
+            obj_soul.sprite_index = spr_soul;
+            obj_soul.menu_animation = false;
+            obj_soul.image_speed = 0;
+            obj_soul.image_index = 0;
+
+            scr_menu_soul_position(x + 327, y + 252);
+
+            snd_play(snd_select);
+
+            keyboard_clear(ord("Z"));
+            keyboard_clear(vk_enter);
         }
     }
 
 
-    // --------------------------------------------------
-    // Select magic
-    // --------------------------------------------------
+    // ==================================================
+    // SELECT MAGIC / ABILITIES
+    // ==================================================
 
-    if (selecting_magic)
+    else if (selecting_magic)
     {
-        if (keyboard_check(global.up))
-        {
-            keyboard_clear(global.up);
+        // Keep the normal SOUL sprite while selecting abilities.
+        obj_soul.sprite_index = spr_soul;
+        obj_soul.menu_animation = false;
+        obj_soul.image_speed = 0;
 
+        if (keyboard_check_pressed(global.up))
+        {
             if (selected_power > 0)
             {
                 selected_power--;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y - 25);
+                scr_menu_soul_position(
+                    obj_soul.x,
+                    obj_soul.y - 25
+                );
+
+                scr_sound_play(snd_menumove);
             }
 
-            audio_play_sound(snd_menumove, 2, false);
+            keyboard_clear(global.up);
         }
 
-        if (keyboard_check(global.down))
+        if (keyboard_check_pressed(global.down))
         {
-            keyboard_clear(global.down);
-
             if (selected_power < array_spell - 1)
             {
                 selected_power++;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y + 25);
+                scr_menu_soul_position(
+                    obj_soul.x,
+                    obj_soul.y + 25
+                );
+
+                scr_sound_play(snd_menumove);
             }
 
-            audio_play_sound(snd_menumove, 2, false);
+            keyboard_clear(global.down);
         }
     }
 }
+
 
 
 // ==================================================

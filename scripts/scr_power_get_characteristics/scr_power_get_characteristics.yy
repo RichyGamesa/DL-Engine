@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_power_get_characteristics",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_power_get_characteristics",
+  "parent":{
+    "name":"characteristics",
+    "path":"folders/Scripts/Menu_dark/Power_menu/characteristics.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

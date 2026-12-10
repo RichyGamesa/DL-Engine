@@ -6,7 +6,7 @@
   "name":"scr_equip_save_weapon_reaction",
   "parent":{
     "name":"weapon",
-    "path":"folders/Scripts/Menu_dark/weapon.yy",
+    "path":"folders/Scripts/Menu_dark/Equip menu/weapon.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

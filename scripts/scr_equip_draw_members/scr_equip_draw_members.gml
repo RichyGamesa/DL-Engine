@@ -84,8 +84,8 @@ function scr_equip_draw_members(_camera_x, _camera_y, _font)
 
         // Character name.
         draw_text(
-            _face_x - 10,
-            _face_y - 58,
+            _face_x - 15,
+            _face_y - 59,
             _member_name
         );
 
