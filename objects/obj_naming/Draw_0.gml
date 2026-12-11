@@ -716,7 +716,7 @@ if (menu == 2)
         menu = 1;
         sel = 27;
 
-        keyboard_clear(ord("X"));
+        keyboard_clear(global.cancel);
         keyboard_clear(vk_shift);
     }
 

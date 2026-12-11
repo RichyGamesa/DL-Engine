@@ -37,7 +37,7 @@ if keyboard_check(global.right)
 
  if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) 
  {
-   keyboard_clear(ord("Z"))
+   keyboard_clear(global.confirm)
    keyboard_clear(vk_enter)
 
    
@@ -310,7 +310,7 @@ if keyboard_check(global.down)
 		   list_2 = false;
 		   obj_soul.x = t_x + 65;
 		   obj_soul.y = t_y + 380;
-		   keyboard_clear(ord("Z"))
+		   keyboard_clear(global.confirm)
            keyboard_clear(vk_enter)
 		}
 		

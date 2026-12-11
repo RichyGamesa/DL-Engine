@@ -7,12 +7,12 @@ visible =  true
 
 if image_index = 0 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
 	keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 	image_index = 1;
 }
 if image_index = 1 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
 	keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 	image_index = 2;
 }
 if image_index = 1 and keyboard_check_pressed(global.down) {
@@ -20,7 +20,7 @@ if image_index = 1 and keyboard_check_pressed(global.down) {
 }
 if image_index = 2 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
 	keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 	visible = false;
 	instance_create_depth(0,0,-99,oTextbox_light)
 
@@ -33,7 +33,7 @@ if image_index = 2 and keyboard_check_pressed(global.right){
 }
 if image_index = 3 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
 	keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 	visible = false;
 	instance_create_depth(0,0,-99,oTextbox_light)
 	oTextbox_light.text[0] = "* An orb made of trash"
@@ -51,7 +51,7 @@ if image_index = 3 and keyboard_check_pressed(global.right){
 if image_index = 4 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
 	visible = false;
 	keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 	instance_create_depth(0,0,-99,oTextbox_light)
 	oTextbox_light.text[0] = "* You don't want to throw it away"
 	
@@ -66,7 +66,7 @@ if image_index = 0 and keyboard_check_pressed(global.down){
 }
 if image_index = 5 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
 	keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 	image_index = 6
 }
 if image_index = 6 and keyboard_check_pressed(vk_shift){
@@ -87,7 +87,7 @@ if image_index = 7 and keyboard_check_pressed(global.up){
 }
 if image_index = 7 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
 keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 image_index = 8	
 }
 if image_index = 8 and keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter){
@@ -102,7 +102,7 @@ if image_index = 8 and keyboard_check_pressed(global.confirm) or keyboard_check_
 if image_index = 8 and keyboard_check_pressed(global.cancel){
 image_index = 7	
 }
-if keyboard_check_direct(ord("X")){
+if keyboard_check_direct(global.cancel){
 		obj_mainchara.can_move = true
 	active = false
 	instance_destroy()

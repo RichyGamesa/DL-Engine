@@ -1,7 +1,7 @@
 // Step event of NPC object
 /*
 if (place_meeting(x, y, obj_mainchara) && keyboard_check_pressed(global.confirm)) {
-	keyboard_clear(ord("Z"))
+	keyboard_clear(global.confirm)
     global.choice = 0;
     
     if (event != 1) {

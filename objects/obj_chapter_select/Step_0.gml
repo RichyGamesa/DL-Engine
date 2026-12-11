@@ -32,7 +32,7 @@ else if (keyboard_check_pressed(global.down))
 // Handle keyboard input for selecting the button
 if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) {
     keyboard_clear(global.confirm)
-	keyboard_clear(ord("Z"))
+	keyboard_clear(global.confirm)
 	scr_sound_play(snd_select)
 	
 	if selected_chapter != button_count
@@ -71,7 +71,7 @@ keyboard_clear(global.right)
 if keyboard_check_pressed(vk_enter) or keyboard_check_pressed(global.confirm)
 {
     keyboard_clear(global.confirm)
-	keyboard_clear(ord("Z"))
+	keyboard_clear(global.confirm)
 
 if selected_button == 0 //If yes
 {

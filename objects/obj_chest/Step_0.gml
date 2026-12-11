@@ -28,7 +28,7 @@ if (place_meeting(x, y, obj_mainchara)
     if (keyboard_check(global.confirm) || keyboard_check(vk_enter))
     {
         keyboard_clear(vk_enter);
-        keyboard_clear(ord("Z"));
+        keyboard_clear(global.confirm);
 
         // ==========================================
         // LOOT CHEST

@@ -29,6 +29,6 @@ if (keyboard_check_pressed(global.confirm)) or keyboard_check(vk_enter) {
 
  speed = 0;
  keyboard_clear(vk_enter)
- keyboard_clear(ord("Z"))
+ keyboard_clear(global.confirm)
  selected_member.image_speed = 1;
 }

@@ -53,6 +53,7 @@
     {"name":"obj_fake_suzy","order":1,"path":"objects/obj_fake_suzy/obj_fake_suzy.yy",},
     {"name":"obj_menu_wave","order":1,"path":"objects/obj_menu_wave/obj_menu_wave.yy",},
     {"name":"obj_SavePointMenu","order":1,"path":"objects/obj_SavePointMenu/obj_SavePointMenu.yy",},
+    {"name":"rm_legend","order":1,"path":"rooms/rm_legend/rm_legend.yy",},
     {"name":"add_member","order":6,"path":"scripts/add_member/add_member.yy",},
     {"name":"bullet_dam","order":2,"path":"scripts/bullet_dam/bullet_dam.yy",},
     {"name":"DIALOGUE_UNUSED","order":3,"path":"scripts/DIALOGUE_UNUSED/DIALOGUE_UNUSED.yy",},

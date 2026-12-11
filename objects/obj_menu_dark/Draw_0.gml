@@ -543,134 +543,160 @@ if (power_menu_active)
 
 
 //Option menu
-if options_menu_active == true
+if options_menu_active
 {
-  draw_sprite_ext(spr_menu_settings, 0, t_x + 86, t_y + 100, 2, 2, 0, c_white, 1);
+  draw_sprite_ext(spr_menu_config, image_index, t_x + 50, t_y + 77, 2,2, 0, c_white, 1);
   
-  draw_set_font(fnt_dt_mono)
-  if !controls
+  if settings_enabled // just to recreate how the text disappears when you press the go to tile button
   {
-  draw_text_transformed(t_x + 265,t_y + 108,"Config     ",2,2,0)
-  if selected_volume
-  {draw_set_color(c_yellow)}
-  else
-  {draw_set_color(c_white)}
-  draw_text_transformed(t_x + 170,t_y + 150,"Master Volume     " + string(global.volume)+"%",2,2,0)
-  draw_set_color(c_white)
-  draw_text_transformed(t_x + 170,t_y + 180,"Controls",2,2,0)
-  draw_text_transformed(t_x + 170,t_y + 210,"Simplify VFX      " + string(val),2,2,0)
-  draw_text_transformed(t_x + 170,t_y + 240,"Fullscreen        " + string(fullscreen),2,2,0)
-  draw_text_transformed(t_x + 170,t_y + 270,"AutoRun           " + string(run),2,2,0)
-  draw_text_transformed(t_x + 170,t_y + 300,"Return to Title",2,2,0)
-  draw_text_transformed(t_x + 170,t_y + 330,"Back",2,2,0)
-  }
-  else
-  {
-  draw_text_transformed(t_x + 120,t_y + 108,"Function      " + "Key    " + "Gamepad",1.9,1.9,0)
-  if option_selected == 0
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 150,"DOWN           " + key_to_string(global.down),1.8,1.8,0)
-  draw_sprite_ext(controller_down,0,t_x + 480, t_y + 150,1.2,1.2,0,c_white,1)
-  draw_set_color(c_white) 
   
-  if option_selected == 1
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 175,"RIGHT          " + key_to_string(global.right),1.8,1.8,0) 
-  draw_sprite_ext(controller_right,0,t_x + 480, t_y + 175,1.2,1.2,0,c_white,1)
-  draw_set_color(c_white)
+	  draw_set_font(fnt_dt_mono)
+	  if !controls
+	  {
+	  draw_text_transformed(t_x + 270,t_y + 99.5,"CONFIG",2,2,0)
+	  if selected_volume
+	  {draw_set_color(c_yellow)}
+	  else
+	  {draw_set_color(c_white)}
   
-  if option_selected == 2
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 200,"UP             " + key_to_string(global.up),1.8,1.8,0)
-  draw_sprite_ext(controller_up,0,t_x + 480, t_y + 200,1.2,1.2,0,c_white,1)
-  draw_set_color(c_white) 
+	  var _x_value = 430;
   
-  if option_selected == 3
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 225,"LEFT           " + key_to_string(global.left),1.8,1.8,0) 
-  draw_sprite_ext(controller_left,0,t_x + 480, t_y + 225,1.2,1.2,0,c_white,1)
-  draw_set_color(c_white)
+	  draw_text_transformed(t_x + 170,t_y + 149,"Master Volume",2,2,0)
+	  draw_text_transformed(t_x + _x_value,t_y + 149,string(global.volume)+"%",2,2,0)
+	  draw_set_color(c_white)
+	  draw_text_transformed(t_x + 170,t_y + 184.5,"Controls",2,2,0)
   
-    if option_selected == 4
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 250,"CONFIRM        " + key_to_string(global.confirm),1.8,1.8,0)
-  draw_sprite_ext(button_xbox_a,0,t_x + 485, t_y + 255,1.4,1.4,0,c_white,1)
-  draw_set_color(c_white) 
+	  draw_text_transformed(t_x + 170,t_y + 219.55,"Simplify VFX",2,2,0)
+	  draw_text_transformed(t_x + _x_value,t_y + 219.55,string(val),2,2,0)
   
-  if option_selected == 5
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 275,"CANCEL         " + key_to_string(global.cancel),1.8,1.8,0) 
-  draw_sprite_ext(button_xbox_b,0,t_x + 485, t_y + 280,1.4,1.4,0,c_white,1)
-  draw_set_color(c_white)
+	  draw_text_transformed(t_x + 170,t_y + 255,"Fullscreen",2,2,0)
+	  draw_text_transformed(t_x + _x_value,t_y + 255,string(fullscreen),2,2,0)
+
   
-    if option_selected == 6
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 300,"MENU           " + key_to_string(global.menu),1.8,1.8,0)
-  draw_sprite_ext(button_xbox_y,0,t_x + 485, t_y + 305,1.4,1.4,0,c_white,1)
-  draw_set_color(c_white) 
+	  draw_text_transformed(t_x + 170,t_y + 290,"Auto-Run",2,2,0)
+	  draw_text_transformed(t_x + _x_value,t_y + 290,string(run),2,2,0)
   
-  if option_selected == 7
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 325,"Reset to Default",1.8,1.8,0) 
-  draw_set_color(c_white)
   
-  if option_selected == 8
-  {
-	draw_set_color(selected_color)  
-  }
-  else
-  {
-	draw_set_color(c_white)  
-  }
-  draw_text_transformed(t_x + 120,t_y + 350,"Finish",1.8,1.8,0) 
+	  draw_text_transformed(t_x + 170,t_y + 325,"Return to Title",2,2,0)
+	  draw_text_transformed(t_x + 170,t_y + 360,"Back",2,2,0)
+	  }
+	  else
+	  {
+	  draw_text_transformed(t_x + 105,t_y + 99,"Function",2,2,0)
+	  draw_text_transformed(t_x + 325,t_y + 99,"Key",2,2,0)
+	  if option_selected == 0
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 139,"DOWN",2,2,0)
+	  draw_text_transformed(t_x + 325,t_y + 139,key_to_string(global.down),2,2,0)
+	  draw_sprite_ext(controller_down,0,t_x + 480, t_y + 150,1.2,1.2,0,c_white,1)
+	  draw_set_color(c_white) 
+  
+	  if option_selected == 1
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 167,"RIGHT",2,2,0) 
+	  draw_text_transformed(t_x + 325,t_y + 167,key_to_string(global.right),2,2,0)
+	  draw_sprite_ext(controller_right,0,t_x + 480, t_y + 175,1.2,1.2,0,c_white,1)
+	  draw_set_color(c_white)
+  
+	  if option_selected == 2
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 195,"UP",2,2,0)
+	  draw_text_transformed(t_x + 325,t_y + 195,key_to_string(global.up),2,2,0)
+	  draw_sprite_ext(controller_up,0,t_x + 480, t_y + 200,1.2,1.2,0,c_white,1)
+	  draw_set_color(c_white) 
+  
+	  if option_selected == 3
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 223.5,"LEFT",2,2,0) 
+	  draw_text_transformed(t_x + 325,t_y + 223.5,key_to_string(global.left),2,2,0)
+	  draw_sprite_ext(controller_left,0,t_x + 480, t_y + 225,1.2,1.2,0,c_white,1)
+	  draw_set_color(c_white)
+  
+	    if option_selected == 4
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 252,"CONFIRM",2,2,0)
+	  draw_text_transformed(t_x + 325,t_y + 252,key_to_string(global.confirm),2,2,0)
+	  draw_sprite_ext(button_xbox_a,0,t_x + 485, t_y + 255,1.4,1.4,0,c_white,1)
+	  draw_set_color(c_white) 
+  
+	  if option_selected == 5
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 280,"CANCEL" ,2,2,0) 
+	  draw_text_transformed(t_x + 325,t_y + 280,key_to_string(global.cancel),2,2,0)
+	  draw_sprite_ext(button_xbox_b,0,t_x + 485, t_y + 280,1.4,1.4,0,c_white,1)
+	  draw_set_color(c_white)
+  
+	    if option_selected == 6
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 308,"MENU",2,2,0)
+	  draw_text_transformed(t_x + 325,t_y + 308,key_to_string(global.menu),2,2,0)
+	  draw_sprite_ext(button_xbox_y,0,t_x + 485, t_y + 305,1.4,1.4,0,c_white,1)
+	  draw_set_color(c_white) 
+  
+	  if option_selected == 7
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 336,"Reset to default",2,2,0) 
+	  draw_set_color(c_white)
+  
+	  if option_selected == 8
+	  {
+		draw_set_color(selected_color)  
+	  }
+	  else
+	  {
+		draw_set_color(c_white)  
+	  }
+	  draw_text_transformed(t_x + 105,t_y + 364,"Finish",2,2,0) 
+  
+	  }
   
   }
 	

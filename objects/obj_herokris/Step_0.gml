@@ -4,7 +4,7 @@ if place_meeting(x,y,obj_mainchara) and obj_mainchara.can_move and !instance_exi
 if keyboard_check(global.confirm) or keyboard_check(vk_enter)
 {
 keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 
 //this makes it so it sets the pressed as false so the textbox doesn't skip
 if !instance_exists(oTextbox_light)

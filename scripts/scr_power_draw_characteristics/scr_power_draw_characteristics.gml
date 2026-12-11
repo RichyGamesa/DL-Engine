@@ -48,14 +48,22 @@ function scr_power_draw_characteristics(_camera_x, _camera_y, _font, _member_nam
 
         var _characteristic = _characteristics[_characteristic_index];
 
-        if (_characteristic.name == "" || _characteristic.name == " ")
-        {
-            draw_set_color(make_color_rgb(64, 64, 64));
-            draw_text_transformed(_face_x - 35, _draw_y, "???", 1, 1, 0);
-            continue;
-        }
+		// --------------------------------------------------
+		// CHECK CHARACTERISTIC DATA
+		// --------------------------------------------------
+
+		if (!is_struct(_characteristic)
+		    || !variable_struct_exists(_characteristic, "name")
+		    || _characteristic.name == ""
+		    || _characteristic.name == " ")
+		{
+		    draw_set_color(make_color_rgb(64, 64, 64));
+		    draw_text_transformed(_face_x - 35, _draw_y, "???", 1, 1, 0);
+		    continue;
+		}
 		
-		if (sprite_exists(_characteristic.icon))
+		if (variable_struct_exists(_characteristic, "icon")
+        && sprite_exists(_characteristic.icon))
 				{
 				    draw_sprite_ext(
 				        _characteristic.icon, 0,

@@ -38,7 +38,7 @@ if (image_index == 0)
 	{
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
-        keyboard_clear(ord("Z"));
+        keyboard_clear(global.confirm);
         switch (selected_button) 
 		{
             case 0: // Item
@@ -99,7 +99,7 @@ if (image_index == 1)
 		{
             audio_play_sound(snd_select, 10, false);
             keyboard_clear(vk_enter);
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             _x = obj_heart.x;
             _ys = obj_heart.y;
             instance_destroy(obj_heart);
@@ -137,7 +137,7 @@ if (image_index == 1)
  {
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
-        keyboard_clear(ord("Z"))
+        keyboard_clear(global.confirm)
 		scr_itemL(global.light_items[selected_item])
 		show_debug_message("Selected = " + string(selected_item))
         switch (selected_button)
@@ -247,7 +247,7 @@ if (image_index == 3)
 	{
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
-        keyboard_clear(ord("Z"));
+        keyboard_clear(global.confirm);
                 instance_destroy(obj_heart);
 				if instance_exists(oTextbox_light) == false {instance_create_depth(0,0,-99999,oTextbox_light)}
 				oTextbox_light.skippable = false;

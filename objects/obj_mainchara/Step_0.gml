@@ -48,7 +48,7 @@ var run_pressed =
     keyboard_check(vk_shift)
     || keyboard_check(global.cancel);
 
-if (autorun)
+if (global.autorun)
     run_pressed = !run_pressed;
 
 move_spd = run_pressed ? run_spd : walk_spd;

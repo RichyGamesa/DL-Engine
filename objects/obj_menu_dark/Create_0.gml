@@ -132,11 +132,13 @@ armorchar5temp = true
 //Options
 option_selected = 0;
 selected_volume = false;
-val = "No";
+val = "OFF";
 fullscreen = "";
 run = "";
 controls = false;
 selected_a_control = false;
 selected_color = c_aqua //The color of the selected option 
+
+settings_enabled = true;
 
 image_alpha = 0;

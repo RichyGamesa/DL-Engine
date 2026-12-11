@@ -16,7 +16,7 @@ if (started)
  
 if (place_meeting(x, y, obj_mainchara))
 {
-    if (keyboard_check(ord("Z")) || keyboard_check(vk_enter)) 
+    if (keyboard_check(global.confirm) || keyboard_check(vk_enter)) 
 	{
         started = true;
         con = 1;

@@ -1,6 +1,6 @@
 function shop_talk(argument0)
 {
-	keyboard_clear(ord("Z"))
+	keyboard_clear(global.confirm)
 	keyboard_clear(vk_enter)
 
 var txt = instance_create_depth(0,0,-100,oTextbox_shop)

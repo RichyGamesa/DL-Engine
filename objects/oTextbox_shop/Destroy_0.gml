@@ -4,4 +4,4 @@ if instance_exists(obj_shop_normal)
 }
 
 keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)

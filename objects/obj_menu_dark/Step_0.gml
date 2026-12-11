@@ -301,7 +301,7 @@ else if (
 
             selected_button -= 4;
 
-            keyboard_clear(ord("X"));
+            keyboard_clear(global.cancel);
             keyboard_clear(vk_shift);
         }
         else
@@ -326,7 +326,7 @@ else if (
 
                 scr_menu_soul_position(last_x, y + 127);
 
-                keyboard_clear(ord("X"));
+                keyboard_clear(global.cancel);
                 keyboard_clear(vk_shift);
             }
         }
@@ -376,7 +376,7 @@ else if (
 		    //equipment_list_type = "";
 		    //scroll_y = 0;
 
-		    keyboard_clear(ord("X"));
+		    keyboard_clear(global.cancel);
 		    keyboard_clear(global.cancel);
 		    keyboard_clear(vk_shift);
 		}
@@ -389,7 +389,7 @@ else if (
 
             selecting_bars = true;
 
-            keyboard_clear(ord("X"));
+            keyboard_clear(global.cancel);
             keyboard_clear(vk_shift);
         }
     }
@@ -412,7 +412,7 @@ else if (
 
 	        scr_menu_soul_destroy();
 
-	        keyboard_clear(ord("X"));
+	        keyboard_clear(global.cancel);
 	        keyboard_clear(vk_shift);
 	    }
 	    else
@@ -423,7 +423,7 @@ else if (
 
 	        scr_menu_soul_position(last_x, y + 150);
 
-	        keyboard_clear(ord("X"));
+	        keyboard_clear(global.cancel);
 	        keyboard_clear(vk_shift);
 	        keyboard_clear(global.cancel);
 	    }
@@ -434,13 +434,13 @@ else if (
     // Options submenu
     // --------------------------------------------------
 
-    if (options_menu_active)
+    if (options_menu_active) and settings_enabled
     {
         if (selected_volume)
         {
             selected_volume = false;
 
-            keyboard_clear(ord("X"));
+            keyboard_clear(global.cancel);
             keyboard_clear(vk_shift);
         }
         else if (!controls)
@@ -453,7 +453,7 @@ else if (
 
             scr_menu_soul_destroy();
 
-            keyboard_clear(ord("X"));
+            keyboard_clear(global.cancel);
             keyboard_clear(vk_shift);
         }
     }
@@ -485,7 +485,7 @@ if (active)
                     toss = false;
                     key_menu = false;
 
-                    keyboard_clear(ord("Z"));
+                    keyboard_clear(global.confirm);
                     keyboard_clear(vk_enter);
                 break;
 
@@ -500,7 +500,7 @@ if (active)
                     selecting_weapon = false;
                     selecting_armor = false;
 
-                    keyboard_clear(ord("Z"));
+                    keyboard_clear(global.confirm);
                     keyboard_clear(vk_enter);
                 break;
 
@@ -514,7 +514,7 @@ if (active)
 
                     dog = random_range(1, 10);
 
-                    keyboard_clear(ord("Z"));
+                    keyboard_clear(global.confirm);
                     keyboard_clear(vk_enter);
                 break;
 
@@ -523,7 +523,7 @@ if (active)
                     active = false;
                     options_menu_active = true;
 
-                    keyboard_clear(ord("Z"));
+                    keyboard_clear(global.confirm);
                     keyboard_clear(vk_enter);
                 break;
             }
@@ -552,7 +552,7 @@ if (item_menu_active)
     {
         if (keyboard_check_pressed(vk_enter)|| keyboard_check_pressed(global.confirm))
         {
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
 
             last_x = obj_soul.x;
@@ -574,11 +574,11 @@ if (item_menu_active)
     {
         if (!item_menu && !toss)
         {
-            if (keyboard_check(vk_enter)|| keyboard_check(ord("Z")))
+            if (keyboard_check(vk_enter)|| keyboard_check(global.confirm))
             {
                 if (selected_other == 0 && length > 0)
                 {
-                    keyboard_clear(ord("Z"));
+                    keyboard_clear(global.confirm);
                     keyboard_clear(vk_enter);
 
                     item_menu = true;
@@ -592,7 +592,7 @@ if (item_menu_active)
 
                 if (selected_other == 1 && length > 0)
                 {
-                    keyboard_clear(ord("Z"));
+                    keyboard_clear(global.confirm);
                     keyboard_clear(vk_enter);
 
                     toss = true;
@@ -628,7 +628,7 @@ if (key_menu)
             || keyboard_check(vk_enter)
         )
         {
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
 
             scr_key_use(global.items_key[key_selected]);
@@ -663,7 +663,7 @@ if (item_menu)
 
                 scr_menu_soul_alpha(0);
 
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
 
                 show_debug_message("ITEM CONFIRMED");
@@ -690,7 +690,7 @@ if (item_menu)
         selecting_member = false;
         selecting_item = true;
 
-        keyboard_clear(ord("X"));
+        keyboard_clear(global.cancel);
         keyboard_clear(vk_shift);
     }
 
@@ -921,7 +921,7 @@ if (item_menu)
             alarm[0] = 10;
             alarm[1] = 180;
 
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
         }
     }
@@ -939,7 +939,7 @@ if (toss)
         || keyboard_check(vk_enter)
     )
     {
-        keyboard_clear(ord("Z"));
+        keyboard_clear(global.confirm);
         keyboard_clear(vk_enter);
 
         array_delete(global.items_dark, item_selected, 1);
@@ -1104,7 +1104,7 @@ if (equip_menu_active)
 		    }
 		}
 
-        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
+        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
         {
 			snd_play(snd_select);
 			
@@ -1125,7 +1125,7 @@ if (equip_menu_active)
 
             //image_index = 4;
 
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
         }
     }
@@ -1207,7 +1207,7 @@ if (equip_menu_active)
 				selecting_weapon = false;
             }
 
-        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
+        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
         {
 			
 			snd_play(snd_select);
@@ -1256,7 +1256,7 @@ if (equip_menu_active)
 			else
 			    scr_menu_soul_position(x + 350, y + 250);
 
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
         }
     }
@@ -1329,7 +1329,7 @@ if (equip_menu_active)
         // Equip selected weapon
         // --------------------------------------------------
 
-        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
+        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
         {
             amessagetemp_alpha = 1;
 
@@ -1370,7 +1370,7 @@ if (equip_menu_active)
 
             scr_equip_save_weapon_reaction(_member_name);
 
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
         }
     }
@@ -1441,7 +1441,7 @@ if (equip_menu_active)
         // Equip selected armor
         // --------------------------------------------------
 
-        if (keyboard_check_pressed(ord("Z")) || keyboard_check_pressed(vk_enter))
+        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
         {
             amessagetemp_alpha = 1;
 
@@ -1497,14 +1497,11 @@ if (equip_menu_active)
 
 			acomment = (_reaction_text != "");
 
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
         }
     }
 }
-
-
-
 
 // ==================================================
 // 11. POWER / INFO MENU
@@ -1658,7 +1655,7 @@ if (power_menu_active)
         // --------------------------------------------------
 
         if (
-            keyboard_check_pressed(ord("Z"))
+            keyboard_check_pressed(global.confirm)
             || keyboard_check_pressed(vk_enter)
         )
         {
@@ -1675,7 +1672,7 @@ if (power_menu_active)
 
             snd_play(snd_select);
 
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
         }
     }
@@ -1728,17 +1725,14 @@ if (power_menu_active)
     }
 }
 
-
-
 // ==================================================
 // 12. OPTIONS MENU
 // ==================================================
 
-if (options_menu_active)
+if (options_menu_active) and settings_enabled
 {
     // Create SOUL if it does not exist.
-    scr_menu_soul_create(x + 140, y + 160, -999999999);
-
+    scr_menu_soul_create(x + 153, y + 167, -999999999);
 
     // --------------------------------------------------
     // Main options navigation
@@ -1752,11 +1746,16 @@ if (options_menu_active)
             {
                 option_selected--;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y - 30);
+                scr_menu_soul_position(obj_soul.x, obj_soul.y - 35);
 
-                scr_sound_play(snd_menumove);
             }
-
+			/*else
+			{
+				option_selected = 6
+				scr_menu_soul_position(x + 153, y + 167 + 6*35);
+			}*/
+            
+			scr_sound_play(snd_menumove);
             keyboard_clear(global.up);
         }
 
@@ -1766,15 +1765,20 @@ if (options_menu_active)
             {
                 option_selected++;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y + 30);
+                scr_menu_soul_position(obj_soul.x, obj_soul.y + 35);
 
-                scr_sound_play(snd_menumove);
             }
-
+			/*else
+			{
+				option_selected = 0;
+				scr_menu_soul_position(x + 153, y + 167);
+			}*/
+            
+			
+			scr_sound_play(snd_menumove);
             keyboard_clear(global.down);
         }
     }
-
 
     // --------------------------------------------------
     // Controls menu navigation
@@ -1788,7 +1792,7 @@ if (options_menu_active)
             {
                 option_selected--;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y - 25);
+                scr_menu_soul_position(obj_soul.x, obj_soul.y - 28);
 
                 scr_sound_play(snd_menumove);
             }
@@ -1802,7 +1806,7 @@ if (options_menu_active)
             {
                 option_selected++;
 
-                scr_menu_soul_position(obj_soul.x, obj_soul.y + 25);
+                scr_menu_soul_position(obj_soul.x, obj_soul.y + 28);
 
                 scr_sound_play(snd_menumove);
             }
@@ -1823,12 +1827,12 @@ if (options_menu_active)
         {
             if (
                 keyboard_check(vk_enter)
-                || keyboard_check(ord("Z"))
+                || keyboard_check(global.confirm)
             )
             {
                 selected_volume = !selected_volume;
 
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
 
                 scr_sound_play(snd_select);
@@ -1859,13 +1863,13 @@ if (options_menu_active)
                 || keyboard_check(vk_enter)
             )
             {
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
 
                 controls = true;
                 option_selected = 0;
 
-                scr_menu_soul_position(98, 155);
+                scr_menu_soul_position(x + 88, y + 155);
             }
         }
 
@@ -1875,15 +1879,16 @@ if (options_menu_active)
         {
             if (
                 keyboard_check(vk_enter)
-                || keyboard_check(ord("Z"))
+                || keyboard_check(global.confirm)
             )
             {
-                if (val == "No")
-                    val = "Yes";
-                else
-                    val = "No";
+                global.simplify = !global.simplify;
+				
+				ini_open("configurations.ini")
+				ini_write_real("PLAYER", "Simplify", global.simplify);
+				ini_close();
 
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
 
                 scr_sound_play(snd_select);
@@ -1896,14 +1901,19 @@ if (options_menu_active)
         {
             if (
                 keyboard_check(vk_enter)
-                || keyboard_check(ord("Z"))
+                || keyboard_check(global.confirm)
             )
             {
                 global.fullscreen = !global.fullscreen;
 
                 window_set_fullscreen(global.fullscreen);
+				
+				ini_open("configurations.ini")
+				ini_write_real("SCREEN", "Fullscreen", global.fullscreen);
+				ini_close();
+    
 
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
 
                 scr_sound_play(snd_select);
@@ -1916,43 +1926,79 @@ if (options_menu_active)
         {
             if (
                 keyboard_check(vk_enter)
-                || keyboard_check(ord("Z"))
+                || keyboard_check(global.confirm)
             )
             {
-                obj_mainchara.autorun = !obj_mainchara.autorun;
+                global.autorun = !global.autorun;
+				
+				ini_open("configurations.ini")
+				ini_write_real("PLAYER", "AutoRun", global.autorun);
+				ini_close();
 
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
 
                 scr_sound_play(snd_select);
             }
         }
+		
+		//Return to Title
+		if (option_selected == 5)
+		{
+			if (
+                keyboard_check(vk_enter)
+                || keyboard_check(global.confirm)
+            )
+            {
+				settings_enabled = false;
+				scr_menu_soul_destroy()
+				
+				if !instance_exists(oTransition_room)
+				{
+					var tr = instance_create_depth(x,y,-6000,oTransition_room)
+					tr.does_fade = false;
+					//tr.target_room = rm_legend; 
+					tr.target_room = room;
+					tr.target_x = 9999999;
+					tr.can_move_after = false;
+					tr.transition_number = 0.025;
+					tr.ignore_menu = true;
+					audio_stop_all();
+					scr_sound_play(snd_select);
+
+					
+					tr.reset_game = true;  // will be reactivated when the engine is complete so every chapter can be separated
+				}
+				//game_restart();
+				
+			}
+		}
 
 
-        // Quit / close options.
+        // Back
         if (option_selected == 6)
         {
             if (
                 keyboard_check(vk_enter)
-                || keyboard_check(ord("Z"))
+                || keyboard_check(global.confirm)
             )
             {
                 options_menu_active = false;
-                active = true;
+	            active = true;
 
-                option_selected = 0;
+	            option_selected = 0;
+	            selected_button -= 4;
 
-                scr_menu_soul_destroy();
+	            scr_menu_soul_destroy();
 
-                keyboard_clear(ord("Z"));
-                keyboard_clear(vk_enter);
+	            keyboard_clear(global.cancel);
+	            keyboard_clear(vk_shift);
 
                 scr_sound_play(snd_select);
             }
         }
     }
-
-
+	
     // --------------------------------------------------
     // Controls configuration
     // --------------------------------------------------
@@ -2007,7 +2053,7 @@ if (options_menu_active)
                 option_selected = 1;
                 controls = false;
 
-                scr_menu_soul_position(x + 140, y + 190);
+                scr_menu_soul_position(x + 153, y + 167 + 35);
             }
         }
 
@@ -2071,15 +2117,20 @@ if (options_menu_active)
     // Update option display values
     // --------------------------------------------------
 
-    if (!obj_mainchara.autorun)
+    if (!global.autorun)
         run = "OFF";
     else
         run = "ON";
 
     if (!global.fullscreen)
-        fullscreen = "No";
+        fullscreen = "OFF";
     else
-        fullscreen = "Yes";
+        fullscreen = "ON";
+		
+	if (!global.simplify)
+        val = "OFF";
+    else
+        val = "ON";
 }
 
 

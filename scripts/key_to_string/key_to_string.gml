@@ -13,7 +13,7 @@ var key = argument0
         // Handle letters A-Z
         default:
             // If it's a key that corresponds to a letter, return the character
-            if (key >= ord("A") && key <= ord("Z")) 
+            if (key >= ord("A") && key <= global.confirm) 
 			{
                 return chr(key);
             }

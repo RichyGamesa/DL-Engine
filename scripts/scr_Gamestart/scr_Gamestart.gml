@@ -19,6 +19,8 @@ global.InvFrames = 0;
 ini_open("configurations.ini")
 global.fullscreen = ini_read_real("SCREEN","Fullscreen",false)
 global.volume = ini_read_real("Settings","Volume",100)
+global.simplify = ini_read_real("PLAYER","Simplify",false)
+global.autorun = ini_read_real("PLAYER","AutoRun",false)
 ini_close()
 global.current_song = 0;
 

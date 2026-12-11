@@ -1,9 +1,9 @@
 // NPC step event
 /*
 if event = 0 {
-if (place_meeting(x, y, obj_mainchara) && (keyboard_check(ord("Z")) || keyboard_check(vk_enter))) {
+if (place_meeting(x, y, obj_mainchara) && (keyboard_check(global.confirm) || keyboard_check(vk_enter))) {
     keyboard_clear(vk_enter);
-    keyboard_clear(ord("Z"));
+    keyboard_clear(global.confirm);
     global.show_choice_prompt = true;
     global.selected_choice = 0;
     instance_create_depth(obj_mainchara.x, obj_mainchara.y, 0, oWall_cutscene);
