@@ -1,14 +1,14 @@
 //Setup
-if keyboard_check(global.left){
+if scr_input_check(global.left, global.gamepad_left){
 current_button = 1;	
 }
-if keyboard_check(global.right){
+if scr_input_check(global.right, global.gamepad_right){
 current_button = 2;	
 }
-if keyboard_check(global.up) and impossible3 != false{
+if scr_input_check(global.up, global.gamepad_up) and impossible3 != false{
 current_button = 3;	
 }
-if keyboard_check(global.down)and impossible4 != false{
+if scr_input_check(global.down, global.gamepad_down)and impossible4 != false{
 current_button = 4;	
 }
 	

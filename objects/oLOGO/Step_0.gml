@@ -82,7 +82,7 @@ if (transition_started && instance_exists(oTransition_dark))
 
 // SKIP
 if (
-    keyboard_check_pressed(global.confirm) ||
+    scr_input_check_pressed(global.confirm, global.gamepad_confirm) ||
     keyboard_check_pressed(vk_enter)
 )
 {

@@ -34,3 +34,5 @@ echo_interval = 3; // Frames between new echoes
 echo_duration = 24;
 echo_distance = 14;
 echo_max_alpha = 0.3;
+
+can_skip = true;

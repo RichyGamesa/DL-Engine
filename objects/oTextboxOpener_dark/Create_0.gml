@@ -52,7 +52,7 @@ speaker_mini = array_create(500, false);
 speaker_text();
 
 image_speed = 1;
-skippable = true;
+can_skip = true;
 audio_stop = noone;
 
 depth = -9999;

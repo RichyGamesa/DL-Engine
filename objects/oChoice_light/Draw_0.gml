@@ -1,5 +1,5 @@
-var confirm_key = keyboard_check_pressed(global.confirm) or keyboard_check_released(vk_enter) or keyboard_check(global.menu) or keyboard_check(vk_control) ;
-var skip_key =  keyboard_check_pressed(global.cancel) or keyboard_check_pressed(vk_shift) or keyboard_check(global.menu) or keyboard_check(vk_control) ;
+var confirm_key = scr_input_check_pressed(global.confirm, global.gamepad_confirm);
+var skip_key =  scr_input_check_pressed(global.cancel, global.gamepad_cancel);
  
 var textbox_x = camera_get_view_x(view_camera[0]) + 160;
 var textbox_y = camera_get_view_y(view_camera[0]) + 190;

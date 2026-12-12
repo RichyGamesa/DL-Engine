@@ -6,7 +6,7 @@ function scr_equip_draw_reactions(_camera_x, _camera_y)
     if (!selecting_armor && !selecting_weapon)
         return;
 
-    if (!keyboard_check(global.confirm))
+    if (!scr_input_check(global.confirm, global.gamepad_confirm))
         return;
 
     // Susie

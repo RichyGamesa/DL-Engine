@@ -16,6 +16,8 @@ global.dead = 0;
 
 global.InvFrames = 0;
 
+global.darkmenu_button = 0;
+
 ini_open("configurations.ini")
 global.fullscreen = ini_read_real("SCREEN","Fullscreen",false)
 global.volume = ini_read_real("Settings","Volume",100)
@@ -53,13 +55,13 @@ global.gamepad_active = false;
 // Default controller mapping.
 ini_open("keyconfig_0.ini")
 global.gamepad_down = ini_read_real("GAMEPAD","down",gp_padd);
-global.gamepad_right = ini_read_real("GAMEPAD","down",gp_padr);
-global.gamepad_up = ini_read_real("GAMEPAD","down",gp_padu);
-global.gamepad_left = ini_read_real("GAMEPAD","down",gp_padl);
+global.gamepad_right = ini_read_real("GAMEPAD","right",gp_padr);
+global.gamepad_up = ini_read_real("GAMEPAD","up",gp_padu);
+global.gamepad_left = ini_read_real("GAMEPAD","left",gp_padl);
 
-global.gamepad_confirm = ini_read_real("GAMEPAD","down",gp_face1); 
-global.gamepad_cancel = ini_read_real("GAMEPAD","down",gp_face2);
-global.gamepad_menu = ini_read_real("GAMEPAD","down",gp_face4);
+global.gamepad_confirm = ini_read_real("GAMEPAD","confirm",gp_face1); 
+global.gamepad_cancel = ini_read_real("GAMEPAD","cancel",gp_face2);
+global.gamepad_menu = ini_read_real("GAMEPAD","menu",gp_face4);
 ini_close()
 
 //Lightworld things

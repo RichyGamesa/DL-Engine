@@ -18,11 +18,11 @@ if audio_stop != noone
 {
 	if audio_is_playing(audio_stop)
 	{
-	  skippable = false	
+	  can_skip = false	
 	}
 	else
 	{
-		skippable = true
+		can_skip = true
 		
 	}
 	

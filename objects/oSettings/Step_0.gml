@@ -89,8 +89,7 @@ if (instance_exists(obj_mainchara))
     && room != rm_shop
     && room != rm_shop_normal)
     {
-        if (keyboard_check_pressed(global.menu)
-        || keyboard_check_pressed(vk_control))
+        if (scr_input_check_pressed(global.menu, global.gamepad_menu))
         {
             if (!global.darkworld)
             {

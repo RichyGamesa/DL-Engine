@@ -1,13 +1,16 @@
 // Draw event
 
-var confirm_key = keyboard_check_pressed(global.confirm)
-    || keyboard_check_pressed(vk_enter);
+var confirm_key = scr_input_check_pressed(global.confirm, global.gamepad_confirm)
 
-var skip_key = keyboard_check_pressed(global.cancel)
-    || keyboard_check_pressed(vk_shift);
+var skip_key = scr_input_check_pressed(global.cancel, global.gamepad_cancel)
 
-var skip_everything_key = keyboard_check(global.menu)
-    || keyboard_check(vk_control);
+var skip_everything_key = scr_input_check_pressed(global.menu, global.gamepad_menu)
+
+if !can_skip
+{
+skip_key = false;
+skip_everything_key = false;
+}
 
 // Refresh the player reference if necessary.
 if (!instance_exists(mainchara))
@@ -150,7 +153,7 @@ if (draw_char < text_length[page])
     }
 }
 
-if (skippable) 
+if (can_skip) 
 {
 	if skip_everything_key
 	{

@@ -69,7 +69,7 @@ if (event == 1)
     // Continue to choices after dialogue
     if (draw_char >= _length)
     {
-        if (keyboard_check_pressed(global.confirm)
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)
         || keyboard_check_pressed(vk_enter))
         {
             event = 3;
@@ -89,7 +89,7 @@ if (event == 1)
 if (event == 3)
 {
     // LEFT = CONTINUE
-    if (keyboard_check_pressed(global.left))
+    if (scr_input_check_pressed(global.left, global.gamepad_left))
     {
         if (choice != 1)
         {
@@ -99,7 +99,7 @@ if (event == 3)
     }
 
     // RIGHT = GIVE UP
-    if (keyboard_check_pressed(global.right))
+    if (scr_input_check_pressed(global.right, global.gamepad_right))
     {
         if (choice != 2)
         {
@@ -124,7 +124,7 @@ if (event == 3)
 
     // CONFIRM
     if (keyboard_check_pressed(vk_enter)
-    || keyboard_check_pressed(global.confirm))
+    || scr_input_check_pressed(global.confirm, global.gamepad_confirm))
     {
         if (choice != 0)
         {
@@ -144,7 +144,7 @@ if (event == 3)
 if (event == 4)
 {
 // CONTINUE - LOAD CHECKPOINT WITH TRANSITION
-if (choice == 1 and (keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter)))
+if (choice == 1 and (scr_input_check_pressed(global.confirm, global.gamepad_confirm) or keyboard_check_pressed(vk_enter)))
 {
     var _checkpoint_room = scr_load_checkpoint();
 
@@ -172,7 +172,7 @@ if (choice == 1 and (keyboard_check_pressed(global.confirm) or keyboard_check_pr
 }
 
 // GIVE UP - NO TRANSITION
-else if (choice == 2 and (keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter)))
+else if (choice == 2 and (scr_input_check_pressed(global.confirm, global.gamepad_confirm) or keyboard_check_pressed(vk_enter)))
 {
     room_goto(rm_giveup);
 	image_alpha = 0;

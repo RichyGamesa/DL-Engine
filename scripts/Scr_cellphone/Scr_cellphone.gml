@@ -6,7 +6,7 @@ function Scr_cellphone(argument0){
 if argument0 = "Call home"
 {
 	if instance_exists(oTextbox_light) == false {instance_create_depth(0,0,-99999,oTextbox_light)}
-			        oTextbox_light.skippable = true;
+			        oTextbox_light.can_skip = true;
 					oTextbox_light.txtb_sounds = snd_txttor
 					oTextbox_light.speaker_sprite[0] = spr_face_t_normal;
 					oTextbox_light.speaker_sprite[1] = spr_face_t_normal;

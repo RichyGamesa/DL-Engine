@@ -23,3 +23,4 @@ setup = false;
 
 speaker_sprite[0] = noone;
 
+can_skip = true;

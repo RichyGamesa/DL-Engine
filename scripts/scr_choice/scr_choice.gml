@@ -46,7 +46,7 @@ function scr_choice(choice_number, choice1, choice2, choice3, choice4)
         instance_create_depth(t_x + 340, t_y + 360, -300, obj_soul);
     }
 	
-	if keyboard_check(global.left)
+	if scr_input_check(global.left, global.gamepad_left)
 	{
 	 	obj_soul.x = textbox_x - 50
 	}

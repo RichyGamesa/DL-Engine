@@ -6,7 +6,7 @@ function scr_savepoint_check(){
 	if (!obj_mainchara.can_move)
 	    return;
 
-	if (!keyboard_check_pressed(global.confirm)
+	if (!scr_input_check_pressed(global.confirm, global.gamepad_confirm)
 	&& !keyboard_check_pressed(vk_enter))
 	    return;
 

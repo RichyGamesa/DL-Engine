@@ -1,7 +1,7 @@
 
 if (place_meeting(x, y, mainchara) and mainchara.can_move and ( needed_sprite == "everysprite" or  mainchara.sprite_index == needed_sprite)) or start
 {
-	if (keyboard_check_pressed(vk_enter) or keyboard_check_pressed(global.confirm)) or start
+	if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm)) or start
 	{
 		if q == 0
 		{

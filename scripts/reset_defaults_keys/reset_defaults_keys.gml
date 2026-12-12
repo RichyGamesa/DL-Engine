@@ -1,4 +1,4 @@
-function reset_defaults()
+function reset_defaults_keys()
 {
 
     global.down = vk_down;

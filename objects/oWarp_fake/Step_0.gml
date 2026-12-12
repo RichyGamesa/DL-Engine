@@ -11,7 +11,7 @@ if place_meeting(x,y, obj_mainchara) and !instance_exists(textbox)
     box_of_text.speaker_sprite = speaker_sprite;
     box_of_text.txtb_sound = txtb_sound;
 	box_of_text.txtb_sounds = txtb_sounds;
-	box_of_text.audio_stop = audio_stop //The audio that stops the skippable of the textbox
+	box_of_text.audio_stop = audio_stop //The audio that stops the can_skip of the textbox
 	box_of_text.more_sounds = more_sounds  //If there are more than one person speaking
 	global.dialogue = true;
 	
