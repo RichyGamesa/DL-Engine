@@ -42,6 +42,25 @@ global.cancel = ini_read_real("KEYBOARD","cancel",ord("X"))
 global.menu = ini_read_real("KEYBOARD","menu",ord("C"))
 ini_close()
 
+// ==================================================
+// GAMEPAD CONTROLS
+// ==================================================
+
+global.gamepad_id = 0;
+global.gamepad_type = "N/A";
+global.gamepad_active = false;
+
+// Default controller mapping.
+ini_open("keyconfig_0.ini")
+global.gamepad_down = ini_read_real("GAMEPAD","down",gp_padd);
+global.gamepad_right = ini_read_real("GAMEPAD","down",gp_padr);
+global.gamepad_up = ini_read_real("GAMEPAD","down",gp_padu);
+global.gamepad_left = ini_read_real("GAMEPAD","down",gp_padl);
+
+global.gamepad_confirm = ini_read_real("GAMEPAD","down",gp_face1); 
+global.gamepad_cancel = ini_read_real("GAMEPAD","down",gp_face2);
+global.gamepad_menu = ini_read_real("GAMEPAD","down",gp_face4);
+ini_close()
 
 //Lightworld things
 	global.last_x = 0;

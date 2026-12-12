@@ -137,6 +137,7 @@ fullscreen = "";
 run = "";
 controls = false;
 selected_a_control = false;
+selected_a_gamepad_control = false;
 selected_color = c_aqua //The color of the selected option 
 
 settings_enabled = true;

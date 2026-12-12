@@ -2052,6 +2052,9 @@ if (options_menu_active) and settings_enabled
                 selected_a_control = false;
                 option_selected = 1;
                 controls = false;
+				
+				scr_sound_play(snd_select)
+				scr_sound_play(snd_smallswing)
 
                 scr_menu_soul_position(x + 153, y + 167 + 35);
             }
@@ -2071,6 +2074,8 @@ if (options_menu_active) and settings_enabled
 
             if (keyboard_check(vk_anykey))
             {
+				scr_sound_play(snd_select);
+				
                 switch (option_selected)
                 {
                     case 0:
@@ -2110,6 +2115,64 @@ if (options_menu_active) and settings_enabled
                 }
             }
         }
+		
+		// --------------------------------------------------
+		// REMAP SELECTED GAMEPAD BUTTON
+		// --------------------------------------------------
+
+		if (selected_a_gamepad_control)
+		{
+		    if (!instance_exists(obj_remapcontroller))
+		    {
+		        instance_create_depth(x, y, depth, obj_remapcontroller);
+		    }
+
+		    if (instance_exists(obj_remapcontroller))
+		    {
+		        if (obj_remapcontroller.button != -1)
+		        {
+		            var _new_button = obj_remapcontroller.button;
+
+		            switch (option_selected)
+		            {
+		                case 0:
+		                    global.gamepad_down = _new_button;
+		                break;
+
+		                case 1:
+		                    global.gamepad_right = _new_button;
+		                break;
+
+		                case 2:
+		                    global.gamepad_up = _new_button;
+		                break;
+
+		                case 3:
+		                    global.gamepad_left = _new_button;
+		                break;
+
+		                case 4:
+		                    global.gamepad_confirm = _new_button;
+		                break;
+
+		                case 5:
+		                    global.gamepad_cancel = _new_button;
+		                break;
+
+		                case 6:
+		                    global.gamepad_menu = _new_button;
+		                break;
+		            }
+
+		            instance_destroy(obj_remapcontroller);
+
+		            selected_a_gamepad_control = false;
+		            selected_color = c_aqua;
+
+		            scr_sound_play(snd_select);
+		        }
+		    }
+		}
     }
 
 

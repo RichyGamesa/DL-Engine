@@ -1,4 +1,4 @@
-
+//obj_remapkey step event
 for (var i = 65; i <= 90; i++) 
 	{
         if (keyboard_check_pressed(i)) 

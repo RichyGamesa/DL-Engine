@@ -582,121 +582,207 @@ if options_menu_active
 	  }
 	  else
 	  {
-	  draw_text_transformed(t_x + 105,t_y + 99,"Function",2,2,0)
-	  draw_text_transformed(t_x + 325,t_y + 99,"Key",2,2,0)
-	  if option_selected == 0
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 139,"DOWN",2,2,0)
-	  draw_text_transformed(t_x + 325,t_y + 139,key_to_string(global.down),2,2,0)
-	  draw_sprite_ext(controller_down,0,t_x + 480, t_y + 150,1.2,1.2,0,c_white,1)
-	  draw_set_color(c_white) 
+		  draw_text_transformed(t_x + 105,t_y + 99,"Function",2,2,0)
+		  draw_text_transformed(t_x + 325,t_y + 99,"Key",2,2,0)
+		  if option_selected == 0
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 140,"DOWN",2,2,0)
+		  draw_text_transformed(t_x + 325,t_y + 140,key_to_string(global.down),2,2,0)
+		  draw_set_color(c_white) 
   
-	  if option_selected == 1
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 167,"RIGHT",2,2,0) 
-	  draw_text_transformed(t_x + 325,t_y + 167,key_to_string(global.right),2,2,0)
-	  draw_sprite_ext(controller_right,0,t_x + 480, t_y + 175,1.2,1.2,0,c_white,1)
-	  draw_set_color(c_white)
+		  if option_selected == 1
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 168,"RIGHT",2,2,0) 
+		  draw_text_transformed(t_x + 325,t_y + 168,key_to_string(global.right),2,2,0)
+		  draw_set_color(c_white)
   
-	  if option_selected == 2
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 195,"UP",2,2,0)
-	  draw_text_transformed(t_x + 325,t_y + 195,key_to_string(global.up),2,2,0)
-	  draw_sprite_ext(controller_up,0,t_x + 480, t_y + 200,1.2,1.2,0,c_white,1)
-	  draw_set_color(c_white) 
+		  if option_selected == 2
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 196,"UP",2,2,0)
+		  draw_text_transformed(t_x + 325,t_y + 196,key_to_string(global.up),2,2,0)
+		  draw_set_color(c_white) 
   
-	  if option_selected == 3
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 223.5,"LEFT",2,2,0) 
-	  draw_text_transformed(t_x + 325,t_y + 223.5,key_to_string(global.left),2,2,0)
-	  draw_sprite_ext(controller_left,0,t_x + 480, t_y + 225,1.2,1.2,0,c_white,1)
-	  draw_set_color(c_white)
+		  if option_selected == 3
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 223.8,"LEFT",2,2,0) 
+		  draw_text_transformed(t_x + 325,t_y + 223.8,key_to_string(global.left),2,2,0)
+		  draw_set_color(c_white)
   
-	    if option_selected == 4
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 252,"CONFIRM",2,2,0)
-	  draw_text_transformed(t_x + 325,t_y + 252,key_to_string(global.confirm),2,2,0)
-	  draw_sprite_ext(button_xbox_a,0,t_x + 485, t_y + 255,1.4,1.4,0,c_white,1)
-	  draw_set_color(c_white) 
+		    if option_selected == 4
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 252,"CONFIRM",2,2,0)
+		  draw_text_transformed(t_x + 325,t_y + 252,key_to_string(global.confirm),2,2,0)
+		  draw_set_color(c_white) 
   
-	  if option_selected == 5
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 280,"CANCEL" ,2,2,0) 
-	  draw_text_transformed(t_x + 325,t_y + 280,key_to_string(global.cancel),2,2,0)
-	  draw_sprite_ext(button_xbox_b,0,t_x + 485, t_y + 280,1.4,1.4,0,c_white,1)
-	  draw_set_color(c_white)
+		  if option_selected == 5
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 280,"CANCEL" ,2,2,0) 
+		  draw_text_transformed(t_x + 325,t_y + 280,key_to_string(global.cancel),2,2,0)
+		  draw_set_color(c_white)
   
-	    if option_selected == 6
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 308,"MENU",2,2,0)
-	  draw_text_transformed(t_x + 325,t_y + 308,key_to_string(global.menu),2,2,0)
-	  draw_sprite_ext(button_xbox_y,0,t_x + 485, t_y + 305,1.4,1.4,0,c_white,1)
-	  draw_set_color(c_white) 
+		  if option_selected == 6
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 308,"MENU",2,2,0)
+		  draw_text_transformed(t_x + 325,t_y + 308,key_to_string(global.menu),2,2,0)
+		  draw_set_color(c_white) 
   
-	  if option_selected == 7
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 336,"Reset to default",2,2,0) 
-	  draw_set_color(c_white)
+		  if option_selected == 7
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 336,"Reset to default",2,2,0) 
+		  draw_set_color(c_white)
   
-	  if option_selected == 8
-	  {
-		draw_set_color(selected_color)  
-	  }
-	  else
-	  {
-		draw_set_color(c_white)  
-	  }
-	  draw_text_transformed(t_x + 105,t_y + 364,"Finish",2,2,0) 
+		  if option_selected == 8
+		  {
+			draw_set_color(selected_color)  
+		  }
+		  else
+		  {
+			draw_set_color(c_white)  
+		  }
+		  draw_text_transformed(t_x + 105,t_y + 364,"Finish",2,2,0) 
+		  draw_set_color(c_white) 
+		  
+		  // ==================================================
+		  // GAMEPAD BUTTON ICONS
+		  // ==================================================
+
+		  if (global.gamepad_active)
+		  {
+			  
+			  var _x_gamepad = 487;
+			  
+		    // GAMEPAD label
+		    draw_text_transformed(
+		        t_x + 435,
+		        t_y + 100,
+		        "Gamepad",
+		        2,
+		        2,
+		        0
+		    );
+			
+			// Down
+		    draw_sprite_ext(
+		        scr_getbuttonsprite(global.gamepad_down),
+		        0,
+		        t_x + _x_gamepad,
+		        t_y + 158,
+		        2, 2, 0,
+		        c_white, 1
+		    );
+			
+			// Right
+		    draw_sprite_ext(
+		        scr_getbuttonsprite(global.gamepad_right),
+		        0,
+		        t_x + _x_gamepad,
+		        t_y + 186,
+		        2, 2, 0,
+		        c_white, 1
+		    );
+
+		    // Up
+		    draw_sprite_ext(
+		        scr_getbuttonsprite(global.gamepad_up),
+		        0,
+		        t_x + _x_gamepad,
+		        t_y + 214,
+		        2, 2, 0,
+		        c_white, 1
+		    );
+
+		    // Left
+		    draw_sprite_ext(
+		        scr_getbuttonsprite(global.gamepad_left),
+		        0,
+		        t_x + _x_gamepad,
+		        t_y + 242,
+		        2, 2, 0,
+		        c_white, 1
+		    );
+			
+			// Confirm
+		    draw_sprite_ext(
+		        scr_getbuttonsprite(global.gamepad_confirm),
+		        0,
+		        t_x + _x_gamepad,
+		        t_y + 270,
+		        2, 2, 0,
+		        c_white, 1
+		    );
+
+		    // Cancel
+		    draw_sprite_ext(
+		        scr_getbuttonsprite(global.gamepad_cancel),
+		        0,
+		        t_x + _x_gamepad,
+		        t_y + 298,
+		        2, 2, 0,
+		        c_white, 1
+		    );
+
+		    // Menu
+		    draw_sprite_ext(
+		        scr_getbuttonsprite(global.gamepad_menu),
+		        0,
+		        t_x + _x_gamepad,
+		        t_y + 326,
+		        2, 2, 0,
+		        c_white, 1
+		    );
+
+		    
+		  }
   
-	  }
+	   }
   
   }
 	
