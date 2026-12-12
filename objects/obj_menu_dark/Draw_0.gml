@@ -11,16 +11,16 @@ if (instance_exists(obj_menu_dark))
     var _y = t_y + 150; // Starting y position for the first item
     var _x = 0; // Starting x position for the first item
 	
-	draw_sprite(sMenu_dark,selected_button,t_x,t_y -6)
+	draw_sprite(sMenu_dark,selected_button,t_x,t_y -6 - down_value)
 	if (key_menu or item_menu or toss) or ((selecting_bars) or (selecting_weapon or selecting_armor) and !selecting_person) or selecting_magic
-	draw_sprite(sMenu_dark,8,t_x,t_y -6)
+	draw_sprite(sMenu_dark,8,t_x,t_y -6 - down_value)
 
 
     draw_set_font(font);
     draw_set_color(c_white);
 
     if !selecting_item and (!key_menu and !item_menu and !toss) and (!selecting_bars and ((!selecting_armor) and !selecting_weapon) or selecting_person) and !selecting_magic
-    draw_text(t_x + 520, t_y + 19, "D$ " + string(global.gold));
+    draw_text(t_x + 520, t_y + 19 - down_value, "D$ " + string(global.gold));
 	
 	/*
 	show_debug_message("selecting item = " + string(selecting_item))
@@ -41,6 +41,7 @@ var _party_count = array_length(global.party_order);
 var _bar_width = 100;
 var _bar_height = 10;
 var _bar_y = t_y + 423;
+_bar_y += down_value; //transition to go up
 
 // Positioning.
 var _start_x = t_x + 120;
@@ -511,7 +512,7 @@ if (power_menu_active)
         2,
         0,
         c_white,
-        0.4
+        1
     );
 
 

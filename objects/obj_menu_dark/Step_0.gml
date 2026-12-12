@@ -22,11 +22,32 @@ isUneven = key_selected % 2;
 isUneven_item = item_selected % 2;
 
 // Keep the player from moving while the menu is open.
-obj_mainchara.can_move = false;
+mainchara.can_move = false;
 
 // Follow the camera.
 x = camera_get_view_x(view_camera[0]);
 y = camera_get_view_y(view_camera[0]);
+
+if !(disabled)
+{
+if down_value > 0
+{
+down_value-= down_speed;
+scr_sound_play(snd_smallswing)
+}
+if down_value < 0
+down_value = 0;
+
+
+}
+if disabled
+{
+if down_value < 80
+down_value+= down_speed;
+
+if down_value > 80
+instance_destroy()
+}
 
 
 // ==================================================
@@ -263,10 +284,11 @@ if (active)
 {
     if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
     {
-        obj_mainchara.can_move = true;
+        //obj_mainchara.can_move = true;
         active = false;
+		disabled = true;
 		global.darkmenu_button = selected_button;
-        instance_destroy();
+        //instance_destroy();
     }
 }
 else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))

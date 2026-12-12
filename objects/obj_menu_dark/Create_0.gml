@@ -11,6 +11,10 @@ selected_button = global.darkmenu_button; //So it remembers what button was prev
 selected_other = 0;
 button_count = 4; // Assuming there are four buttons (ITEMS, EQUIP, POWER, OPTIONS)
 active = true
+disabled = false;
+
+down_value = sprite_get_height(sMenu_dark);
+down_speed = 15;
 
 depth = -9999; 
 
@@ -145,3 +149,5 @@ selected_color = c_aqua //The color of the selected option
 settings_enabled = true;
 
 image_alpha = 0;
+
+mainchara = obj_mainchara
