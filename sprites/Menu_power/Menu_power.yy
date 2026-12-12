@@ -19,6 +19,7 @@
   "height":942,
   "HTile":false,
   "layers":[
+    {"$GMImageLayer":"","%Name":"7329d338-0296-4c56-992c-e924df2f672e","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"7329d338-0296-4c56-992c-e924df2f672e","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":false,},
     {"$GMImageLayer":"","%Name":"6175b280-1c18-4ca7-b52c-81912c99a76f","blendMode":0,"displayName":"default","isLocked":false,"name":"6175b280-1c18-4ca7-b52c-81912c99a76f","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"Menu_power",

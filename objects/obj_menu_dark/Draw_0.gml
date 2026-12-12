@@ -474,7 +474,7 @@ if (equip_menu_active)
         2,
         0,
         c_white,
-        1
+        0.6
     );
 
     // Stat labels.
@@ -511,7 +511,7 @@ if (power_menu_active)
         2,
         0,
         c_white,
-        0.4
+        1
     );
 
 
