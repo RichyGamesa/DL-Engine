@@ -511,7 +511,7 @@ if (power_menu_active)
         2,
         0,
         c_white,
-        1
+        0.4
     );
 
 

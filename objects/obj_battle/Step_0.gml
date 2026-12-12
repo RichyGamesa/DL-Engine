@@ -12,7 +12,7 @@ if !enemy_turn
 {
 if active
 {
-if keyboard_check(global.left)
+if scr_input_check(global.left, global.gamepad_left)
 {
 	if selected_button != 0
 	{
@@ -23,7 +23,7 @@ if keyboard_check(global.left)
 	{selected_button = 4}
 	keyboard_clear(global.left)
 }
-if keyboard_check(global.right)
+if scr_input_check(global.right, global.gamepad_right)
 {
 	if selected_button != 4
 	{
@@ -35,7 +35,7 @@ if keyboard_check(global.right)
 	keyboard_clear(global.right)
 }
 
- if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) 
+ if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
  {
    keyboard_clear(global.confirm)
    keyboard_clear(vk_enter)
@@ -147,7 +147,7 @@ if !instance_exists(obj_soul)
     instance_create_depth(t_x+65,t_y+380,-400,obj_soul)
 }
 
-if keyboard_check(global.up)
+if scr_input_check(global.up, global.gamepad_up)
 {
 	if enemy_selected != 0
 	{
@@ -157,7 +157,7 @@ if keyboard_check(global.up)
 	keyboard_clear(global.up)
 	audio_play_sound(snd_menumove, 10, false);
 }
-if keyboard_check(global.down)
+if scr_input_check(global.down, global.gamepad_down)
 {
  	if enemy_selected != enemy_number
 	{
@@ -178,7 +178,7 @@ if itemlist
 	if !selecting_person_item
 	{
 	    // Handle left movement
-    if (keyboard_check_pressed(global.left)) 
+    if (scr_input_check_pressed(global.left, global.gamepad_left)) 
 	{
         if (item_selected % max_items_per_row != 0) {
             item_selected -= 1;
@@ -186,7 +186,7 @@ if itemlist
         }
         audio_play_sound(snd_menumove, 10, false);
     } 
-	else if (keyboard_check_pressed(global.right)) 
+	else if (scr_input_check_pressed(global.right, global.gamepad_right)) 
 	{
         if (item_selected % max_items_per_row != max_items_per_row - 1 && item_selected != length - 1) {
             item_selected += 1;
@@ -195,7 +195,7 @@ if itemlist
         audio_play_sound(snd_menumove, 10, false);
     }
     // Handle up movement
-    if (keyboard_check_pressed(global.up)) 
+    if (scr_input_check_pressed(global.up, global.gamepad_up)) 
 	{
         if (item_selected - max_items_per_row >= 0) 
 		{
@@ -215,7 +215,7 @@ if itemlist
         audio_play_sound(snd_menumove, 10, false);
     }
     // Handle down movement
-    if (keyboard_check_pressed(global.down)) 
+    if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 	{
         if (item_selected + max_items_per_row < length)
 		
@@ -239,7 +239,7 @@ if itemlist
     else
 {
 
-if keyboard_check(global.up)
+if scr_input_check(global.up, global.gamepad_up)
 {
 	if selected_person_item != 0
 	{
@@ -249,7 +249,7 @@ if keyboard_check(global.up)
 	keyboard_clear(global.up)
 	audio_play_sound(snd_menumove, 10, false);
 }
-if keyboard_check(global.down)
+if scr_input_check(global.down, global.gamepad_down)
 {
  	if selected_person_item != global.num_active_members - 1
 	{
@@ -262,7 +262,7 @@ if keyboard_check(global.down)
 	
 }
 
-	if keyboard_check_pressed(global.cancel) or keyboard_check_pressed(vk_shift)
+	if scr_input_check_pressed(global.cancel, global.gamepad_cancel) or keyboard_check_pressed(vk_shift)
 	{
 	  if instance_exists(obj_soul)
 	  {instance_destroy(obj_soul)}
@@ -286,7 +286,7 @@ if keyboard_check(global.down)
 	
 	if list_1 or list_2 and !selecting_person_item
 	{
-		if keyboard_check(global.confirm) or keyboard_check(vk_enter)
+		if scr_input_check(global.confirm, global.gamepad_confirm) or keyboard_check(vk_enter)
 		{
 		   if global.itemtarget != 2
 		   {
@@ -317,7 +317,7 @@ if keyboard_check(global.down)
 }
 	
 	if selecting_person_item
-	if keyboard_check(global.confirm) or keyboard_check(vk_enter)
+	if scr_input_check(global.confirm, global.gamepad_confirm) or keyboard_check(vk_enter)
 		{
 		
 		var selected_name = global.party_order[selected_person_item]

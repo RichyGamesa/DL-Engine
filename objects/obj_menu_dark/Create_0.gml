@@ -7,7 +7,7 @@ item_height = 25; // Height of each item
 item_spacing = 5; // Vertical spacing between items
 max_items_per_row = 2; // Maximum number of items per row
 item_width = (menu_width - 220) / max_items_per_row; // Width of each item
-selected_button = 0;
+selected_button = global.darkmenu_button; //So it remembers what button was previously selected even when it deletes itself
 selected_other = 0;
 button_count = 4; // Assuming there are four buttons (ITEMS, EQUIP, POWER, OPTIONS)
 active = true
@@ -76,6 +76,8 @@ previous_hp = hp;
 draw_hp = false;
 move_hp = 0;
 hp_alpha = 1;
+last_item_x = 0;
+last_item_y = 0;
 
 
 //Equip menu

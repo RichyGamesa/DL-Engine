@@ -99,7 +99,7 @@ image_speed = 0.1;
 // STATE
 // --------------------------------------------------
 
-skippable = true;
+can_skip = true;
 audio_stop = noone;
 
 depth = -9999;
@@ -128,3 +128,5 @@ echo_interval = 3;
 echo_duration = 24;
 echo_distance = 14;
 echo_max_alpha = 0.3;
+
+

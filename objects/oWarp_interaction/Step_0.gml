@@ -1,6 +1,6 @@
 if place_meeting(x,y, obj_mainchara) and !instance_exists(oTransition_room)
 {
-	if keyboard_check(vk_enter) or keyboard_check(global.confirm)
+	if keyboard_check(vk_enter) or scr_input_check(global.confirm, global.gamepad_confirm)
 {
 	keyboard_clear(global.confirm)
 	keyboard_clear(vk_enter)

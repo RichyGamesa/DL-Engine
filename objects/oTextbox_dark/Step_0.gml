@@ -45,12 +45,12 @@ if (audio_stop != noone)
     if (audio_is_playing(audio_stop))
     {
         audio_stop_sound(global.current_song);
-        skippable = false;
+        can_skip = false;
     }
     else
     {
         audio_resume_sound(global.current_song);
-        skippable = true;
+        can_skip = true;
     }
 }
 
@@ -90,21 +90,36 @@ if (!setup)
 }
 
 
+
 // --------------------------------------------------
 // INPUT
 // --------------------------------------------------
 
 var confirm_key =
-    keyboard_check_pressed(global.confirm)
-    || keyboard_check_pressed(vk_enter);
+    scr_input_check_pressed(
+        global.confirm,
+        global.gamepad_confirm
+    );
 
 var skip_key =
-    keyboard_check_pressed(global.cancel)
-    || keyboard_check_pressed(vk_shift);
+    scr_input_check_pressed(
+        global.cancel,
+        global.gamepad_cancel
+    );
 
+// Held input: accelerate text reveal.
 var skip_everything_key =
-    keyboard_check(global.menu)
-    || keyboard_check(vk_control);
+    scr_input_check(
+        global.menu,
+        global.gamepad_menu
+    );
+
+// Newly pressed input: advance dialogue.
+var skip_everything_pressed =
+    scr_input_check_pressed(
+        global.menu,
+        global.gamepad_menu
+    );
 
 
 // --------------------------------------------------
@@ -189,7 +204,7 @@ if (draw_char < text_length[page])
 // SKIP / ADVANCE / CLOSE
 // --------------------------------------------------
 
-if (skippable)
+if (can_skip)
 {
     if (skip_key && draw_char < text_length[page])
     {
@@ -197,7 +212,7 @@ if (skippable)
         punctuation_timer = 0;
     }
 
-    if (confirm_key || skip_everything_key)
+    if (confirm_key || skip_everything_pressed)
     {
 		keyboard_clear(global.confirm);
 		keyboard_clear(vk_enter);

@@ -3,6 +3,7 @@ function save_key_config()
 {
 if file_exists("keyconfig_0.ini")
 file_delete("keyconfig_0.ini")
+
 ini_open("keyconfig_0.ini")
 ini_write_real("KEYBOARD","down",global.down)
 ini_write_real("KEYBOARD","right",global.right)

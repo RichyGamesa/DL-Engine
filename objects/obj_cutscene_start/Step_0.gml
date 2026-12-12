@@ -13,6 +13,7 @@ if instance_exists(oTextbox_none) != true and event = 1 {
 instance_create_depth(18,28,-8, oTextbox_none)
 oTextbox_none.text_echo = true;
 oTextbox_none.txtb_sound = snd_txtecho
+oTextbox_none.can_skip = false;
 oTextbox_none.text[0] = "KRIS!"
 oTextbox_none.text[1] = "WAKE UP KRIS!!"
 oTextbox_none.text[2] = "KRIS!"

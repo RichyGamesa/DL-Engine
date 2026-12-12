@@ -55,7 +55,7 @@ font = fnt_dt_mono;
 setup = false;
 
 image_speed = 1;
-skippable = true;
+can_skip = true;
 audio_stop = noone;
 
 depth = -9999;
@@ -84,3 +84,5 @@ echo_interval = 3;
 echo_duration = 24;
 echo_distance = 14;
 echo_max_alpha = 0.3;
+
+

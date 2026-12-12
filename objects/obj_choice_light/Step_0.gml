@@ -22,7 +22,7 @@ var soul = obj_heart
 
 if choice_number > 1
 {
-if keyboard_check_pressed(global.left)
+if scr_input_check_pressed(global.left, global.gamepad_left)
 {
 	keyboard_clear(global.left)
 	var _pos = get_choice_end(
@@ -38,7 +38,7 @@ if keyboard_check_pressed(global.left)
 	selected_choice = 1;
 	snd_play(snd_menumove)
 }
-if keyboard_check_pressed(global.right)
+if scr_input_check_pressed(global.right, global.gamepad_right)
 {
 	keyboard_clear(global.right)
 
@@ -49,7 +49,7 @@ if keyboard_check_pressed(global.right)
 }
 if choice_number > 2
 {
-if keyboard_check_pressed(global.up)
+if scr_input_check_pressed(global.up, global.gamepad_up)
 {
 	keyboard_clear(global.up)
 	var _pos = get_choice_end(
@@ -68,7 +68,7 @@ if keyboard_check_pressed(global.up)
 }
 if choice_number > 3
 {
-if keyboard_check_pressed(global.down)
+if scr_input_check_pressed(global.down, global.gamepad_down)
 {
 	keyboard_clear(global.down)
     var _pos = get_choice_end(
@@ -105,7 +105,7 @@ selected_choice = 1;
 //confirming the choice
 if selected_choice != 0
 {
-if keyboard_check(vk_enter) or keyboard_check(global.confirm)
+if keyboard_check(vk_enter) or scr_input_check(global.confirm, global.gamepad_confirm)
 {
 	keyboard_clear(vk_enter)
 	keyboard_clear(global.confirm)

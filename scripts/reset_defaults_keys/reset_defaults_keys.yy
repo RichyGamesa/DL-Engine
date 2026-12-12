@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"reset_defaults",
+  "%Name":"reset_defaults_keys",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"reset_defaults",
+  "name":"reset_defaults_keys",
   "parent":{
     "name":"keys configuration",
     "path":"folders/Scripts/keys configuration.yy",

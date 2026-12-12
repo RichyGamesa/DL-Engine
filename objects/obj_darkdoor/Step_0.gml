@@ -16,7 +16,7 @@ if (started)
  
 if (place_meeting(x, y, obj_mainchara))
 {
-    if (keyboard_check(global.confirm) || keyboard_check(vk_enter)) 
+    if (scr_input_check(global.confirm, global.gamepad_confirm)) || keyboard_check(vk_enter)
 	{
         started = true;
         con = 1;

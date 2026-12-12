@@ -35,7 +35,7 @@ y = camera_get_view_y(view_camera[0]);
 
 if (active)
 {
-    if (keyboard_check_pressed(global.left))
+    if (scr_input_check_pressed(global.left, global.gamepad_left))
     {
         if (selected_button > 0)
             selected_button--;
@@ -45,7 +45,7 @@ if (active)
         audio_play_sound(snd_menumove, 10, false);
 
     }
-    else if (keyboard_check_pressed(global.right))
+    else if (scr_input_check_pressed(global.right, global.gamepad_right))
     {
         if (selected_button < 3)
             selected_button++;
@@ -69,7 +69,7 @@ if (!active && item_menu_active)
 
     if (!key_menu && !item_menu && !toss)
     {
-        if (keyboard_check_pressed(global.left))
+        if (scr_input_check_pressed(global.left, global.gamepad_left))
         {
             if (selected_other > 0)
             {
@@ -90,7 +90,7 @@ if (!active && item_menu_active)
 			}
 
             }
-        else if (keyboard_check_pressed(global.right))
+        else if (scr_input_check_pressed(global.right, global.gamepad_right))
         {
             if (selected_other < 2)
             {
@@ -121,7 +121,7 @@ if (!active && item_menu_active)
 
     if (key_menu)
     {
-        if (keyboard_check_pressed(global.left))
+        if (scr_input_check_pressed(global.left, global.gamepad_left))
         {
             if (key_selected % max_items_per_row != 0)
                 {
@@ -136,7 +136,7 @@ if (!active && item_menu_active)
                 audio_play_sound(snd_menumove, 10, false);
             }
         }
-        else if (keyboard_check_pressed(global.right))
+        else if (scr_input_check_pressed(global.right, global.gamepad_right))
         {
 				
 		 if (key_selected % max_items_per_row != max_items_per_row - 1
@@ -155,7 +155,7 @@ if (!active && item_menu_active)
 	           }
          }
 
-        if (keyboard_check_pressed(global.down))
+        if (scr_input_check_pressed(global.down, global.gamepad_down))
         {
             if (key_selected + 2 < lenght_key)
             {
@@ -168,7 +168,7 @@ if (!active && item_menu_active)
             }
         }
 
-        if (keyboard_check_pressed(global.up))
+        if (scr_input_check_pressed(global.up, global.gamepad_up))
         {
             if (key_selected - 2 >= 0)
             {
@@ -191,7 +191,7 @@ if (!active && item_menu_active)
     {
         if (selecting_item)
         {
-            if (keyboard_check_pressed(global.left))
+            if (scr_input_check_pressed(global.left, global.gamepad_left))
             {
                 if (item_selected % max_items_per_row != 0)
                 {
@@ -206,7 +206,7 @@ if (!active && item_menu_active)
                     audio_play_sound(snd_menumove, 10, false);
                 }
             }
-            else if (keyboard_check_pressed(global.right))
+            else if (scr_input_check_pressed(global.right, global.gamepad_right))
             {
                 if (
                     item_selected % max_items_per_row != max_items_per_row - 1
@@ -225,27 +225,27 @@ if (!active && item_menu_active)
                 }
             }
 
-            if (keyboard_check_pressed(global.up))
+            if (scr_input_check_pressed(global.up, global.gamepad_up))
             {
                 if (item_selected - max_items_per_row >= 0)
                 {
                     item_selected -= max_items_per_row;
 
                     if (instance_exists(obj_soul))
-                        scr_menu_soul_position(obj_soul.x, obj_soul.y - 30);
+                        scr_menu_soul_position(obj_soul.x, obj_soul.y - 33);
 
                     audio_play_sound(snd_menumove, 10, false);
                 }
             }
 
-            if (keyboard_check_pressed(global.down))
+            if (scr_input_check_pressed(global.down, global.gamepad_down))
             {
                 if (item_selected + max_items_per_row < length)
                 {
                     item_selected += max_items_per_row;
 
                     if (instance_exists(obj_soul))
-                        scr_menu_soul_position(obj_soul.x, obj_soul.y + 30);
+                        scr_menu_soul_position(obj_soul.x, obj_soul.y + 33);
 
                     audio_play_sound(snd_menumove, 10, false);
                 }
@@ -261,20 +261,15 @@ if (!active && item_menu_active)
 
 if (active)
 {
-    if (
-        keyboard_check_pressed(global.cancel)
-        || keyboard_check_pressed(vk_shift)
-    )
+    if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
     {
         obj_mainchara.can_move = true;
         active = false;
+		global.darkmenu_button = selected_button;
         instance_destroy();
     }
 }
-else if (
-    keyboard_check(vk_shift)
-    || keyboard_check(global.cancel)
-)
+else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
 {
     // --------------------------------------------------
     // Item submenu
@@ -291,7 +286,7 @@ else if (
             item_menu = false;
 
             active = true;
-
+            
             item_menu_active = false;
             equip_menu_active = false;
             power_menu_active = false;
@@ -323,6 +318,8 @@ else if (
                 toss = false;
 
                 item_menu_active = true;
+				
+				selecting_item = false;
 
                 scr_menu_soul_position(last_x, y + 127);
 
@@ -434,7 +431,7 @@ else if (
     // Options submenu
     // --------------------------------------------------
 
-    if (options_menu_active) and settings_enabled
+    if (options_menu_active && settings_enabled)
     {
         if (selected_volume)
         {
@@ -468,7 +465,7 @@ if (active)
 {
     if (
         keyboard_check_pressed(vk_enter)
-        || keyboard_check_pressed(global.confirm)
+        || scr_input_check_pressed(global.confirm, global.gamepad_confirm)
     )
     {
         if (selected_button < 4)
@@ -550,7 +547,7 @@ if (item_menu_active)
 
     if (selected_other > 1 && !key_menu)
     {
-        if (keyboard_check_pressed(vk_enter)|| keyboard_check_pressed(global.confirm))
+        if (keyboard_check_pressed(vk_enter)|| scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
             keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
@@ -574,7 +571,7 @@ if (item_menu_active)
     {
         if (!item_menu && !toss)
         {
-            if (keyboard_check(vk_enter)|| keyboard_check(global.confirm))
+            if (keyboard_check(vk_enter)|| scr_input_check_pressed(global.confirm, global.gamepad_confirm))
             {
                 if (selected_other == 0 && length > 0)
                 {
@@ -623,10 +620,7 @@ if (key_menu)
 
         scr_key_inventory_update();
 
-        if (
-            keyboard_check(global.confirm)
-            || keyboard_check(vk_enter)
-        )
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
             keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
@@ -650,18 +644,22 @@ if (item_menu)
     if (selecting_item)
     {
         if (
-            keyboard_check_pressed(global.confirm)
+            scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             || keyboard_check_pressed(vk_enter)
         )
         {
             if (item_selected >= 0 && item_selected < length)
             {
-                selecting_item = false;
-                selecting_member = true;
+                // Save the SOUL position next to the selected item.
+				last_item_x = obj_soul.x;
+				last_item_y = obj_soul.y;
 
-                selected_party_member = 0;
+				selecting_item = false;
+				selecting_member = true;
 
-                scr_menu_soul_alpha(0);
+				selected_party_member = 0;
+
+				scr_menu_soul_alpha(0);
 
                 keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
@@ -677,22 +675,23 @@ if (item_menu)
 
 
     // --------------------------------------------------
-    // Return to item selection
-    // --------------------------------------------------
+	// Return from party member selection
+	// --------------------------------------------------
 
-    if (
-        keyboard_check_pressed(global.cancel)
-        || keyboard_check_pressed(vk_shift)
-    )
-    {
-        scr_menu_soul_alpha(1);
+	if (selecting_member && (scr_input_check_pressed(global.cancel, global.gamepad_cancel)
+	        || keyboard_check_pressed(vk_shift)))
+	{
+	    // Return to item selection.
+	    selecting_member = false;
+	    selecting_item = true;
 
-        selecting_member = false;
-        selecting_item = true;
+	    // Restore the SOUL next to the previously selected item.
+	    scr_menu_soul_position(last_item_x, last_item_y);
+	    scr_menu_soul_alpha(1);
 
-        keyboard_clear(global.cancel);
-        keyboard_clear(vk_shift);
-    }
+	    keyboard_clear(global.cancel);
+	    keyboard_clear(vk_shift);
+	}
 
 
     // --------------------------------------------------
@@ -704,7 +703,7 @@ if (item_menu)
         scr_iteminfo(global.items_dark[item_selected]);
 
         // Previous party member.
-        if (keyboard_check_pressed(global.left))
+        if (scr_input_check_pressed(global.left, global.gamepad_left))
         {
             if (selected_party_member > 0)
                 selected_party_member--;
@@ -715,7 +714,7 @@ if (item_menu)
         }
 
         // Next party member.
-        if (keyboard_check_pressed(global.right))
+        if (scr_input_check_pressed(global.right, global.gamepad_right))
         {
             selected_party_member++;
 
@@ -731,7 +730,7 @@ if (item_menu)
         // --------------------------------------------------
 
         if (
-            keyboard_check_pressed(global.confirm)
+            scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             || keyboard_check_pressed(vk_enter)
         )
         {
@@ -934,11 +933,8 @@ if (item_menu)
 
 if (toss)
 {
-    if (
-        keyboard_check(global.confirm)
-        || keyboard_check(vk_enter)
-    )
-    {
+    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
+	{
         keyboard_clear(global.confirm);
         keyboard_clear(vk_enter);
 
@@ -1044,7 +1040,7 @@ if (equip_menu_active)
 		obj_soul.image_speed = 1;
 		
         // Previous party member.
-		if (keyboard_check_pressed(global.left))
+		if (scr_input_check_pressed(global.left, global.gamepad_left))
 		{
 		    keyboard_clear(global.left);
 
@@ -1075,7 +1071,7 @@ if (equip_menu_active)
 
 
 		// Next party member.
-		if (keyboard_check_pressed(global.right))
+		if (scr_input_check_pressed(global.right, global.gamepad_right))
 		{
 		    keyboard_clear(global.right);
 
@@ -1104,7 +1100,7 @@ if (equip_menu_active)
 		    }
 		}
 
-        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
 			snd_play(snd_select);
 			
@@ -1143,7 +1139,7 @@ if (equip_menu_active)
 		
 		last_y = obj_soul.y;
 
-        if (keyboard_check_pressed(global.up))
+        if (scr_input_check_pressed(global.up, global.gamepad_up))
         {
             keyboard_clear(global.up);
 
@@ -1169,7 +1165,7 @@ if (equip_menu_active)
             scr_sound_play(snd_menumove);
         }
 
-        if (keyboard_check_pressed(global.down))
+        if (scr_input_check_pressed(global.down, global.gamepad_down))
         {
             keyboard_clear(global.down);
 
@@ -1207,7 +1203,7 @@ if (equip_menu_active)
 				selecting_weapon = false;
             }
 
-        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
 			
 			snd_play(snd_select);
@@ -1277,7 +1273,7 @@ if (equip_menu_active)
         }
 
         // Navigation.
-		if (keyboard_check(global.up))
+		if (scr_input_check_pressed(global.up, global.gamepad_up))
 		{
 		    if (weapon_selected > 0)
 		    {
@@ -1300,7 +1296,7 @@ if (equip_menu_active)
 		        }
 		    }
 		}
-		else if (keyboard_check(global.down))
+		else if (scr_input_check(global.down, global.gamepad_down))
 		{
 		    if (weapon_selected < _weapon_count - 1)
 		    {
@@ -1329,7 +1325,7 @@ if (equip_menu_active)
         // Equip selected weapon
         // --------------------------------------------------
 
-        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
             amessagetemp_alpha = 1;
 
@@ -1391,7 +1387,7 @@ if (equip_menu_active)
         }
 
         // Navigation.
-		if (keyboard_check(global.up))
+		if (scr_input_check(global.up, global.gamepad_up))
 		{
 		    if (armor_selected > 0)
 		    {
@@ -1413,7 +1409,7 @@ if (equip_menu_active)
 		        }
 		    }
 		}
-		else if (keyboard_check(global.down))
+		else if (scr_input_check(global.down, global.gamepad_down))
 		{
 		    if (armor_selected < _armor_count - 1)
 		    {
@@ -1441,7 +1437,7 @@ if (equip_menu_active)
         // Equip selected armor
         // --------------------------------------------------
 
-        if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
             amessagetemp_alpha = 1;
 
@@ -1592,7 +1588,7 @@ if (power_menu_active)
         
 		var max_member = array_length(global.party_order) - 1;
 		
-        if (keyboard_check_pressed(global.left))
+        if (scr_input_check_pressed(global.left, global.gamepad_left))
         {
 			scr_sound_play(snd_menumove);
 			
@@ -1609,7 +1605,7 @@ if (power_menu_active)
             keyboard_clear(global.left);
         }
 
-        if (keyboard_check_pressed(global.right))
+        if (scr_input_check_pressed(global.right, global.gamepad_right))
         {
 			scr_sound_play(snd_menumove);
 			
@@ -1655,7 +1651,7 @@ if (power_menu_active)
         // --------------------------------------------------
 
         if (
-            keyboard_check_pressed(global.confirm)
+            scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             || keyboard_check_pressed(vk_enter)
         )
         {
@@ -1689,7 +1685,7 @@ if (power_menu_active)
         obj_soul.menu_animation = false;
         obj_soul.image_speed = 0;
 
-        if (keyboard_check_pressed(global.up))
+        if (scr_input_check_pressed(global.up, global.gamepad_up))
         {
             if (selected_power > 0)
             {
@@ -1706,7 +1702,7 @@ if (power_menu_active)
             keyboard_clear(global.up);
         }
 
-        if (keyboard_check_pressed(global.down))
+        if (scr_input_check_pressed(global.down, global.gamepad_down))
         {
             if (selected_power < array_spell - 1)
             {
@@ -1740,7 +1736,7 @@ if (options_menu_active) and settings_enabled
 
     if (!selected_volume && !controls)
     {
-        if (keyboard_check(global.up))
+        if (scr_input_check_pressed(global.up, global.gamepad_up))
         {
             if (option_selected > 0)
             {
@@ -1759,7 +1755,7 @@ if (options_menu_active) and settings_enabled
             keyboard_clear(global.up);
         }
 
-        if (keyboard_check(global.down))
+        if (scr_input_check_pressed(global.down, global.gamepad_down))
         {
             if (option_selected < 6)
             {
@@ -1786,7 +1782,7 @@ if (options_menu_active) and settings_enabled
 
     if (controls && !selected_a_control)
     {
-        if (keyboard_check(global.up))
+        if (scr_input_check_pressed(global.up, global.gamepad_up))
         {
             if (option_selected > 0)
             {
@@ -1800,7 +1796,7 @@ if (options_menu_active) and settings_enabled
             keyboard_clear(global.up);
         }
 
-        if (keyboard_check(global.down))
+        if (scr_input_check_pressed(global.down, global.gamepad_down))
         {
             if (option_selected < 8)
             {
@@ -1827,29 +1823,32 @@ if (options_menu_active) and settings_enabled
         {
             if (
                 keyboard_check(vk_enter)
-                || keyboard_check(global.confirm)
-            )
+                || scr_input_check_pressed(global.confirm, global.gamepad_confirm))
             {
                 selected_volume = !selected_volume;
 
                 keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
 
-                scr_sound_play(snd_select);
+				snd_play(snd_select)
             }
 
             if (selected_volume)
             {
-                if (keyboard_check(global.left))
+                if (scr_input_check(global.left, global.gamepad_left))
                 {
                     if (global.volume > 0)
                         global.volume--;
+						
+						snd_play(snd_select)
                 }
 
-                if (keyboard_check(global.right))
+                if (scr_input_check(global.right, global.gamepad_right))
                 {
                     if (global.volume < 100)
                         global.volume++;
+						
+						audio_play_sound(snd_noise,1,false)
                 }
             }
         }
@@ -1858,10 +1857,7 @@ if (options_menu_active) and settings_enabled
         // Controls.
         if (option_selected == 1)
         {
-            if (
-                keyboard_check(global.confirm)
-                || keyboard_check(vk_enter)
-            )
+            if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             {
                 keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
@@ -1877,10 +1873,7 @@ if (options_menu_active) and settings_enabled
         // VFX.
         if (option_selected == 2)
         {
-            if (
-                keyboard_check(vk_enter)
-                || keyboard_check(global.confirm)
-            )
+            if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             {
                 global.simplify = !global.simplify;
 				
@@ -1899,10 +1892,7 @@ if (options_menu_active) and settings_enabled
         // Fullscreen.
         if (option_selected == 3)
         {
-            if (
-                keyboard_check(vk_enter)
-                || keyboard_check(global.confirm)
-            )
+            if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
             {
                 global.fullscreen = !global.fullscreen;
 
@@ -1924,10 +1914,7 @@ if (options_menu_active) and settings_enabled
         // Run.
         if (option_selected == 4)
         {
-            if (
-                keyboard_check(vk_enter)
-                || keyboard_check(global.confirm)
-            )
+            if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
             {
                 global.autorun = !global.autorun;
 				
@@ -1945,10 +1932,7 @@ if (options_menu_active) and settings_enabled
 		//Return to Title
 		if (option_selected == 5)
 		{
-			if (
-                keyboard_check(vk_enter)
-                || keyboard_check(global.confirm)
-            )
+			if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             {
 				settings_enabled = false;
 				scr_menu_soul_destroy()
@@ -1978,10 +1962,7 @@ if (options_menu_active) and settings_enabled
         // Back
         if (option_selected == 6)
         {
-            if (
-                keyboard_check(vk_enter)
-                || keyboard_check(global.confirm)
-            )
+            if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             {
                 options_menu_active = false;
 	            active = true;
@@ -2017,10 +1998,7 @@ if (options_menu_active) and settings_enabled
 
 
         // Confirm controls menu selection.
-        if (
-            keyboard_check(vk_enter)
-            || keyboard_check(global.confirm)
-        )
+        if keyboard_check(global.confirm) or keyboard_check(vk_enter)
         {
             if (!selected_a_control)
             {
@@ -2041,13 +2019,14 @@ if (options_menu_active) and settings_enabled
                 selected_a_control = false;
                 selected_color = c_yellow;
 
-                reset_defaults();
+                reset_defaults_keys();
             }
 
             // Save configuration and return to options.
             if (option_selected == 8)
             {
                 save_key_config();
+				save_gamepad_config();
 
                 selected_a_control = false;
                 option_selected = 1;
@@ -2059,9 +2038,8 @@ if (options_menu_active) and settings_enabled
                 scr_menu_soul_position(x + 153, y + 167 + 35);
             }
         }
-
-
-        // --------------------------------------------------
+		
+		 // --------------------------------------------------
         // Remap selected key
         // --------------------------------------------------
 
@@ -2116,17 +2094,62 @@ if (options_menu_active) and settings_enabled
             }
         }
 		
+		
+		//Confirm controls for the gamepad
+		if (gamepad_is_connected(global.gamepad_id) && gamepad_button_check_pressed(global.gamepad_id, global.gamepad_confirm))
+		{
+            if (!selected_a_gamepad_control)
+            {
+                selected_a_gamepad_control = true;
+                selected_color = c_red;
+
+                keyboard_clear(vk_enter);
+                keyboard_clear(global.confirm);
+
+                io_clear();
+            }
+
+            // Reset defaults.
+            if (option_selected == 7)
+            {
+                scr_sound_play(snd_save);
+
+                selected_a_gamepad_control = false;
+                selected_color = c_yellow;
+
+                reset_defaults_gamepad();
+				reset_defaults_keys();
+            }
+
+            // Save configuration and return to options.
+            if (option_selected == 8)
+            {
+                save_gamepad_config();
+
+                selected_a_gamepad_control = false;
+                option_selected = 1;
+                controls = false;
+				
+				scr_sound_play(snd_select)
+				scr_sound_play(snd_smallswing)
+
+                scr_menu_soul_position(x + 153, y + 167 + 35);
+            }
+        }
+		
 		// --------------------------------------------------
 		// REMAP SELECTED GAMEPAD BUTTON
 		// --------------------------------------------------
 
 		if (selected_a_gamepad_control)
 		{
+		    // Create the controller input detector.
 		    if (!instance_exists(obj_remapcontroller))
 		    {
 		        instance_create_depth(x, y, depth, obj_remapcontroller);
 		    }
 
+		    // Check whether a controller button was detected.
 		    if (instance_exists(obj_remapcontroller))
 		    {
 		        if (obj_remapcontroller.button != -1)
@@ -2136,31 +2159,31 @@ if (options_menu_active) and settings_enabled
 		            switch (option_selected)
 		            {
 		                case 0:
-		                    global.gamepad_down = _new_button;
+		                    scr_conflicting_gamepad_buttons("down", _new_button);
 		                break;
 
 		                case 1:
-		                    global.gamepad_right = _new_button;
+		                    scr_conflicting_gamepad_buttons("right", _new_button);
 		                break;
 
 		                case 2:
-		                    global.gamepad_up = _new_button;
+		                    scr_conflicting_gamepad_buttons("up", _new_button);
 		                break;
 
 		                case 3:
-		                    global.gamepad_left = _new_button;
+		                    scr_conflicting_gamepad_buttons("left", _new_button);
 		                break;
 
 		                case 4:
-		                    global.gamepad_confirm = _new_button;
+		                    scr_conflicting_gamepad_buttons("confirm", _new_button);
 		                break;
 
 		                case 5:
-		                    global.gamepad_cancel = _new_button;
+		                    scr_conflicting_gamepad_buttons("cancel", _new_button);
 		                break;
 
 		                case 6:
-		                    global.gamepad_menu = _new_button;
+		                    scr_conflicting_gamepad_buttons("menu", _new_button);
 		                break;
 		            }
 
@@ -2173,7 +2196,8 @@ if (options_menu_active) and settings_enabled
 		        }
 		    }
 		}
-    }
+
+	}
 
 
     // --------------------------------------------------
