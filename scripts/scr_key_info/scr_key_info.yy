@@ -6,7 +6,7 @@
   "name":"scr_key_info",
   "parent":{
     "name":"Dark",
-    "path":"folders/Scripts/Menu_dark/Item/Dark.yy",
+    "path":"folders/Scripts/Menu_dark/Item_menu/Item/Dark.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

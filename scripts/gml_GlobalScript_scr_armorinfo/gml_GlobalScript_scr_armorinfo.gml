@@ -1,6 +1,11 @@
 function scr_armorinfo(argument0) //gml_Script_scr_armorinfo
 {
-    armorchar4temp = true
+	amessage1temp = "";
+    armorchar1temp = false;
+	armorchar2temp = false;
+	armorchar3temp = false;
+	armorchar4temp = false; // Noelle
+	armorchar5temp = false; // Toriel
     armornametemp = stringsetloc(" ")
     armorelementtemp = 0
     armorelementamounttemp = 0
@@ -501,7 +506,7 @@ function scr_armorinfo(argument0) //gml_Script_scr_armorinfo
             break
         case "Dealmaker":
             armornametemp = stringsetloc("Dealmaker")
-            global.armordesctemp = stringsetloc("Fashionable pink and yellow glasses. Greatly increase $ gained, and...?")
+            global.armordesctemp = stringsetloc("Fashionable pink and yellow glasses.&Greatly increase $ gained, and...?")
             amessage2temp = stringsetloc("Money, that's what I need.")
             amessage3temp = stringsetloc("Two pairs of glasses?")
             amessage4temp = stringsetloc("(Seems... familiar?)")
@@ -594,6 +599,14 @@ function scr_armorinfo(argument0) //gml_Script_scr_armorinfo
             global.value = 0
             break
     }
+	
+	
+	global.armor_characters = [
+    armorchar1temp,
+    armorchar2temp,
+    armorchar3temp,
+    armorchar5temp
+];
 
 }
 

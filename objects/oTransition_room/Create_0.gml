@@ -33,3 +33,8 @@ does_fade = true  //if goes back to being transparent before being destroyed
 sound_instance = -1;
 
 transparent = false;
+
+reset_game = false; //reset the state of the game when done (useful for dw_menu)
+crash_game = false; //close the game when done
+
+ignore_menu = false;

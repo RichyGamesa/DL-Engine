@@ -6,7 +6,7 @@
   "name":"add_armor",
   "parent":{
     "name":"Armor",
-    "path":"folders/Scripts/Menu_dark/Armor.yy",
+    "path":"folders/Scripts/Menu_dark/Equip menu/Armor.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

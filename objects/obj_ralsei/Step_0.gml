@@ -36,7 +36,7 @@ if (obj_mainchara.y < y) {
 if (room == rm_sliding) //and global.fake
 {
     if (place_meeting(x, y, obj_mainchara)
-    && (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter))
+    && (scr_input_check_pressed(global.confirm, global.gamepad_confirm) || keyboard_check_pressed(vk_enter))
     && !alar
     && obj_mainchara.can_move)
     {

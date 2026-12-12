@@ -55,7 +55,12 @@ draw_sprite_ext(
 // SPEAKER PORTRAIT
 // --------------------------------------------------
 
-var _has_portrait = (speaker_sprite[page] != noone);
+var _has_portrait = false;
+
+if (page >= 0 && page < array_length(speaker_sprite))
+{
+    _has_portrait = (speaker_sprite[page] != noone);
+}
 
 if (_has_portrait)
 {
@@ -241,11 +246,14 @@ if (text_echo)
 
                 // Draw using the Dark World character renderer.
                 scr_draw_darkworld_character_text(
-                    _echo_x,
-                    _echo_y,
-                    _ch,
-                    _segment.color
-                );
+			    _echo_x,
+			    _echo_y,
+			    _ch,
+			    c_white,
+			    _segment.color,
+			    #21215F,
+			    #03037D
+			);
 
                 _echo_x += _char_width;
             }
@@ -352,11 +360,14 @@ for (var i = 0; i < array_length(text_segments[page]); i++)
 
         // DRAW CHARACTER
         scr_draw_darkworld_character_text(
-            draw_x,
-            draw_y,
-            _ch,
-            _segment.color
-        );
+	    draw_x,
+	    draw_y,
+	    _ch,
+	    c_white,
+	    _segment.color,
+	    #21215F,
+	    #03037D
+	);
 
         draw_x += _char_width;
     }

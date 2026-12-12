@@ -17,9 +17,9 @@ switch (global.items_key[obj_menu_dark.key_selected])
     global.key_item_usage[1] = "* (You tried to call on the cell phone)";
 	break;
 
-    case "Star Walker":
+    case "Starwalker":
     global.key_item[2] = Star_Walker;
-	global.key_item_name[2] = "Star Walker";
+	global.key_item_name[2] = "Starwalker";
     global.key_item_description[2] = "I'm the ORIGINAL                             starwalker";
     global.key_type[2] = used;
     //global.key_item_usage[2] = audio_play_sound(snd_lancerlaugh,0,false);
@@ -33,9 +33,9 @@ switch (global.items_key[obj_menu_dark.key_selected])
     //global.key_item_usage[3] = audio_play_sound(snd_lancerlaugh,0,false);
     break;
 
-    case "Roulxs Kaard":
+    case "Rouxls Kaard":
     global.key_item[4] = Roulxs;
-    global.key_item_name[4] = "Roulxs Kaard";
+    global.key_item_name[4] = "Rouxls Kaard";
     global.key_item_description[4] = "* HELLOETH WORMS.";
     global.key_type[4] = used;
     //global.key_item_usage[4] = audio_play_sound(snd_lancerlaugh,0,false);

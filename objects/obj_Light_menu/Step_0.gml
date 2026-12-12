@@ -1,4 +1,5 @@
 // Step Event
+
 if active == true 
 {
 obj_mainchara.can_move = false;
@@ -17,7 +18,7 @@ if (image_index == 0)
         instance_create_depth(t_x + 15, t_y + 98, -9999909, obj_heart);
     }
 
-    if (keyboard_check_pressed(global.up))
+    if (scr_input_check_pressed(global.up, global.gamepad_up))
 	{
         if (selected_button != 0) {
             selected_button -= 1;
@@ -25,7 +26,7 @@ if (image_index == 0)
         }
         audio_play_sound(snd_menumove, 10, false);
     }
-	else if (keyboard_check_pressed(global.down)) 
+	else if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 	{
         if (selected_button != 2) {
             selected_button += 1;
@@ -34,11 +35,11 @@ if (image_index == 0)
         audio_play_sound(snd_menumove, 10, false);
     }
 
-    if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) 
+    if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
 	{
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
-        keyboard_clear(ord("Z"));
+        keyboard_clear(global.confirm);
         switch (selected_button) 
 		{
             case 0: // Item
@@ -57,7 +58,7 @@ if (image_index == 0)
         }
     }
 
-    if (keyboard_check_pressed(global.cancel) || keyboard_check_pressed(vk_shift)) 
+    if (scr_input_check_pressed(global.cancel, global.gamepad_cancel)) || keyboard_check_pressed(vk_shift)
 	{
         audio_play_sound(snd_menumove, 1, false);
         instance_destroy(obj_heart);
@@ -77,7 +78,7 @@ if (image_index == 1)
 
         }
 
-        if (keyboard_check_pressed(global.up)) 
+        if (scr_input_check_pressed(global.up, global.gamepad_up)) 
 		{
             if (selected_item != 0)
 			{
@@ -85,7 +86,7 @@ if (image_index == 1)
                 obj_heart.y -= 17;
             }
             audio_play_sound(snd_menumove, 10, false);
-        } else if (keyboard_check_pressed(global.down)) 
+        } else if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 		{
             if (selected_item != item_button_max - 1)
 			{
@@ -95,11 +96,11 @@ if (image_index == 1)
             audio_play_sound(snd_menumove, 10, false);
         }
 
-        if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) 
+        if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
 		{
             audio_play_sound(snd_select, 10, false);
             keyboard_clear(vk_enter);
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             _x = obj_heart.x;
             _ys = obj_heart.y;
             instance_destroy(obj_heart);
@@ -113,7 +114,7 @@ if (image_index == 1)
     }
 	 if (did == 1)
 	{
-		   if (keyboard_check_pressed(global.left)) 
+		   if (scr_input_check_pressed(global.left, global.gamepad_left)) 
 		   {
         if (selected_button != 0)
 		{
@@ -122,7 +123,7 @@ if (image_index == 1)
         }
         audio_play_sound(snd_menumove, 10, false);
     } 
-	else if (keyboard_check_pressed(global.right)) 
+	else if (scr_input_check_pressed(global.right, global.gamepad_right)) 
 	{
         if (selected_button != 2)
 		{
@@ -133,11 +134,11 @@ if (image_index == 1)
     }
 		
   
- if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm))
+ if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm))
  {
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
-        keyboard_clear(ord("Z"))
+        keyboard_clear(global.confirm)
 		scr_itemL(global.light_items[selected_item])
 		show_debug_message("Selected = " + string(selected_item))
         switch (selected_button)
@@ -174,7 +175,7 @@ if (image_index == 1)
  }
 }
    
-  if (keyboard_check_pressed(global.cancel) || keyboard_check_pressed(vk_shift))
+  if (scr_input_check_pressed(global.cancel, global.gamepad_cancel)) || keyboard_check_pressed(vk_shift)
   {
         if (did == 0)
 		{
@@ -201,7 +202,7 @@ if (image_index == 1)
 // Handle Info Menu                   look at draw event
 if (image_index == 2)
 {
-    if (keyboard_check_pressed(global.cancel) || keyboard_check_pressed(vk_shift)) 
+    if (scr_input_check_pressed(global.cancel, global.gamepad_cancel)) || keyboard_check_pressed(vk_shift)
 	{
         audio_play_sound(snd_menumove, 1, false);
         image_index = 0;
@@ -223,7 +224,7 @@ if (image_index == 3)
 
         }
 
-        if (keyboard_check_pressed(global.up)) 
+        if (scr_input_check_pressed(global.up, global.gamepad_up)) 
 		{
             if (selected_cell != 0) 
 			{
@@ -232,7 +233,7 @@ if (image_index == 3)
             }
             audio_play_sound(snd_menumove, 10, false);
         } 
-		else if (keyboard_check_pressed(global.down)) 
+		else if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 		{
             if (selected_cell != numbers_call_max - 1) 
 			{
@@ -243,14 +244,14 @@ if (image_index == 3)
             audio_play_sound(snd_menumove, 10, false);
 		}
 	
-	if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) 
+	if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
 	{
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
-        keyboard_clear(ord("Z"));
+        keyboard_clear(global.confirm);
                 instance_destroy(obj_heart);
 				if instance_exists(oTextbox_light) == false {instance_create_depth(0,0,-99999,oTextbox_light)}
-				oTextbox_light.skippable = false;
+				oTextbox_light.can_skip = false;
 				oTextbox_light.text[0] = "* Ring....Ring";
 				audio_play_sound(snd_phone,2,false)
 				visible = false;
@@ -261,7 +262,7 @@ if (image_index == 3)
                 
 
  }
-    if (keyboard_check_pressed(global.cancel) || keyboard_check_pressed(vk_shift)) 
+    if (scr_input_check_pressed(global.cancel, global.gamepad_cancel)) || keyboard_check_pressed(vk_shift)
 	{
         audio_play_sound(snd_menumove, 1, false);
         image_index = 0;

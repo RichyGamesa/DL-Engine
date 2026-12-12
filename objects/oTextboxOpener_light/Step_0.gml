@@ -21,7 +21,7 @@ if (instance_exists(mainchara)
 && _correct_sprite)
 {
     if (keyboard_check_pressed(vk_enter)
-    || keyboard_check_pressed(global.confirm)
+    || scr_input_check_pressed(global.confirm, global.gamepad_confirm)
     || start)
     {
         // Prevent creating a second textbox.

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"remap_key",
   "parent":{
-    "name":"keys configuration",
-    "path":"folders/Scripts/keys configuration.yy",
+    "name":"old",
+    "path":"folders/Scripts/keys configuration/old.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -16,9 +16,13 @@ global.dead = 0;
 
 global.InvFrames = 0;
 
+global.darkmenu_button = 0;
+
 ini_open("configurations.ini")
 global.fullscreen = ini_read_real("SCREEN","Fullscreen",false)
 global.volume = ini_read_real("Settings","Volume",100)
+global.simplify = ini_read_real("PLAYER","Simplify",false)
+global.autorun = ini_read_real("PLAYER","AutoRun",false)
 ini_close()
 global.current_song = 0;
 
@@ -40,6 +44,25 @@ global.cancel = ini_read_real("KEYBOARD","cancel",ord("X"))
 global.menu = ini_read_real("KEYBOARD","menu",ord("C"))
 ini_close()
 
+// ==================================================
+// GAMEPAD CONTROLS
+// ==================================================
+
+global.gamepad_id = 0;
+global.gamepad_type = "N/A";
+global.gamepad_active = false;
+
+// Default controller mapping.
+ini_open("keyconfig_0.ini")
+global.gamepad_down = ini_read_real("GAMEPAD","down",gp_padd);
+global.gamepad_right = ini_read_real("GAMEPAD","right",gp_padr);
+global.gamepad_up = ini_read_real("GAMEPAD","up",gp_padu);
+global.gamepad_left = ini_read_real("GAMEPAD","left",gp_padl);
+
+global.gamepad_confirm = ini_read_real("GAMEPAD","confirm",gp_face1); 
+global.gamepad_cancel = ini_read_real("GAMEPAD","cancel",gp_face2);
+global.gamepad_menu = ini_read_real("GAMEPAD","menu",gp_face4);
+ini_close()
 
 //Lightworld things
 	global.last_x = 0;
@@ -178,6 +201,38 @@ scr_spell_map()
 scr_get_spells("Kris")
 
 
+// ==================================================
+// CHARACTERISTICS
+// ==================================================
+
+global.characteristics_Kris =
+[
+    {},
+	{},
+    { name: "Guts", value: 2, icon: spr_symbol_mini_guts }
+];
+
+global.characteristics_Susie =
+[
+    { name: "Rudeness", value: 89, icon: spr_symbol_mini_evil },
+    { name: "Purple", value: true, icon: spr_symbol_mini_evil },
+    { name: "Guts", value: 2, icon: spr_symbol_mini_guts }
+];
+
+global.characteristics_Ralsei =
+[
+    { name: "Sweetness", value: 97, icon: spr_symbol_mini_sweet },
+    { name: "Fluffiness", value: 2, icon: spr_symbol_mini_fluffy },
+    { name: "Guts", value: 0, icon: spr_symbol_mini_guts }
+];
+
+global.characteristics_Toriel =
+[
+    { name: "Fireness", value: 0, icon: spr_symbol_mini_guts },
+    { name: "Protectiveness", value: 0, icon: spr_symbol_mini_shield },
+    { name: "Guts", value: 0, icon: spr_symbol_mini_guts }
+];
+
 
 global.member[0] = true;   //Kris is in the party
 global.member_LV[0] = 3;
@@ -221,7 +276,7 @@ global.items_dark = [] //Initialize the varible
 items_dark_list() //Actual list of items (This is the items they START with, not their inventory, never call this script)
 global.items_dark_save  = [ "Glowshard", "Glowshard"] //The extra menu contained in the save star
 items_dark_save_list() //Actual list of items in thesavefiles (This is the items they START with, not their inventory, never call this script)
-global.items_key = ["Cell Phone","Lancer","Roulxs Kaard","Star Walker"]
+global.items_key = ["Cell Phone","Starwalker","Lancer","Rouxls Kaard"]
 global.key_description = " "; // The description of the items (needs to be empty for initialization)
 global.item_desc = " "; // The description of the items (needs to be empty for initialization)
 global.itemtarget = 0; //How many party members it heals (0 is just for initialization)
@@ -257,3 +312,26 @@ global.tp = 0;
 
 scr_memb();
 
+global.PlayerName = "Kris";
+global.PlayerLV = 1;
+global.playerTime = "00:00:00";
+
+global.PlayerZone = "---"
+global.PlayerRoom = " "
+global.hours = 00;
+global.minutes = 00;
+global.seconds = 00;
+global.PlayerTime = string( date_get_hour( date_current_datetime()))
+
+global.PlayerLastName = global.PlayerName
+global.PlayerLastLv = global.PlayerLV
+global.PlayerLastTime = global.PlayerTime	
+	
+global.PlayerLastZone = global.PlayerZone
+global.PlayerLastRoom = global.PlayerRoom
+
+
+global.checkpoint_pending = false;
+global.checkpoint_x = 0;
+global.checkpoint_y = 0;
+global.checkpoint_move = true;

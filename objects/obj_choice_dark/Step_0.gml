@@ -22,7 +22,7 @@ soul.image_yscale = 1;
 
 if choice_number > 1
 {
-if keyboard_check_pressed(global.left)
+if scr_input_check_pressed(global.left, global.gamepad_left)
 {
 	keyboard_clear(global.left)
 	soul.x = textbox_x + 110;
@@ -34,7 +34,7 @@ if keyboard_check_pressed(global.left)
 	selected_choice = 1;
 	scr_sound_play(snd_menumove)
 }
-if keyboard_check(global.right)
+if scr_input_check(global.right, global.gamepad_right)
 {
 	keyboard_clear(global.right)
 	soul.x = textbox_x + 370;
@@ -44,7 +44,7 @@ if keyboard_check(global.right)
 }
 if choice_number > 2
 {
-if keyboard_check(global.up)
+if scr_input_check(global.up, global.gamepad_up)
 {
 	keyboard_clear(global.up)
 	soul.x = textbox_x + 230;
@@ -55,7 +55,7 @@ if keyboard_check(global.up)
 }
 if choice_number > 3
 {
-if keyboard_check(global.down)
+if scr_input_check(global.down, global.gamepad_down)
 {
 	keyboard_clear(global.down)
     soul.x = textbox_x + 230;
@@ -86,7 +86,7 @@ soul.image_yscale = 1;
 
 if selected_choice != 0
 {
-if keyboard_check(vk_enter) or keyboard_check(global.confirm)
+if keyboard_check(vk_enter) or scr_input_check(global.confirm, global.gamepad_confirm)
 {
 	keyboard_clear(vk_enter)
 	keyboard_clear(global.confirm)

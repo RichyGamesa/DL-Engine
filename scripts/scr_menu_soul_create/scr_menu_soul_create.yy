@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_menu_soul_create",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_menu_soul_create",
+  "parent":{
+    "name":"soul",
+    "path":"folders/Scripts/Menu_dark/soul.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

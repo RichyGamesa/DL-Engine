@@ -31,10 +31,10 @@ else
 // INPUT
 // --------------------------------------------------
 
-var down_key  = keyboard_check(global.down);
-var left_key  = keyboard_check(global.left);
-var right_key = keyboard_check(global.right);
-var up_key    = keyboard_check(global.up);
+var down_key  = scr_input_check(global.down, global.gamepad_down);
+var left_key  = scr_input_check(global.left, global.gamepad_left);
+var right_key = scr_input_check(global.right, global.gamepad_right);
+var up_key    = scr_input_check(global.up, global.gamepad_up);
 
 var horizontal_input = right_key - left_key;
 var vertical_input = down_key - up_key;
@@ -46,9 +46,9 @@ var vertical_input = down_key - up_key;
 
 var run_pressed =
     keyboard_check(vk_shift)
-    || keyboard_check(global.cancel);
+    || scr_input_check(global.cancel, global.gamepad_cancel);
 
-if (autorun)
+if (global.autorun)
     run_pressed = !run_pressed;
 
 move_spd = run_pressed ? run_spd : walk_spd;
@@ -306,3 +306,4 @@ else
 */
 
 //show_debug_message("global.cutscene = " + string(global.cutscene));
+//show_debug_message("global.dialogue = " + string(global.dialogue));

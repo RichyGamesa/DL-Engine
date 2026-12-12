@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"simbols",
-    "path":"folders/Sprites/Hud/menu_dark/simbols.yy",
+    "name":"weapons",
+    "path":"folders/Sprites/Hud/menu_dark/simbols/weapons.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

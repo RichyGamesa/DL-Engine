@@ -13,7 +13,7 @@ if argument0 == "Cell Phone"
   oTextbox_dark.audio_stop = snd_smile; //again the audio that makes the textbox unskippable
 
 }
-if argument0 == "Star Walker"
+if argument0 == "Starwalker"
 {
    scr_sound_play(snd_cantselect)
 }
@@ -21,7 +21,7 @@ if argument0 == "Lancer"
 {
  scr_sound_play(snd_splat)
 }
-if argument0 == "Roulxs Kaard"
+if argument0 == "Rouxls Kaard"
 {
    scr_sound_play(snd_cantselect)
 }

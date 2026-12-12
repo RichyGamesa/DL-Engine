@@ -30,5 +30,5 @@ speaker_sprite[0] = noone;
 
 image_speed = 1;
 
-skippable = true;
+can_skip = true;
 audio_stop = noone;

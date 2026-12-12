@@ -26,7 +26,7 @@ if (needed_sprite != "everysprite")
 if ((_touching && _player.can_move && _correct_sprite) || start)
 {
     if (keyboard_check_pressed(vk_enter)
-        || keyboard_check_pressed(global.confirm)
+        || scr_input_check_pressed(global.confirm, global.gamepad_confirm)
         || start)
     {
         if (!instance_exists(_instantiated))

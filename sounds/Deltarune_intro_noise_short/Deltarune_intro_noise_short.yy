@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"Deltarune_intro_noise_short",
   "parent":{
-    "name":"Sounds",
-    "path":"folders/Sounds.yy",
+    "name":"Intro noises",
+    "path":"folders/Sounds/Intro noises.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

@@ -6,7 +6,8 @@ if global.darkworld
 else
     menu = obj_Light_menu;
 
-if instance_exists(menu)
+if transition_state <= 1
+if instance_exists(menu) and !ignore_menu
 {
     if instance_exists(obj_soul)
         instance_destroy(obj_soul);
@@ -130,8 +131,14 @@ switch (transition_state)
 
     // DESTROY
     case 3:
-
+             
             instance_destroy();
+			
+			if reset_game
+			game_restart();
+			
+			if crash_game
+			game_end();
 
     break;
 }

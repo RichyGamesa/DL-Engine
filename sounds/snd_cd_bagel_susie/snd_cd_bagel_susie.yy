@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.852018,
+  "duration":1.8520181,
   "exportDir":"",
   "name":"snd_cd_bagel_susie",
   "parent":{

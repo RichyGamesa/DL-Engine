@@ -1,60 +1,71 @@
-/// scr_draw_darkworld_character_text(_x, _y, _character, _text_color)
 
+/// scr_draw_darkworld_character_text(
+///     _x, _y, _character,
+///     _foreground_top, _foreground_bottom,
+///     _background_top, _background_bottom,
+///     _disabled
+/// )
+///
+/// @param _x                 The x position where the text starts.
+/// @param _y                 The y position where the text starts.
+/// @param _character         The text or character string to draw.
+/// @param _foreground_top    The top colour of the text foreground.
+/// @param _foreground_bottom The bottom colour of the text foreground.
+/// @param _background_top    The top colour of the text background/shadow.
+/// @param _background_bottom The bottom colour of the text background/shadow.
+/// @param _disabled          Whether the text should use the disabled foreground colour.
+/// @description Draws Dark World text with independently customizable foreground
+///              and background colours, including an optional disabled appearance.
 
-/// @param _x  The x of where to start writing the text  
-/// @param _y  The y of where to start writing the text  
-/// @param _character   The character to draw  
-/// @param _text_color  The color of the text to draw
-/// @description Create the text for the darkworld, by drawing the background and foreground, also handles colored text;
-
-
-/// scr_draw_darkworld_character_text(_x, _y, _character, _text_color, _disabled)
-
-function scr_draw_darkworld_character_text(_x, _y, _character, _text_color, _disabled = false)
+function scr_draw_darkworld_character_text(
+    _x,
+    _y,
+    _character,
+    _foreground_top = c_white,
+    _foreground_bottom = _foreground_top,
+    _background_top = #21215F,
+    _background_bottom = #03037D,
+    _disabled = false
+)
 {
     draw_set_alpha(1);
 
-    var _shadow_top = make_color_rgb(128, 128, 128);
-    var _shadow_bottom = make_color_rgb(0, 0, 64);
-
-    // DISABLED TEXT COLORS
+    // Override the foreground colours if the text is disabled.
+    // The background colours remain unchanged.
     if (_disabled)
     {
-        // Reddish-grey shadow
-        var _disabled_shadow = #332033;
-
-        // Solid grey foreground
-        var _disabled_text = #808080;
-
-        draw_text_color(
-            _x + 2, _y + 2, _character,
-            _disabled_shadow, _disabled_shadow,
-            _disabled_shadow, _disabled_shadow,
-            1
-        );
-
-        draw_set_color(_disabled_text);
-        draw_text(_x, _y, _character);
-    }
-    else
-    {
-        // NORMAL SHADOW
-        draw_text_color(
-            _x + 2, _y + 2, _character,
-            _shadow_bottom, _shadow_bottom,
-            _shadow_bottom, _shadow_bottom,
-            1
-        );
-
-        // NORMAL FOREGROUND
-        draw_text_color(
-            _x, _y, _character,
-            c_white, c_white,
-            _text_color, _text_color,
-            1
-        );
+        _foreground_top = #808080;
+        _foreground_bottom = #808080;
+		
+		_background_top = #332033;
+		_background_bottom = #332033;
     }
 
+    // Draw the background / shadow.
+    draw_text_color(
+        _x + 2,
+        _y + 2,
+        _character,
+        _background_top,
+        _background_top,
+        _background_bottom,
+        _background_bottom,
+        1
+    );
+
+    // Draw the foreground.
+    draw_text_color(
+        _x,
+        _y,
+        _character,
+        _foreground_top,
+        _foreground_top,
+        _foreground_bottom,
+        _foreground_bottom,
+        1
+    );
+
+    // Restore drawing defaults.
     draw_set_color(c_white);
     draw_set_alpha(1);
 }

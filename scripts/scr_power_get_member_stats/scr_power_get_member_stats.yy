@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_power_get_member_stats",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_power_get_member_stats",
+  "parent":{
+    "name":"Power_menu",
+    "path":"folders/Scripts/Menu_dark/Power_menu.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

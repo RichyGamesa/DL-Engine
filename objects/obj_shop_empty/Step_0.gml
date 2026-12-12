@@ -36,7 +36,7 @@ if buying_mode
 // This part handles keyboard input for navigation .
 if !confirm_buy and !sell_mode and !talk
 {
-if keyboard_check_pressed(global.up) 
+if scr_input_check_pressed(global.up, global.gamepad_up) 
 {
     if selected_button != 0 {
         selected_button = (selected_button - 1 + button_count) % button_count;
@@ -45,7 +45,7 @@ if keyboard_check_pressed(global.up)
     audio_play_sound(snd_menumove, 10, false);
     
 } 
-else if (keyboard_check_pressed(global.down)) 
+else if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 {
     if selected_button != 3 {
         selected_button = (selected_button + 1) % button_count;
@@ -60,11 +60,11 @@ else if (keyboard_check_pressed(global.down))
 if image_index < 1 
 {
 	
-    if keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm) and !sell_mode and !talk
+    if keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm) and !sell_mode and !talk
 	{
         audio_play_sound(snd_select, 10, false);
 		keyboard_clear(vk_enter)
-		keyboard_clear(ord("Z"))
+		keyboard_clear(global.confirm)
 		displayed_current_index = 0;
         switch (selected_button) 
 		{
@@ -80,7 +80,7 @@ if image_index < 1
 				obj_soul.y = t_y + 138;
                 break;
             case 2: // Talk
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 keyboard_clear(vk_enter);
                 audio_play_sound(snd_select, 10, false);
                 Last_pos = obj_soul.y
@@ -108,7 +108,7 @@ if menu_shop_pos != 0
 	}
 if !confirm_buy
 {	
-  if keyboard_check_pressed(vk_enter) or keyboard_check_pressed(global.confirm) 
+  if keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm) 
   {   
 	  if bought[selected_button] == false 
 	  {
@@ -117,17 +117,17 @@ if !confirm_buy
 	  obj_soul.y = t_y + 188;
 	  confirm_buy = true
 	 keyboard_clear(vk_enter)
-     keyboard_clear(ord("Z"))
+     keyboard_clear(global.confirm)
 	  }
 	  else
 	  {
 		displayed_current = buy_empty;
 		displayed_current_index = 0;
 	    keyboard_clear(vk_enter)
-        keyboard_clear(ord("Z"))
+        keyboard_clear(global.confirm)
 	 }
 }
-  if keyboard_check(vk_shift) or keyboard_check(global.cancel)
+  if keyboard_check(vk_shift) or scr_input_check(global.cancel, global.gamepad_cancel)
 {
     obj_soul.x = t_x + 233;
     obj_soul.y = t_y + 133;
@@ -138,13 +138,13 @@ if !confirm_buy
 	selected_button = 0;
 	menu_shop_pos = -90;
     keyboard_clear(vk_shift)
-    keyboard_clear(ord("X"))
+    keyboard_clear(global.cancel)
 }
 }
 
 if confirm_buy
 {
-if keyboard_check(global.up)
+if scr_input_check(global.up, global.gamepad_up)
 {
 if soul_buy != 0 
 {
@@ -155,7 +155,7 @@ if soul_buy != 0
 scr_sound_play(snd_menumove)
 keyboard_clear(global.up)
 }
-if keyboard_check(global.down)
+if scr_input_check(global.down, global.gamepad_down)
 {
 if soul_buy != 1
 {
@@ -167,7 +167,7 @@ scr_sound_play(snd_menumove)
 keyboard_clear(global.down)
 }
 
-if keyboard_check(vk_enter) or keyboard_check(ord("Z"))
+if keyboard_check(vk_enter) or scr_input_check(global.confirm, global.gamepad_confirm)
 {
 if soul_buy = 0
 {
@@ -221,9 +221,9 @@ confirm_buy = false;
 soul_buy = 0;
 
 keyboard_clear(vk_enter)
-keyboard_clear(ord("Z"))
+keyboard_clear(global.confirm)
 }
-if keyboard_check(vk_shift) or keyboard_check(global.cancel)
+if keyboard_check(vk_shift) or scr_input_check(global.cancel, global.gamepad_cancel)
 {
 obj_soul.x = 15;
 obj_soul.y = Last_pos;
@@ -233,7 +233,7 @@ displayed_current_index = 0;
 soul_buy = 0;
 audio_play_sound(snd_heavyswing,1,false)
 keyboard_clear(vk_shift)
-keyboard_clear(ord("X"))
+keyboard_clear(global.cancel)
 }
 }
 }
@@ -242,7 +242,7 @@ if (sell_mode)
 {
     if (!selected_an_option_sell) 
 	{
-        if (keyboard_check_pressed(global.up)) 
+        if (scr_input_check_pressed(global.up, global.gamepad_up)) 
 		{
             if (selected_option_sell != 0) 
 			{
@@ -252,7 +252,7 @@ if (sell_mode)
             audio_play_sound(snd_menumove, 10, false);
         } 
 		else
-		if (keyboard_check_pressed(global.down)) 
+		if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 		{
             if (selected_option_sell != 4)
 			{
@@ -262,10 +262,10 @@ if (sell_mode)
             audio_play_sound(snd_menumove, 10, false);
         }
 
-        if (keyboard_check_pressed(vk_enter) or keyboard_check_pressed(global.confirm))
+        if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm))
 		{
             keyboard_clear(vk_enter);
-            keyboard_clear(ord("Z"));
+            keyboard_clear(global.confirm);
             last_y = obj_soul.y;
             switch (selected_option_sell)
 			{
@@ -314,7 +314,7 @@ if (sell_mode)
             }
             scr_sound_play(snd_select);
         }
-        if (keyboard_check(vk_shift) or keyboard_check(global.cancel)) 
+        if scr_input_check(global.cancel, global.gamepad_cancel)
 		{
             sell_mode = false;
             obj_soul.x = t_x + 233;
@@ -324,7 +324,7 @@ if (sell_mode)
             displayed_current_index = 0;
             current_text = welcome_message;
             keyboard_clear(vk_shift);
-            keyboard_clear(ord("X"));
+            keyboard_clear(global.cancel);
         }
     }
     
@@ -339,7 +339,7 @@ if (sell_mode)
 
         if (!confirm_buy) 
 		{
-            if (keyboard_check_pressed(global.up)) 
+            if (scr_input_check_pressed(global.up, global.gamepad_up)) 
 			{
                 if (selected_sell != 0) {
                     selected_sell -= 1;
@@ -347,7 +347,7 @@ if (sell_mode)
                 }
                 audio_play_sound(snd_menumove, 10, false);
             } 
-			else if (keyboard_check_pressed(global.down)) 
+			else if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 			{
                 if (selected_sell != array_lenght - 1) 
 				{
@@ -357,18 +357,18 @@ if (sell_mode)
                 audio_play_sound(snd_menumove, 10, false);
             }
 
-            if (keyboard_check_pressed(vk_enter) or keyboard_check_pressed(global.confirm)) 
+            if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
 			{
                 keyboard_clear(vk_enter);
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
                 obj_soul.x = t_x + 230;
                 obj_soul.y = t_y + 188;
                 confirm_buy = true;
                 scr_sound_play(snd_select);
                 keyboard_clear(vk_enter);
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
             }
-            if (keyboard_check(vk_shift) or keyboard_check(global.cancel)) 
+            if (scr_input_check(global.cancel, global.gamepad_cancel)) 
 			{
                 selected_an_option_sell = false;
                 selected_sell = 0;
@@ -377,12 +377,12 @@ if (sell_mode)
 				current_text = sell_message;
 				displayed_current_index = 0;
                 keyboard_clear(vk_shift);
-                keyboard_clear(ord("X"));
+                keyboard_clear(global.cancel);
             }
         }
         if (confirm_buy) 
 		{
-            if (keyboard_check(global.up)) 
+            if (scr_input_check(global.up, global.gamepad_up)) 
 			{
                 if (soul_buy != 0) {
                     soul_buy = 0;
@@ -391,7 +391,7 @@ if (sell_mode)
                 scr_sound_play(snd_menumove);
                 keyboard_clear(global.up);
             }
-            if (keyboard_check(global.down))
+            if (scr_input_check(global.down, global.gamepad_down))
 			{
                 if (soul_buy != 1) {
                     soul_buy = 1;
@@ -401,9 +401,9 @@ if (sell_mode)
                 keyboard_clear(global.down);
             }
 
-            if (keyboard_check_pressed(vk_enter) or keyboard_check_pressed(global.confirm)) {
+            if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
                 keyboard_clear(vk_enter);
-                keyboard_clear(ord("Z"));
+                keyboard_clear(global.confirm);
 
                 if (soul_buy == 0) {
                     obj_soul.x = t_x + 25;
@@ -434,10 +434,10 @@ if (sell_mode)
                 }
             }
 
-            if (keyboard_check(vk_shift) or keyboard_check(global.cancel)) 
+            if (keyboard_check(vk_shift) or scr_input_check(global.cancel, global.gamepad_cancel))
 			{
                 keyboard_clear(vk_shift);
-                keyboard_clear(ord("X"));
+                keyboard_clear(global.cancel);
                 obj_soul.x = t_x + 25;
                 obj_soul.y = t_y + 145;
                 confirm_buy = false;

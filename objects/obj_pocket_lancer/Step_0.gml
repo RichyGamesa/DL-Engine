@@ -1,79 +1,228 @@
-//step event
-if instance_exists(obj_menu_dark) 
-{if obj_menu_dark.key_menu == false {instance_destroy()}}
-else
-{instance_destroy()}
-if sleep == false {
-if image_index >= 7 and sprite_index = spr_lancer_wave
+// ==================================================
+// obj_pocket_lancer - STEP EVENT
+// ==================================================
+
+
+// ==================================================
+// 1. CHECK MENU
+// ==================================================
+
+if (!instance_exists(obj_menu_dark))
 {
-	sprite_index = spr_lancer_flip;
+    instance_destroy();
+    exit;
 }
 
-if rotate == false 
+if (!obj_menu_dark.key_menu)
 {
-if started == false 
-{
-	if sprite_index = spr_lancer_flip
-{
-if chosen == false 
-{
-	if once == false
-	{last_x = x; once = true}
-	rando = random(2)
-	show_debug_message(rando)
-	if rando >= 1 {hspeed = 2}
-	if rando < 1 {hspeed = -2}
-	chosen = true 
-}
-	if chosen = true
-	{
-	if x > (last_x + 110) or x < (last_x - 125) 
-	{
-		hspeed = 0;
-		rotate = true;
-		}
-	alarm[0] = 1800;
-}
-}
-}
-}
-if (rotate) 
-{
-	
-    sprite_index = spr_Lancer_rotate;
-
-    image_speed = 1; // Adjust the rotation speed
-    
-    if (image_index >= 3) {
-        
-		 if (rando >= 1) {hspeed = -2}
-        else {hspeed = 2}
-        
-		image_speed = 1.5;
-        sprite_index = spr_lancer_flip;
-		image_index = 0;
-		started = true;
-	    rotate = false;
-	}
+    instance_destroy();
+    exit;
 }
 
-if started = true
+
+// ==================================================
+// 2. SLEEP TIMER
+// ==================================================
+
+sleeptimer++;
+
+
+// ==================================================
+// 3. WALK LEFT / RIGHT
+// ==================================================
+
+if (movecon == 0 || movecon == 1)
 {
-	if rotate == false {
-		
-  	if rando >= 1 and x < (last_x - 125) {image_speed = 1.5; hspeed = 2; rando = 0.5}
-	if rando < 1 and x > (last_x + 125) {image_speed = 1.5;; hspeed = -2; rando = 1.5}
-	if rando >= 1 and x > (last_x + 125) {rotate = true}
-	if rando < 1 and x < (last_x - 125) {rotate = true}
-	}
-	
-}
-}
-if sleep == true {
-{
-	sprite_index = spr_lacer_sleep;
-	hspeed = 0;
-}
+    if (con == 0)
+    {
+        if (movecon == 0)
+        {
+            hspeed = -4;
+            sprite_index = lsprite;
+        }
+
+        if (movecon == 1)
+        {
+            hspeed = 4;
+            sprite_index = rsprite;
+        }
+
+        con = 1;
+
+        contimer = 0;
+        contimermax = 30;
+
+        flipchance = choose(0, 1, 2);
+
+        if (flipchance == 2)
+        {
+            sprite_index = choose(dsprite, spr_lancer_ut_flip);
+            image_speed = 0.25;
+        }
+    }
+
+    if (con == 1)
+    {
+        stop = 0;
+
+        contimer++;
+
+        if (x < minx)
+            stop = 1;
+
+        if (x > maxx)
+            stop = 1;
+
+        if (contimer > contimermax)
+            stop = 1;
+
+        if (stop == 1)
+        {
+            hspeed = 0;
+
+            sprite_index = choose(dsprite, dsprite, spr_lancer_ut_flip);
+            image_speed = 0.25;
+
+            alarm[0] = 30;
+            con = 2;
+        }
+    }
 }
 
-show_debug_message("alarm is " + string(alarm[0]))
+
+// ==================================================
+// 4. SPIN / JUMP AND SPIN
+// ==================================================
+
+if (movecon == 2 || movecon == 3)
+{
+    if (con == 0)
+    {
+        if (movecon == 3)
+        {
+            vspeed = -8;
+            gravity = 1;
+
+            y -= 4;
+
+            hspeed = random_range(-4, 4);
+        }
+        else
+        {
+            hspeed = 0;
+        }
+
+        spincount = 0;
+        spintimer = 0;
+        spinmax = 8;
+
+        con = 1;
+
+        sprite_index = dsprite;
+    }
+
+    if (con == 1)
+    {
+        // Stop vertical movement when Lancer reaches the ground.
+        if (y >= maxy)
+        {
+            gravity = 0;
+            vspeed = 0;
+        }
+
+        // Bounce off the horizontal boundaries.
+        if (x <= minx)
+        {
+            x += 4;
+            hspeed = -hspeed;
+        }
+
+        if (x >= maxx)
+        {
+            x -= 4;
+            hspeed = -hspeed;
+        }
+
+        // Rotate through the directional sprites.
+        spintimer++;
+
+        if (spintimer >= 3)
+        {
+            if (sprite_index == dsprite)
+                sprite_index = lsprite;
+            else if (sprite_index == lsprite)
+                sprite_index = usprite;
+            else if (sprite_index == usprite)
+                sprite_index = rsprite;
+            else if (sprite_index == rsprite)
+                sprite_index = dsprite;
+
+            spincount++;
+            spintimer = 0;
+        }
+
+        // Finish the spin.
+        if (spincount >= 8)
+        {
+            hspeed = 0;
+            vspeed = 0;
+            gravity = 0;
+
+            con = 2;
+            alarm[0] = 30;
+        }
+    }
+}
+
+
+// ==================================================
+// 5. WAVING
+// ==================================================
+
+if (movecon == 4)
+{
+    if (con == 0)
+    {
+        sprite_index = spr_lancer_wave;
+        image_index = 0;
+        image_speed = 0.5;
+
+        wavetimer = 0;
+        con = 1;
+    }
+
+    if (con == 1)
+    {
+        // Wait until the wave animation reaches its final frame.
+        if (image_index >= image_number - 1)
+        {
+            image_index = image_number - 1;
+            image_speed = 0;
+
+            wavetimer++;
+
+            // Give Lancer a moment to hold his final pose.
+            if (wavetimer >= 40)
+            {
+                alarm[0] = 10;
+                con = 2;
+            }
+        }
+    }
+}
+
+
+// ==================================================
+// 6. SLEEPING
+// ==================================================
+
+if (movecon == 10)
+{
+    sprite_index = spr_lancer_sleep;
+    image_speed = 0.1;
+
+    speed = 0;
+    hspeed = 0;
+    vspeed = 0;
+    gravity = 0;
+}

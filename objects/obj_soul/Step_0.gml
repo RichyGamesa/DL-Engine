@@ -38,6 +38,13 @@ if (global.bulletzone)
     }
 }
 
+// Handle SOUL animation.
+if (menu_animation)
+{
+    image_speed = 1;
+}
+
+
 // Handle invincibility frames.
 if (global.InvFrames > 0)
 {
@@ -46,7 +53,7 @@ if (global.InvFrames > 0)
     // Play the SOUL's flashing animation.
     image_speed = 1;
 }
-else
+else if (!menu_animation)  //if you are not animating the soul
 {
     // Return to the normal SOUL sprite.
     image_speed = 0;
@@ -58,10 +65,10 @@ if (global.battle && !global.bulletzone)
 {
     if (instance_exists(obj_battle_box))
     {
-        var _left = keyboard_check(global.left);
-        var _right = keyboard_check(global.right);
-        var _up = keyboard_check(global.up);
-        var _down = keyboard_check(global.down);
+        var _left  = scr_input_check(global.left, global.gamepad_left);
+		var _right = scr_input_check(global.right, global.gamepad_right);
+		var _up    = scr_input_check(global.up, global.gamepad_up);
+		var _down  = scr_input_check(global.down, global.gamepad_down);
 
         xspd = (_right - _left) * move_spd;
         yspd = (_down - _up) * move_spd;

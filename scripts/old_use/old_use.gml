@@ -21,7 +21,7 @@ if (item_menu) {
                     break;
                 case 1: // Target: Single party member
                     show_debug_message("Targeting single party member");
-                    if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter)) {
+                    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
                         show_debug_message("Z or Enter key pressed");
                         // Check if there are party members and a selected party member
                         if (global.num_active_members > 0 && selected_party_member >= 0 && selected_party_member < global.num_active_members) {
@@ -38,7 +38,7 @@ if (item_menu) {
                     }
                     break;
                 case 2: // Target: All party members
-                    if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter)) {
+                    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
                         show_debug_message("Z or Enter key pressed");
                         // Loop through all active party members and heal them
                         for (var i = 0; i < global.num_active_members; i++) {

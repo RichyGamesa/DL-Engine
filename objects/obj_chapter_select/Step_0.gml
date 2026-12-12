@@ -1,12 +1,13 @@
-//scr_Gamestart();
+//obj_chapter_select step even
 global.fake = 0;
+
 // Step Event
 window_set_caption("Deltarune")
 if !anim_start
 {
 if !confirmed_a_chapter
 {
-if (keyboard_check_pressed(global.up)) 
+if (scr_input_check_pressed(global.up, global.gamepad_up)) 
 {
     audio_play_sound(snd_menumove,10,false)
 	if selected_chapter != 1
@@ -17,7 +18,7 @@ if (keyboard_check_pressed(global.up))
 	selected_chapter = button_count
 
 } 
-else if (keyboard_check_pressed(global.down)) 
+else if (scr_input_check_pressed(global.down, global.gamepad_down)) 
 {
 	audio_play_sound(snd_menumove,10,false)
    if selected_chapter != button_count
@@ -30,9 +31,10 @@ else if (keyboard_check_pressed(global.down))
 }
 
 // Handle keyboard input for selecting the button
-if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) {
-    keyboard_clear(global.confirm)
-	keyboard_clear(ord("Z"))
+if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
+{
+
+	keyboard_clear(global.confirm)
 	scr_sound_play(snd_select)
 	
 	if selected_chapter != button_count
@@ -46,32 +48,34 @@ if (keyboard_check_pressed(vk_enter) || keyboard_check_pressed(global.confirm)) 
 else
 {
 
-if (keyboard_check_pressed(vk_shift) || keyboard_check_pressed(global.cancel))
+if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
 {
-confirmed_a_chapter = false;
-snd_play_no_repeat(snd_swing)
+    confirmed_a_chapter = false;
+    selected_button = 0;
+
+    snd_play_no_repeat(snd_swing);
 }
 
 
 
-if keyboard_check(global.left)  //YES
+if scr_input_check_pressed(global.left, global.gamepad_left)  //YES
 {
 
 scr_sound_play(snd_menumove)
 selected_button = 0;
 keyboard_clear(global.left)
 }
-if keyboard_check(global.right) //NO
+if scr_input_check_pressed(global.right, global.gamepad_right) //NO
 {
 scr_sound_play(snd_menumove)
 selected_button = 1;
 keyboard_clear(global.right)
 }
 
-if keyboard_check_pressed(vk_enter) or keyboard_check_pressed(global.confirm)
+if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
 {
-    keyboard_clear(global.confirm)
-	keyboard_clear(ord("Z"))
+    //keyboard_clear(vk_enter)
+	keyboard_clear(global.confirm)
 
 if selected_button == 0 //If yes
 {

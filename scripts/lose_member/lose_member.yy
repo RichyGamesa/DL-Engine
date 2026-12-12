@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"lose_member",
   "parent":{
-    "name":"Party",
-    "path":"folders/Scripts/Menu_dark/Party.yy",
+    "name":"party",
+    "path":"folders/Scripts/party.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

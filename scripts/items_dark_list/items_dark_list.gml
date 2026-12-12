@@ -1,6 +1,6 @@
 
 global.items_dark = array_create(12, " ");
-global.items_dark[0] = "Spincake";
+global.items_dark[0] = "SpinCake";
 global.items_dark[1] = "DogDollar";
 global.items_dark[2] = "DD-Burger";
 global.items_dark[3] = "DD-Burger";

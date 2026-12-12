@@ -108,7 +108,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 
 
             var healamount = (global.chapter == 1 ? 80 : 140)
-            if argument0 == stringsetloc("Spincake")
+            if argument0 == stringsetloc("SpinCake")
 			{
             global.item_desc = ("This cake will make your taste buds spin! Heals " + string(healamount) + "HP to the team")
             global.itemtarget = 2 //heals the whole party 
@@ -550,7 +550,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			}
 			
      //Make textboxes for not usable items
-	 if keyboard_check_pressed(global.confirm) or keyboard_check_pressed(vk_enter) 
+	 if scr_input_check_pressed(global.confirm, global.gamepad_confirm) or keyboard_check_pressed(vk_enter) 
 	 if global.usable == false
 	 {
 	     if audio_is_playing(snd_power) {audio_stop_sound(snd_power)}

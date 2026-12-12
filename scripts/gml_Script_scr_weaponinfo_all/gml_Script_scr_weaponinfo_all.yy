@@ -6,7 +6,7 @@
   "name":"gml_Script_scr_weaponinfo_all",
   "parent":{
     "name":"weapon",
-    "path":"folders/Scripts/Menu_dark/weapon.yy",
+    "path":"folders/Scripts/Menu_dark/Equip menu/weapon.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

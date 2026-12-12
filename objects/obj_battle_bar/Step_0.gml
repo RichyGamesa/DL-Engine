@@ -11,7 +11,7 @@ if (x <= 0) {
 }
 
 // Check for Z key press
-if (keyboard_check_pressed(global.confirm)) or keyboard_check(vk_enter) {
+if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) or keyboard_check(vk_enter) {
     // Calculate attack power based on bar position
     var distance_to_hit_zone = abs(bar_position - hit_zone);
 
@@ -29,6 +29,6 @@ if (keyboard_check_pressed(global.confirm)) or keyboard_check(vk_enter) {
 
  speed = 0;
  keyboard_clear(vk_enter)
- keyboard_clear(ord("Z"))
+ keyboard_clear(global.confirm)
  selected_member.image_speed = 1;
 }

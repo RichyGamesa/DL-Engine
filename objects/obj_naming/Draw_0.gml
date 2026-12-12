@@ -32,7 +32,7 @@ if (menu == 0)
     draw_set_halign(ha);
     draw_set_valign(va);
 
-    if (keyboard_check_pressed(global.confirm)
+    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)
     || keyboard_check_pressed(vk_enter))
     {
         menu = 1;
@@ -226,7 +226,7 @@ if (menu == 1)
     // NAVIGATION: UP
     // --------------------------------------------------
 
-    if (keyboard_check_pressed(vk_up))
+    if (scr_input_check_pressed(global.up, global.gamepad_up))
 	{
 	    if (sel == 7)
 	        sel = 26;
@@ -253,7 +253,7 @@ if (menu == 1)
     // NAVIGATION: DOWN
     // --------------------------------------------------
 
-   if (keyboard_check_pressed(vk_down))
+   if (scr_input_check_pressed(global.down, global.gamepad_down))
 	{
 	    if (sel == 17)
 	        sel = 26;
@@ -280,7 +280,7 @@ if (menu == 1)
     // NAVIGATION: LEFT
     // --------------------------------------------------
 
-    if (keyboard_check_pressed(vk_left))
+    if (scr_input_check_pressed(global.left, global.gamepad_left))
     {
         if (sel == 27)
         {
@@ -311,7 +311,7 @@ if (menu == 1)
     // NAVIGATION: RIGHT
     // --------------------------------------------------
 
-    if (keyboard_check_pressed(vk_right))
+    if (scr_input_check_pressed(global.right, global.gamepad_right))
     {
         if (sel == 26)
         {
@@ -344,7 +344,7 @@ if (menu == 1)
 
     var bkspflag = false;
 
-    if (keyboard_check_pressed(global.confirm)
+    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)
     || keyboard_check_pressed(vk_enter))
     {
         // BACK
@@ -387,9 +387,9 @@ if (menu == 1)
     // BACKSPACE / CANCEL
     // --------------------------------------------------
 
-    if (keyboard_check_pressed(global.cancel)
+    if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
     || bkspflag
-    || keyboard_check_pressed(vk_shift))
+    || keyboard_check_pressed(vk_shift)
     {
         if (string_length(codename) > 0)
         {
@@ -640,7 +640,7 @@ if (menu == 2)
         if (can_name)
         {
             // LEFT = NO
-            if (keyboard_check_pressed(vk_left))
+            if (scr_input_check_pressed(global.left, global.gamepad_left))
             {   
 				if sel != -1
                 sel = max(0, sel - 1);
@@ -650,7 +650,7 @@ if (menu == 2)
             }
 
             // RIGHT = YES
-            if (keyboard_check_pressed(vk_right))
+            if (scr_input_check_pressed(global.right, global.gamepad_right))
             {
 				if sel != -1
                 sel = min(1, sel + 1);
@@ -670,7 +670,7 @@ if (menu == 2)
     // CONFIRM
     // --------------------------------------------------
 
-    if ((keyboard_check_pressed(global.confirm)
+    if ((scr_input_check_pressed(global.confirm, global.gamepad_confirm)
     || keyboard_check_pressed(vk_enter))
     && !go
     && confirm_anim_timer >= 55
@@ -708,15 +708,14 @@ if (menu == 2)
     // CANCEL
     // --------------------------------------------------
 
-    if ((keyboard_check_pressed(global.cancel) && (!go && !confirm_returning && confirm_anim_timer >= 55)
-    || keyboard_check_pressed(vk_shift))
+    if ((scr_input_check_pressed(global.cancel, global.gamepad_cancel)) && (!go && !confirm_returning && confirm_anim_timer >= 55)
     && !go
     && confirm_anim_timer >= 55)
     {
         menu = 1;
         sel = 27;
 
-        keyboard_clear(ord("X"));
+        keyboard_clear(global.cancel);
         keyboard_clear(vk_shift);
     }
 

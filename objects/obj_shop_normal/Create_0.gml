@@ -36,7 +36,7 @@ menu_shop_pos = -90;
             weaponchar2temp = false
             weaponchar3temp = false
             weaponchar4temp = false
-			weaponchara5temp = false
+			weaponchar5temp = false
 			
 			
 

@@ -1,13 +1,4 @@
-// obj_window_setup Create Event
-
-window_set_fullscreen(false);
-window_set_size(1280, 960);
-
-// CENTER WINDOW
-var _window_x = (display_get_width() - window_get_width()) / 2;
-var _window_y = (display_get_height() - window_get_height()) / 2;
-
-window_set_position(_window_x, _window_y);
+//oSettings step event
 
 ini_open("configurations.ini")
 
@@ -98,8 +89,7 @@ if (instance_exists(obj_mainchara))
     && room != rm_shop
     && room != rm_shop_normal)
     {
-        if (keyboard_check_pressed(global.menu)
-        || keyboard_check_pressed(vk_control))
+        if (scr_input_check_pressed(global.menu, global.gamepad_menu))
         {
             if (!global.darkworld)
             {
@@ -162,3 +152,58 @@ if room != rm_chapters
 {
 scr_spell_map()
 }
+
+// ==================================================
+// PLAY TIME
+// ==================================================
+
+if (room != rm_death && room != rm_chapters && room != rm_naming)
+{
+    seconds++;
+
+    if (seconds >= fps)
+    {
+        global.seconds++;
+        seconds = 0;
+    }
+
+    // Minutes.
+    if (global.seconds >= 60)
+    {
+        global.seconds = 0;
+        global.minutes++;
+    }
+
+    // Hours.
+    if (global.minutes >= 60)
+    {
+        global.minutes = 0;
+        global.hours++;
+    }
+    
+	
+	var hours = global.hours;
+	var minutes = global.minutes
+	var sec = global.seconds
+	
+    // Update displayed play time.
+	
+	if (global.seconds < 10)
+	{
+	sec = "0" + string(global.seconds)
+	}
+	
+	if (global.minutes < 10)
+	{
+	minutes = "0" + string(global.minutes)
+	}
+	
+    if (global.hours < 10)
+	{
+	hours = "0" + string(global.hours)
+	}
+	
+	
+	global.PlayerTime = string(hours) + ":" + string(minutes) + ":" + string(sec);
+}
+

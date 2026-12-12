@@ -61,13 +61,13 @@ var choice_selected = false;
 
 // Wait for player input
 if (!choice_selected) {
-    if (keyboard_check_pressed(global.left)) {
+    if (scr_input_check_pressed(global.left, global.gamepad_left)) {
         global.choice = 1;
         audio_play_sound(snd_menumove, 10, false);
-    } else if (keyboard_check_pressed(global.right)) {
+    } else if (scr_input_check_pressed(global.right, global.gamepad_right)) {
         global.choice = 2;
         audio_play_sound(snd_menumove, 10, false);
-    } else if (keyboard_check_pressed(global.confirm) || keyboard_check_pressed(vk_enter)) {
+    } else if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
         global.selected_choice = global.choice;
         obj_mainchara.can_move = true;
 		choice_selected = true; // Set the flag to prevent further selections
