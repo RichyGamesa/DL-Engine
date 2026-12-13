@@ -1,6 +1,6 @@
 if place_meeting(x,y,obj_mainchara) and obj_mainchara.can_move 
 {
-	if scr_input_check_pressed(global.confirm, global.gamepad_confirm) or keyboard_check(vk_enter)
+	if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
     {
 	keyboard_clear(vk_enter)
 	keyboard_clear(global.confirm)

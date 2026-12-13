@@ -38,8 +38,8 @@ if (instance_exists(obj_menu_dark))
 var _party_count = array_length(global.party_order);
 
 // Panel dimensions.
-var _bar_width = 100;
-var _bar_height = 10;
+var _bar_width = 70;
+var _bar_height = 9;
 var _bar_y = t_y + 440;
 
 _bar_y += down_value; //transition to go up
@@ -63,8 +63,8 @@ else if (_party_count == 2)
 // Distribute three or more members.
 else if (_party_count >= 3)
 {
-    _start_x = t_x + 70;
-    _spacing = 200;
+    _start_x = t_x - 9;
+    _spacing = 213;
 }
 
 
@@ -102,32 +102,34 @@ for (var i = 0; i < _party_count; i++)
     // PANEL POSITION
     // --------------------------------------------------
 
-    var _bar_x = _start_x + i * _spacing;
+    var _bar_x = (_start_x + i * _spacing) + 60;
 
 
     // --------------------------------------------------
     // HP BAR
     // --------------------------------------------------
 
-    draw_set_color(_member.hpBarColor);
-
-    draw_rectangle(
-        _bar_x,
-        _bar_y,
-        _bar_x + _filled_width,
-        _bar_y + _bar_height,
-        false
-    );
-
     draw_set_color(c_red);
 
     draw_rectangle(
-        _bar_x + _filled_width,
-        _bar_y,
-        _bar_x + _bar_width,
+        _bar_x + _filled_width + 77,
+        _bar_y + 1,
+        _bar_x + _bar_width + 82,
         _bar_y + _bar_height,
         false
     );
+    
+    draw_set_color(_member.hpBarColor);
+
+    draw_rectangle(
+        _bar_x + 77,
+        _bar_y + 1,
+        _bar_x + _filled_width + 82,
+        _bar_y + _bar_height,
+        false
+    );
+
+    
 
 
     // --------------------------------------------------
@@ -137,45 +139,57 @@ for (var i = 0; i < _party_count; i++)
     draw_set_color(c_white);
     draw_set_font(fnt_mainbig);
 
-    draw_text(
-        _bar_x,
-        _bar_y - 20,
-        "HP " + string(_hp) + "/" + string(_max_hp)
-    );
+    draw_sprite(spr_hp_label, 0, _bar_x + 80 - sprite_get_width(spr_hp_label), _bar_y + _bar_height - 4);
+
+	scr_draw_hp_number(_bar_x + 88, _bar_y - 8, _hp);
+
+	draw_sprite(spr_hp_slash, 0, _bar_x + 116, _bar_y - 7);
+
+	scr_draw_hp_number(_bar_x + 133, _bar_y - 8, _max_hp);
 
 
-    // --------------------------------------------------
-    // FACE AND NAME
-    // --------------------------------------------------
+// --------------------------------------------------
+// FACE AND NAME
+// --------------------------------------------------
 
-    var _selected = (
-        selecting_member
-        && !selecting_item
-        && (
-            selected_party_member == i
-            || global.itemtarget == 2
-        )
-    );
+var _selected = (
+    selecting_member
+    && !selecting_item
+    && (
+        selected_party_member == i
+        || global.itemtarget == 2
+    )
+);
 
-    var _face = _member.faceSprite;
+var _face_x = _bar_x + _member.faceX;
+var _face_y = _bar_y + _member.faceY;
 
-    if (_selected)
-    {
-        _face = spr_soulb_face;
-    }
+var _face = _member.faceSprite;
 
+if (_selected)
+{
+    _face = spr_soulb_face;
+	_face_x += 5
+	_face_y += 1
+}
+
+draw_sprite(
+    _face,
+    0,
+    _face_x,
+    _face_y
+);
+
+// Draw character name.
+if (_member.nameSprite != noone)
+{
     draw_sprite(
-        _face,
+        _member.nameSprite,
         0,
-        _bar_x - 38,
-        _bar_y - 10
+        _bar_x,
+        _bar_y
     );
-
-    draw_text(
-        _bar_x - 30,
-        _bar_y + 15,
-        _member.name
-    );
+}
 
 
     // --------------------------------------------------
@@ -211,7 +225,7 @@ for (var i = 0; i < _party_count; i++)
 
             draw_text_ext(
                 _bar_x - 30,
-                _bar_y + 35,
+                _bar_y + 12,
                 _reaction,
                 10,
                 _member.reactionWidth

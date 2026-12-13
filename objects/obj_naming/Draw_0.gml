@@ -32,8 +32,7 @@ if (menu == 0)
     draw_set_halign(ha);
     draw_set_valign(va);
 
-    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-    || keyboard_check_pressed(vk_enter))
+    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
     {
         menu = 1;
 
@@ -344,8 +343,7 @@ if (menu == 1)
 
     var bkspflag = false;
 
-    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-    || keyboard_check_pressed(vk_enter))
+    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
     {
         // BACK
         if (sel == 26)
@@ -670,8 +668,7 @@ if (menu == 2)
     // CONFIRM
     // --------------------------------------------------
 
-    if ((scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-    || keyboard_check_pressed(vk_enter))
+    if ((scr_input_check_pressed(global.confirm, global.gamepad_confirm))
     && !go
     && confirm_anim_timer >= 55
 	&& !confirm_returning)

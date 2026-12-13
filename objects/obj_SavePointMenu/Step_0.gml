@@ -21,7 +21,7 @@ if SaveState == 0
 	obj_heart.x = obj_Overworld_Camera.x + 170
 	}
 	
-	if scr_input_check_pressed(global.confirm, global.gamepad_confirm) or keyboard_check_pressed(vk_enter)
+	if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
 	{
 	keyboard_clear(global.confirm)
 	keyboard_clear(vk_enter)

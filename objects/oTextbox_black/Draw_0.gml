@@ -1,4 +1,4 @@
-var confirm_key = scr_input_check_pressed(global.confirm, global.gamepad_confirm) or keyboard_check_released(vk_enter);
+var confirm_key = scr_input_check_pressed(global.confirm, global.gamepad_confirm)
 var skip_key =  scr_input_check_pressed(global.cancel, global.gamepad_cancel);
 
 if !can_skip

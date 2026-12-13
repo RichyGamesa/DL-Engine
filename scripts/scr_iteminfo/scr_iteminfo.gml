@@ -468,7 +468,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			amessage3temp = "I'm feeling a little nervous"
 			amessage5temp = "Kris, what are you carrying?!"
 			more_reactions = true
-			text0 = "Try using it in BATTLE"
+			text =["* Try using it in BATTLE"];
             global.usable = false
 			}
 
@@ -481,7 +481,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			amessage3temp = "we will be okay, we will be okay"
 			amessage5temp = "kris,please don't carry such things"
 			more_reactions = true
-			text0 = "Try using it in BATTLE"
+			text =["* Try using it in BATTLE"];
             global.usable = false
 			}
 
@@ -494,7 +494,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			amessage3temp = "everything is going to be okay, everything is going to be okay,everything is going to be okay,everything is going to be okay,everything is going to be okay,everything is going to be okay"
 			amessage5temp = "what if we meet something very bad and...."
 			more_reactions = true
-			text0 = "Try using it in BATTLE"
+			text =["* Try using it in BATTLE"];
             global.usable = false
 			}
            
@@ -558,7 +558,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			if argument0 == stringsetloc("DogDollar")
 			{
             global.item_desc = stringsetloc("A dollar with a certain dog on it.&Its value decreases each Chapter.")
-            global.itemtarget = 0
+            global.itemtarget = 2
             global.value = floor((200 / global.chapter))
 			amessage2temp = "Fake money?"
 			amessage3temp = "Where did you get this from?"
@@ -591,9 +591,7 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
      // --------------------------------------------------
 	// CREATE ITEM TEXTBOX
 
-	if ((scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-	    || keyboard_check_pressed(vk_enter))
-	    && show_item_textbox)
+	if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)&& show_item_textbox)
 	{
 	    if (audio_is_playing(snd_power))
 	    {

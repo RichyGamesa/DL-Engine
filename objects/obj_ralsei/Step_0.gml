@@ -36,9 +36,9 @@ if (obj_mainchara.y < y) {
 if (room == rm_sliding) //and global.fake
 {
     if (place_meeting(x, y, obj_mainchara)
-    && (scr_input_check_pressed(global.confirm, global.gamepad_confirm) || keyboard_check_pressed(vk_enter))
+    && (scr_input_check_pressed(global.confirm, global.gamepad_confirm)
     && !alar
-    && obj_mainchara.can_move)
+    && obj_mainchara.can_move))
     {
         var _index = scr_array_find_index(global.party_order, "Ralsei");
 

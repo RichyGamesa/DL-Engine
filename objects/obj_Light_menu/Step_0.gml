@@ -35,7 +35,7 @@ if (image_index == 0)
         audio_play_sound(snd_menumove, 10, false);
     }
 
-    if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
+    if scr_input_check_pressed(global.confirm, global.gamepad_confirm) 
 	{
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
@@ -96,7 +96,7 @@ if (image_index == 1)
             audio_play_sound(snd_menumove, 10, false);
         }
 
-        if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
+        if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
 		{
             audio_play_sound(snd_select, 10, false);
             keyboard_clear(vk_enter);
@@ -134,7 +134,7 @@ if (image_index == 1)
     }
 		
   
- if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm))
+ if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
  {
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);
@@ -244,7 +244,7 @@ if (image_index == 3)
             audio_play_sound(snd_menumove, 10, false);
 		}
 	
-	if (keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
+	if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
 	{
         audio_play_sound(snd_select, 10, false);
         keyboard_clear(vk_enter);

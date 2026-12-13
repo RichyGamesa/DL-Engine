@@ -60,7 +60,7 @@ else if (scr_input_check_pressed(global.down, global.gamepad_down))
 if image_index < 1 
 {
 	
-    if keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm) and !sell_mode and !talk
+    if scr_input_check_pressed(global.confirm, global.gamepad_confirm) and !sell_mode and !talk
 	{
         audio_play_sound(snd_select, 10, false);
 		keyboard_clear(vk_enter)
@@ -108,7 +108,7 @@ if menu_shop_pos != 0
 	}
 if !confirm_buy
 {	
-  if keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm) 
+  if scr_input_check_pressed(global.confirm, global.gamepad_confirm) 
   {   
 	  if bought[selected_button] == false 
 	  {
@@ -167,7 +167,7 @@ scr_sound_play(snd_menumove)
 keyboard_clear(global.down)
 }
 
-if keyboard_check(vk_enter) or scr_input_check(global.confirm, global.gamepad_confirm)
+if scr_input_check(global.confirm, global.gamepad_confirm)
 {
 if soul_buy = 0
 {
@@ -262,7 +262,7 @@ if (sell_mode)
             audio_play_sound(snd_menumove, 10, false);
         }
 
-        if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm))
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
 		{
             keyboard_clear(vk_enter);
             keyboard_clear(global.confirm);
@@ -357,7 +357,7 @@ if (sell_mode)
                 audio_play_sound(snd_menumove, 10, false);
             }
 
-            if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
+            if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
 			{
                 keyboard_clear(vk_enter);
                 keyboard_clear(global.confirm);
@@ -401,7 +401,7 @@ if (sell_mode)
                 keyboard_clear(global.down);
             }
 
-            if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
+            if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
                 keyboard_clear(vk_enter);
                 keyboard_clear(global.confirm);
 

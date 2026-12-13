@@ -16,8 +16,7 @@ if (!_player.can_move || instance_exists(oTextbox_light))
 }
 
 // Require a new key press instead of a held key.
-if (!scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-    && !keyboard_check_pressed(vk_enter))
+if (!scr_input_check_pressed(global.confirm, global.gamepad_confirm))
 {
     exit;
 }

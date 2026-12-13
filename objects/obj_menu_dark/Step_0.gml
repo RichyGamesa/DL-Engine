@@ -485,10 +485,7 @@ else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
 
 if (active)
 {
-    if (
-        keyboard_check_pressed(vk_enter)
-        || scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-    )
+    if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
     {
         if (selected_button < 4)
         {
@@ -593,7 +590,7 @@ if (item_menu_active)
     {
         if (!item_menu && !toss)
         {
-            if (keyboard_check(vk_enter)|| scr_input_check_pressed(global.confirm, global.gamepad_confirm))
+            if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             {
                 if (selected_other == 0 && length > 0)
                 {
@@ -665,10 +662,7 @@ if (item_menu)
 
     if (selecting_item)
     {
-        if (
-            scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-            || keyboard_check_pressed(vk_enter)
-        )
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
             if (item_selected >= 0 && item_selected < length)
             {
@@ -1572,10 +1566,7 @@ if (power_menu_active)
         // Enter abilities
         // --------------------------------------------------
 
-        if (
-            scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-            || keyboard_check_pressed(vk_enter)
-        )
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
         {
             selecting_magic = true;
             selected_power = 0;
@@ -1762,7 +1753,7 @@ if (options_menu_active) and settings_enabled
                     if (global.volume > 0)
                         global.volume--;
 						
-						snd_play(snd_select)
+						snd_play(snd_noise)
                 }
 
                 if (scr_input_check(global.right, global.gamepad_right))
@@ -1770,7 +1761,7 @@ if (options_menu_active) and settings_enabled
                     if (global.volume < 100)
                         global.volume++;
 						
-						audio_play_sound(snd_noise,1,false)
+						snd_play(snd_noise)
                 }
             }
         }
@@ -1920,7 +1911,7 @@ if (options_menu_active) and settings_enabled
 
 
         // Confirm controls menu selection.
-        if keyboard_check(global.confirm) or keyboard_check(vk_enter)
+        if keyboard_check(global.confirm) 
         {
             if (!selected_a_control)
             {

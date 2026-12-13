@@ -60,7 +60,7 @@ else if (scr_input_check_pressed(global.down, global.gamepad_down))
 if image_index < 1 
 {
 	
-    if keyboard_check_pressed(vk_enter) || scr_input_check_pressed(global.confirm, global.gamepad_confirm) 
+    if scr_input_check_pressed(global.confirm, global.gamepad_confirm) 
 	{
 		if  !sell_mode and !talk and !soul_buy
 		{
@@ -141,7 +141,7 @@ if !confirm_buy
 	  
 
 }
-  if keyboard_check(vk_shift) or scr_input_check(global.cancel, global.gamepad_cancel)
+  if scr_input_check(global.cancel, global.gamepad_cancel)
 {
     obj_soul.x = t_x + 233;
     obj_soul.y = t_y + 133;
@@ -293,7 +293,7 @@ if (sell_mode)
             audio_play_sound(snd_menumove, 10, false);
         }
 
-        if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm))
+        if (scr_input_check_pressed(global.confirm, global.gamepad_confirm))
 		{
             keyboard_clear(vk_enter);
             keyboard_clear(global.confirm);
@@ -388,7 +388,7 @@ if (sell_mode)
                 audio_play_sound(snd_menumove, 10, false);
             }
 
-            if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
+            if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) 
 			{
                 keyboard_clear(vk_enter);
                 keyboard_clear(global.confirm);
@@ -433,7 +433,7 @@ if (sell_mode)
                 keyboard_clear(global.down);
             }
 
-            if (keyboard_check_pressed(vk_enter) or scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
+            if (scr_input_check_pressed(global.confirm, global.gamepad_confirm)) {
                 keyboard_clear(vk_enter);
                 keyboard_clear(global.confirm);
 

@@ -19,7 +19,8 @@
   "height":23,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"b5c8b962-9d3b-4ea0-832c-ea3bb7c45980","blendMode":0,"displayName":"default","isLocked":false,"name":"b5c8b962-9d3b-4ea0-832c-ea3bb7c45980","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"a8dfd42d-6584-4255-8923-6e9813a8eabd","blendMode":0,"displayName":"default (2)","isLocked":false,"name":"a8dfd42d-6584-4255-8923-6e9813a8eabd","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"b5c8b962-9d3b-4ea0-832c-ea3bb7c45980","blendMode":0,"displayName":"default","isLocked":false,"name":"b5c8b962-9d3b-4ea0-832c-ea3bb7c45980","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":false,},
   ],
   "name":"spr_ralseib_face",
   "nineSlice":null,
