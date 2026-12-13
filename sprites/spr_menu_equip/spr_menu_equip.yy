@@ -3,7 +3,7 @@
   "%Name":"spr_menu_equip",
   "bboxMode":0,
   "bbox_bottom":170,
-  "bbox_left":1,
+  "bbox_left":0,
   "bbox_right":270,
   "bbox_top":0,
   "collisionKind":1,

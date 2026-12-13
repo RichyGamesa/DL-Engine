@@ -93,28 +93,34 @@ else
     }
 }
 
-// Animate only when moving.
-if (_dx == 0 && _dy == 0)
+// --------------------------------------------------
+// WALK ANIMATION
+// --------------------------------------------------
+
+if (sliding)
 {
-    image_speed = 0;
-    image_index = 0;
+    walktimer++;
+
+    if (walktimer >= 4)
+    {
+        walktimer = 0;
+        image_index = (image_index + 1) mod image_number;
+    }
+}
+else if (_dx != 0 || _dy != 0)
+{
+    walktimer++;
+
+    var _walk_frame_delay = _player.run_pressed ? 4 : 6;
+
+    if (walktimer >= _walk_frame_delay)
+    {
+        walktimer = 0;
+        image_index = (image_index + 1) mod image_number;
+    }
 }
 else
 {
-    image_speed = 1;
-}
-
-/*
-// Stop animation if the follower isn't moving.
-if (!cutscene)
-{
-    if (x == xprevious && y == yprevious)
-    {
-        image_speed = 0;
-        image_index = 0;
-    }
-    else
-    {
-        image_speed = 1;
-    }
+    walktimer = 0;
+    image_index = 0;
 }

@@ -68,3 +68,6 @@ cutscene = false;
 sliding = false;
 
 depth = -y;
+
+// Animation
+walktimer = 0;

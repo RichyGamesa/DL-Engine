@@ -30,20 +30,20 @@ y = camera_get_view_y(view_camera[0]);
 
 if !(disabled)
 {
-if down_value > 0
-{
-down_value-= down_speed;
-scr_sound_play(snd_smallswing)
-}
-if down_value < 0
-down_value = 0;
+if (down_value > 0)
+    {
+        down_value -= down_speed;
+        down_value = max(0, down_value);
 
-
+        //scr_sound_play(snd_smallswing);
+    }
 }
 if disabled
 {
-if down_value < 80
-down_value+= down_speed;
+if (down_value < 80)
+{
+    down_value += down_speed;
+}
 
 if down_value > 80
 instance_destroy()
@@ -299,6 +299,8 @@ else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
 
     if (item_menu_active)
     {
+		scr_sound_play(snd_swing);
+		
         // Return to the main menu.
         if (!key_menu && !item_menu && !toss)
         {
@@ -317,6 +319,7 @@ else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
             scr_menu_soul_destroy();
 
             selected_button -= 4;
+			
 
             keyboard_clear(global.cancel);
             keyboard_clear(vk_shift);
@@ -358,6 +361,8 @@ else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
 
     if (equip_menu_active)
     {
+		scr_sound_play(snd_swing);
+		
         if (selecting_person)
         {
             selected_member_equip = 0;
@@ -420,6 +425,8 @@ else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
 
 	if (power_menu_active)
 	{
+		scr_sound_play(snd_swing);
+		
 	    if (!selecting_magic)
 	    {
 	        //selected_info = 0;
@@ -464,6 +471,8 @@ else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
         }
         else if (!controls)
         {
+			scr_sound_play(snd_swing);
+			
             options_menu_active = false;
             active = true;
 
@@ -476,6 +485,7 @@ else if (scr_input_check_pressed(global.cancel, global.gamepad_cancel))
             keyboard_clear(vk_shift);
         }
     }
+	
 }
 
 
@@ -489,7 +499,10 @@ if (active)
     {
         if (selected_button < 4)
         {
-            scr_sound_play(snd_swing);
+            scr_sound_play(snd_select);
+			
+			//Save last selected button
+			global.darkmenu_button = selected_button;
 
             switch (selected_button)
             {
@@ -570,6 +583,8 @@ if (item_menu_active)
         {
             keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
+			
+			scr_sound_play(snd_select);
 
             last_x = obj_soul.x;
 
@@ -592,6 +607,8 @@ if (item_menu_active)
         {
             if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
             {
+				scr_sound_play(snd_select);
+				
                 if (selected_other == 0 && length > 0)
                 {
                     keyboard_clear(global.confirm);
@@ -1889,6 +1906,7 @@ if (options_menu_active) and settings_enabled
 	            keyboard_clear(vk_shift);
 
                 scr_sound_play(snd_select);
+				scr_sound_play(snd_swing);
             }
         }
     }
@@ -1911,7 +1929,8 @@ if (options_menu_active) and settings_enabled
 
 
         // Confirm controls menu selection.
-        if keyboard_check(global.confirm) 
+        if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
+
         {
             if (!selected_a_control)
             {
@@ -1957,55 +1976,40 @@ if (options_menu_active) and settings_enabled
         // --------------------------------------------------
 
         if (selected_a_control)
-        {
-            if (!instance_exists(obj_remapkey))
-            {
-                instance_create_depth(x, y, depth, obj_remapkey);
-            }
+		{
+		    // Create the keyboard input detector.
+		    if (!instance_exists(obj_remapkey))
+		    {
+		        instance_create_depth(x, y, depth, obj_remapkey);
+		    }
 
-            if (keyboard_check(vk_anykey))
-            {
-				scr_sound_play(snd_select);
-				
-                switch (option_selected)
-                {
-                    case 0:
-                        global.down = obj_remapkey.key;
-                        conflicting_keys("down");
-                    break;
+		    if (instance_exists(obj_remapkey))
+		    {
+		        var _new_key = obj_remapkey.key;
 
-                    case 1:
-                        global.right = obj_remapkey.key;
-                        conflicting_keys("right");
-                    break;
+		        // Only accept a valid detected key.
+		        if (keyboard_check(vk_anykey) && _new_key != 0)
+		        {
+		            switch (option_selected)
+					{
+					    case 0: conflicting_keys("down", _new_key);    break;
+					    case 1: conflicting_keys("right", _new_key);   break;
+					    case 2: conflicting_keys("up", _new_key);      break;
+					    case 3: conflicting_keys("left", _new_key);    break;
+					    case 4: conflicting_keys("confirm", _new_key); break;
+					    case 5: conflicting_keys("cancel", _new_key);  break;
+					    case 6: conflicting_keys("menu", _new_key);    break;
+					}
 
-                    case 2:
-                        global.up = obj_remapkey.key;
-                        conflicting_keys("up");
-                    break;
+		            selected_a_control = false;
+		            selected_color = c_aqua;
+					
+					keyboard_clear(global.confirm)
 
-                    case 3:
-                        global.left = obj_remapkey.key;
-                        conflicting_keys("left");
-                    break;
-
-                    case 4:
-                        global.confirm = obj_remapkey.key;
-                        conflicting_keys("confirm");
-                    break;
-
-                    case 5:
-                        global.cancel = obj_remapkey.key;
-                        conflicting_keys("cancel");
-                    break;
-
-                    case 6:
-                        global.menu = obj_remapkey.key;
-                        conflicting_keys("menu");
-                    break;
-                }
-            }
-        }
+		            instance_destroy(obj_remapkey);
+		        }
+		    }
+		}
 		
 		
 		//Confirm controls for the gamepad
@@ -2025,7 +2029,7 @@ if (options_menu_active) and settings_enabled
             // Reset defaults.
             if (option_selected == 7)
             {
-                scr_sound_play(snd_save);
+                scr_sound_play(snd_levelup);
 
                 selected_a_gamepad_control = false;
                 selected_color = c_yellow;
@@ -2105,7 +2109,7 @@ if (options_menu_active) and settings_enabled
 		            selected_a_gamepad_control = false;
 		            selected_color = c_aqua;
 
-		            scr_sound_play(snd_select);
+		            //scr_sound_play(snd_select);
 		        }
 		    }
 		}

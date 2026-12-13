@@ -232,6 +232,8 @@
     {"name":"IMAGE_LOGO","order":6,"path":"sprites/IMAGE_LOGO/IMAGE_LOGO.yy",},
     {"name":"IMAGE_SOUL_BLUR","order":1,"path":"sprites/IMAGE_SOUL_BLUR/IMAGE_SOUL_BLUR.yy",},
     {"name":"maskk","order":8,"path":"sprites/maskk/maskk.yy",},
+    {"name":"menu_1_member","order":15,"path":"sprites/menu_1_member/menu_1_member.yy",},
+    {"name":"menu_2_members","order":13,"path":"sprites/menu_2_members/menu_2_members.yy",},
     {"name":"menu_but_ansbja","order":8,"path":"sprites/menu_but_ansbja/menu_but_ansbja.yy",},
     {"name":"menu_config_gamepad","order":12,"path":"sprites/menu_config_gamepad/menu_config_gamepad.yy",},
     {"name":"menu_config","order":10,"path":"sprites/menu_config/menu_config.yy",},
@@ -365,6 +367,7 @@
     {"name":"spr_test","order":34,"path":"sprites/spr_test/spr_test.yy",},
     {"name":"spr_time","order":2,"path":"sprites/spr_time/spr_time.yy",},
     {"name":"spr_toriel_toilet","order":29,"path":"sprites/spr_toriel_toilet/spr_toriel_toilet.yy",},
+    {"name":"spr_torielb_face","order":1,"path":"sprites/spr_torielb_face/spr_torielb_face.yy",},
     {"name":"spr_tv_back","order":10,"path":"sprites/spr_tv_back/spr_tv_back.yy",},
     {"name":"spr_vending_machine","order":32,"path":"sprites/spr_vending_machine/spr_vending_machine.yy",},
     {"name":"spr_WHO","order":28,"path":"sprites/spr_WHO/spr_WHO.yy",},
@@ -373,5 +376,6 @@
     {"name":"sTextbox_dark_2","order":2,"path":"sprites/sTextbox_dark_2/sTextbox_dark_2.yy",},
     {"name":"Swarp_fake","order":15,"path":"sprites/Swarp_fake/Swarp_fake.yy",},
     {"name":"Swarp","order":23,"path":"sprites/Swarp/Swarp.yy",},
+    {"name":"textbox_up","order":14,"path":"sprites/textbox_up/textbox_up.yy",},
   ],
 }

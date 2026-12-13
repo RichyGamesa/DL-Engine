@@ -44,7 +44,7 @@ var vertical_input = down_key - up_key;
 // WALKING / RUNNING
 // --------------------------------------------------
 
-var run_pressed =
+run_pressed =
     keyboard_check(vk_shift)
     || scr_input_check(global.cancel, global.gamepad_cancel);
 

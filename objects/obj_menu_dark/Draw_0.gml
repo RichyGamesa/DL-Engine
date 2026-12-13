@@ -22,13 +22,7 @@ if (instance_exists(obj_menu_dark))
     if !selecting_item and (!key_menu and !item_menu and !toss) and (!selecting_bars and ((!selecting_armor) and !selecting_weapon) or selecting_person) and !selecting_magic
     draw_text(t_x + 520, t_y + 19 - down_value, "D$ " + string(global.gold));
 	
-	/*
-	show_debug_message("selecting item = " + string(selecting_item))
-	show_debug_message("key_menu = " + string(key_menu))
-	show_debug_message("item_menu = " + string(item_menu))
-	show_debug_message("toss = " + string(toss))
-	*/
-
+	draw_sprite(spr_bar_target,selected_button,t_x,t_y + down_value)
 
 
 // ==================================================
@@ -44,20 +38,21 @@ var _bar_y = t_y + 440;
 
 _bar_y += down_value; //transition to go up
 
+
 // Positioning.
-var _start_x = t_x + 120;
+var _start_x = t_x + 100;
 var _spacing = 150;
 
 // Center a single member.
 if (_party_count == 1)
 {
-    _start_x = t_x + 270;
+    _start_x = t_x + 205;
 }
 
 // Space two members apart.
 else if (_party_count == 2)
 {
-    _spacing = 270;
+    _spacing = 213;
 }
 
 // Distribute three or more members.
@@ -103,8 +98,8 @@ for (var i = 0; i < _party_count; i++)
     // --------------------------------------------------
 
     var _bar_x = (_start_x + i * _spacing) + 60;
-
-
+	
+	
     // --------------------------------------------------
     // HP BAR
     // --------------------------------------------------
@@ -130,66 +125,124 @@ for (var i = 0; i < _party_count; i++)
     );
 
     
-
-
     // --------------------------------------------------
     // HP TEXT
     // --------------------------------------------------
 
-    draw_set_color(c_white);
+    // HP numbers turn yellow at 25% health or lower.
+	var _hp_text_color = c_white;
+
+	if (_hp_ratio <= 0.25)
+	{
+	    _hp_text_color = c_yellow;
+	}
+	
+	draw_set_color(c_white);
     draw_set_font(fnt_mainbig);
 
     draw_sprite(spr_hp_label, 0, _bar_x + 80 - sprite_get_width(spr_hp_label), _bar_y + _bar_height - 4);
 
-	scr_draw_hp_number(_bar_x + 88, _bar_y - 8, _hp);
+	scr_draw_hp_number(_bar_x + 88, _bar_y - 8, _hp,1,0,_hp_text_color);
 
 	draw_sprite(spr_hp_slash, 0, _bar_x + 116, _bar_y - 7);
 
-	scr_draw_hp_number(_bar_x + 133, _bar_y - 8, _max_hp);
+	scr_draw_hp_number(_bar_x + 133, _bar_y - 8, _max_hp,1,0,_hp_text_color);
 
 
-// --------------------------------------------------
-// FACE AND NAME
-// --------------------------------------------------
+		// --------------------------------------------------
+		// FACE AND NAME
+		// --------------------------------------------------
 
-var _selected = (
-    selecting_member
-    && !selecting_item
-    && (
-        selected_party_member == i
-        || global.itemtarget == 2
-    )
-);
+		var _selected = (
+		    selecting_member
+		    && !selecting_item
+		    && (
+		        selected_party_member == i
+		        || global.itemtarget == 2
+		    )
+		);
 
-var _face_x = _bar_x + _member.faceX;
-var _face_y = _bar_y + _member.faceY;
+		var _face_x = _bar_x + _member.faceX;
+		var _face_y = _bar_y + _member.faceY;
 
-var _face = _member.faceSprite;
+		var _face = _member.faceSprite;
 
-if (_selected)
-{
-    _face = spr_soulb_face;
-	_face_x += 5
-	_face_y += 1
-}
+		if (_selected)
+		{
+		    _face = spr_soulb_face;
+			_face_x += 5
+			_face_y += 1
+		}
 
-draw_sprite(
-    _face,
-    0,
-    _face_x,
-    _face_y
-);
+		draw_sprite(
+		    _face,
+		    0,
+		    _face_x,
+		    _face_y
+		);
 
-// Draw character name.
-if (_member.nameSprite != noone)
-{
-    draw_sprite(
-        _member.nameSprite,
-        0,
-        _bar_x,
-        _bar_y
-    );
-}
+		// Draw character name.
+		if (_member.nameSprite != noone)
+		{
+		    draw_sprite(
+		        _member.nameSprite,
+		        0,
+		        _bar_x,
+		        _bar_y
+		    );
+		}
+
+		// --------------------------------------------------
+		// SELECTED CHARACTER INDICATOR
+		// --------------------------------------------------
+
+		var _member_selected = false;
+
+		// Item menu.
+		if (item_menu_active && selecting_member)
+		{
+		    _member_selected = (selected_party_member == i);
+		}
+
+		// Equip menu.
+		if (equip_menu_active)
+		{
+		    _member_selected = (selected_member_equip == i);
+		}
+
+		// Power menu.
+		if (power_menu_active)
+		{
+		    _member_selected = (selected_info == i);
+		}
+
+		var _indicator_width = 199;
+		var _indicator_height = 1;
+
+		// Position above the character's face.
+		var _indicator_x = _bar_x - 38;
+		var _indicator_y = _bar_y - 22.8;
+
+		// Selected characters use their own color.
+		// Unselected characters use the dark background color.
+		if (_member_selected)
+		{
+		    draw_set_color(_member.hpBarColor);
+		}
+		else
+		{
+		    draw_set_color(#332033);
+		}
+
+		draw_rectangle(
+		    _indicator_x - 13,
+		    _indicator_y,
+		    _indicator_x + _indicator_width,
+		    _indicator_y + _indicator_height,
+		    false
+		);
+
+		draw_set_color(c_white);
 
 
     // --------------------------------------------------

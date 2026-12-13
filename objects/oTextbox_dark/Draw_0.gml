@@ -13,12 +13,17 @@ var textbox_x = 80 + floor(_cam_x + (_cam_w - textbox_width) * 0.5);
 var textbox_y = floor(_cam_y + _cam_h - textbox_height - border);
 
 // Move to the top if the player is behind the textbox.
-if (instance_exists(mainchara))
+if (instance_exists(mainchara)) and !textbox_only_down
 {
     if (mainchara.y >= textbox_y - 48)
     {
-        textbox_y = floor(_cam_y + 16);
+        textbox_y = floor(_cam_y + 48);
     }
+}
+
+if textbox_only_up
+{
+	   textbox_y = floor(_cam_y + 48);
 }
 
 

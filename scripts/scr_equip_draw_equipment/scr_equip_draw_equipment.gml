@@ -16,13 +16,13 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
 
     var _member_index = _member_data.equipIndex;
 
-	var _weapon_selected = selecting_weapon && !selecting_bars;
+	var _weapon_selected = selecting_weapon && !selecting_bars && !selecting_person;
 
 	var _armor1_selected =
-	    selecting_armor && !selecting_bars && selected_bar == 1;
+	    selecting_armor && !selecting_bars && selected_bar == 1 && !selecting_person;
 
 	var _armor2_selected =
-	    selecting_armor && !selecting_bars && selected_bar == 2;
+	    selecting_armor && !selecting_bars && selected_bar == 2 && !selecting_person;
 
 	var _is_selecting_equipment =
 	    _weapon_selected || _armor1_selected || _armor2_selected;
@@ -55,21 +55,26 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
 	
 	scr_weaponinfo(weapon);
 
-    var equipped_weapon_icon = global.weaponicontemp;
-	
+	var equipped_weapon_icon = global.weaponicontemp;
+	var _weapon_equipped_color = weapon == " " ? #404040 : c_white;
+
 	draw_sprite_ext(
 	    equipped_weapon_icon,
 	    0,
-		_x + 198,
-        _y - 47,
-		2,2,0,c_white,1
-	)
+	    _x + 198,
+	    _y - 47,
+	    2, 2, 0, _weapon_equipped_color, 1
+	);
 
-    draw_text(
-        _x + 220,
-        _y - 52.5,
-        weapon == " " ? "-------" : weapon
-    );
+	draw_set_color(_weapon_equipped_color);
+
+	draw_text(
+	    _x + 220,
+	    _y - 52.5,
+	    weapon == " " ? "(Nothing)" : weapon
+	);
+
+	draw_set_color(c_white);
 
     // Armor 1.
     if (!selecting_bars || selected_bar != 1)
@@ -83,21 +88,26 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
 	
 	scr_armorinfo(armor_I);
 
-    var equipped_armor1_ability = global.armoricontemp;
-	
+	var equipped_armor1_ability = global.armoricontemp;
+	var _armor1_equipped_color = armor_I == " " ? #404040 : c_white;
+
 	draw_sprite_ext(
 	    equipped_armor1_ability,
 	    0,
-		_x + 198,
-        _y - 17,
-		2,2,0,c_white,1
-	)
+	    _x + 198,
+	    _y - 17,
+	    2, 2, 0, _armor1_equipped_color, 1
+	);
 
-    draw_text(
-        _x + 220,
-        _y - 23,
-        armor_I == " " ? "-------" : armor_I
-    );
+	draw_set_color(_armor1_equipped_color);
+
+	draw_text(
+	    _x + 220,
+	    _y - 23,
+	    armor_I == " " ? "(Nothing)" : armor_I
+	);
+
+	draw_set_color(c_white);
 
     // Armor 2.
     if (!selecting_bars || selected_bar != 2)
@@ -111,21 +121,26 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
 	
 	scr_armorinfo(armor_II);
 
-    var equipped_armor2_ability = global.armoricontemp;
-	
+	var equipped_armor2_ability = global.armoricontemp;
+	var _armor2_equipped_color = armor_II == " " ? #404040 : c_white;
+
 	draw_sprite_ext(
 	    equipped_armor2_ability,
 	    0,
-		_x + 198,
-        _y + 13,
-		2,2,0,c_white,1
-	)
+	    _x + 198,
+	    _y + 13,
+	    2, 2, 0, _armor2_equipped_color, 1
+	);
 
-    draw_text(
-        _x + 220,
-        _y + 7,
-        armor_II == " " ? "-------" : armor_II
-    );
+	draw_set_color(_armor2_equipped_color);
+
+	draw_text(
+	    _x + 220,
+	    _y + 7,
+	    armor_II == " " ? "(Nothing)" : armor_II
+	);
+
+	draw_set_color(c_white);
 	
 	
     
@@ -206,7 +221,7 @@ function scr_equip_draw_equipment(_x, _y, _font, _camera_x, _camera_y, _member_n
         _weapon_icon_color = #404040;
         _weapon_text_color = #404040;
     }
-
+   
     scr_equip_draw_ability(
         _weapon_icon,
         _weapon_ability,

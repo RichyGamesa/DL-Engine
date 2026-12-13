@@ -120,23 +120,27 @@ function scr_power_draw_characteristics(_camera_x, _camera_y, _font, _member_nam
 
 		    default:
 
-			    draw_text_transformed(
-			        _face_x - 35, _draw_y,
-			        _characteristic.name + ":",
-			        1, 1, 0
-			    );
-
+			    var _name_x = _face_x - 35;
 			    var _value_x = _face_x + 95;
 
-			    // Move the value further right for longer names.
+			    var _name_scale = 1;
+
+			    // Reduce the name's horizontal scale if it is too long.
 			    if (string_length(_characteristic.name) >= 9)
-			        _value_x = _face_x + 125;
+			        _name_scale = 0.75;
+
+			    draw_text_transformed(
+			        _name_x, _draw_y,
+			        _characteristic.name + ":",
+			        _name_scale, 1, 0
+			    );
 
 			    draw_text_transformed(
 			        _value_x, _draw_y,
 			        string(_characteristic.value),
 			        1, 1, 0
 			    );
+
 			break;
 		}
     }

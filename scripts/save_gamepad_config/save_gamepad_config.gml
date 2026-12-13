@@ -1,9 +1,6 @@
 
 function save_gamepad_config()
 {
-if file_exists("keyconfig_0.ini")
-file_delete("keyconfig_0.ini")
-
 ini_open("keyconfig_0.ini")
 ini_write_real("GAMEPAD","down",global.gamepad_down)
 ini_write_real("GAMEPAD","right",global.gamepad_right)

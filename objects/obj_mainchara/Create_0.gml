@@ -36,6 +36,8 @@ move_spd = walk_spd;
 autorun = false;
 Moving = false;
 
+run_pressed = false;
+
 // Facing:
 // 0 = Down
 // 1 = Right

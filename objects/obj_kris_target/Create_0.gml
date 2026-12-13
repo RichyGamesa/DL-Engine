@@ -38,3 +38,6 @@ run_spd = 2.4;
 
 hp_start = global.total_hp;
 show_bar = false;
+
+down_value = sprite_get_height(sMenu_dark);
+down_speed = 15;

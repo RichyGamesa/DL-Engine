@@ -1,4 +1,7 @@
-//obj_kris_target step event
+
+/// obj_kris_target - Step Event
+
+// Check if Kris exists.
 if (!instance_exists(mainchara))
 {
     exit;
@@ -8,8 +11,20 @@ if (!instance_exists(mainchara))
 x = mainchara.x - 1.2;
 y = mainchara.y - 0.5;
 
+
+// --------------------------------------------------
+// BULLET ZONE
+// --------------------------------------------------
+
 if (global.bulletzone == true)
 {
+    // Transition for the health bar coming up.
+    if (down_value > 0)
+    {
+        down_value -= down_speed;
+        down_value = max(0, down_value);
+    }
+
     // Fade to 65% opacity without going below it.
     if (image_alpha > 0.65)
     {
@@ -21,26 +36,33 @@ if (global.bulletzone == true)
     image_xscale = 2;
     image_yscale = 2;
 
-// Match the target sprite to the main character's current sprite.
 
-if (mainchara.sprite_index == sprite_down_main)
-    sprite_index = sprite_down_target;
+    // --------------------------------------------------
+    // MATCH KRIS'S SPRITE
+    // --------------------------------------------------
 
-else if (mainchara.sprite_index == sprite_right_main)
-    sprite_index = sprite_right_target;
+    if (mainchara.sprite_index == sprite_down_main)
+        sprite_index = sprite_down_target;
 
-else if (mainchara.sprite_index == sprite_up_main)
-    sprite_index = sprite_up_target;
+    else if (mainchara.sprite_index == sprite_right_main)
+        sprite_index = sprite_right_target;
 
-else if (mainchara.sprite_index == sprite_left_main)
-    sprite_index = sprite_left_target;
+    else if (mainchara.sprite_index == sprite_up_main)
+        sprite_index = sprite_up_target;
 
-else if (mainchara.sprite_index == sprite_slide_main)
-    sprite_index = sprite_slide_target;
+    else if (mainchara.sprite_index == sprite_left_main)
+        sprite_index = sprite_left_target;
 
-image_index = mainchara.image_index;
+    else if (mainchara.sprite_index == sprite_slide_main)
+        sprite_index = sprite_slide_target;
 
-    // Create the soul if it doesn't already exist.
+    image_index = mainchara.image_index;
+
+
+    // --------------------------------------------------
+    // CREATE SOUL
+    // --------------------------------------------------
+
     if (!instance_exists(obj_soul))
     {
         instance_create_depth(
@@ -51,13 +73,25 @@ image_index = mainchara.image_index;
         );
     }
 }
-else //if you aren't in a bullet zone
+else
 {
-    instance_destroy();
-    exit;
+    // Transition for the health bar going down.
+    if (down_value < 80)
+    {
+        down_value += down_speed;
+    }
+    else
+    {
+        instance_destroy();
+        exit;
+    }
 }
 
-// Handle death.
+
+// --------------------------------------------------
+// DEATH
+// --------------------------------------------------
+
 if (global.total_hp <= 0)
 {
     room_goto(rm_death);
@@ -65,5 +99,7 @@ if (global.total_hp <= 0)
     exit;
 }
 
-if hp_start > global.total_hp
-show_bar = true;
+if (hp_start > global.total_hp)
+{
+    show_bar = true;
+}
