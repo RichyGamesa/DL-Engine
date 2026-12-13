@@ -40,11 +40,8 @@ var _party_count = array_length(global.party_order);
 // Panel dimensions.
 var _bar_width = 100;
 var _bar_height = 10;
-<<<<<<< Updated upstream
-var _bar_y = t_y + 423;
-=======
 var _bar_y = t_y + 440;
->>>>>>> Stashed changes
+
 _bar_y += down_value; //transition to go up
 
 // Positioning.

@@ -3,9 +3,24 @@
 
 function scr_input_check(_keyboard_key, _gamepad_button)
 {
-    var _keyboard_pressed = keyboard_check(_keyboard_key);
     var _gamepad_pressed = false;
     var _axis_pressed = false;
+	
+	// --------------------------------------------------
+	// KEYBOARD INPUT
+	// --------------------------------------------------
+
+	var _keyboard_pressed = keyboard_check(_keyboard_key);
+
+	// Additional keyboard shortcuts.
+	if (_keyboard_key == global.confirm)
+	    _keyboard_pressed = _keyboard_pressed || keyboard_check(vk_enter);
+
+	if (_keyboard_key == global.cancel)
+	    _keyboard_pressed = _keyboard_pressed || keyboard_check(vk_shift);
+
+	if (_keyboard_key == global.menu)
+	    _keyboard_pressed = _keyboard_pressed || keyboard_check(vk_control);
 
     if (global.gamepad_active
     && gamepad_is_connected(global.gamepad_id))
@@ -42,15 +57,6 @@ function scr_input_check(_keyboard_key, _gamepad_button)
             _axis_pressed = _axis_horizontal > _deadzone;
     }
 
-    // Additional keyboard shortcuts.
-    if (_gamepad_button == global.gamepad_confirm)
-        _keyboard_pressed = _keyboard_pressed || keyboard_check(vk_enter);
-
-    if (_gamepad_button == global.gamepad_cancel)
-        _keyboard_pressed = _keyboard_pressed || keyboard_check(vk_shift);
-
-    if (_gamepad_button == global.gamepad_menu)
-        _keyboard_pressed = _keyboard_pressed || keyboard_check(vk_control);
 
     return _keyboard_pressed || _gamepad_pressed || _axis_pressed;
 }

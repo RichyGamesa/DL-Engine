@@ -3,80 +3,81 @@
 
 function scr_input_check_pressed(_keyboard_key, _gamepad_button)
 {
-	
-	// --------------------------------------------------
-	// CONSUMABLE INPUTS
-	// --------------------------------------------------
+    // --------------------------------------------------
+    // CONSUMABLE INPUTS
+    // --------------------------------------------------
 
-	if (_gamepad_button == global.gamepad_confirm)
-	{
-	    if (global.input_confirm_available)
-	    {
-	        global.input_confirm_available = false;
-	        return true;
-	    }
+    var _consumable_pressed = false;
 
-	    return false;
-	}
-
-	if (_gamepad_button == global.gamepad_cancel)
-	{
-	    if (global.input_cancel_available)
-	    {
-	        global.input_cancel_available = false;
-	        return true;
-	    }
-
-	    return false;
-	}
-
-	if (_gamepad_button == global.gamepad_menu)
-	{
-	    if (global.input_menu_available)
-	    {
-	        global.input_menu_available = false;
-	        return true;
-	    }
-
-	    return false;
-	}
-	
-    // ==================================================
-    // KEYBOARD INPUT
-    // ==================================================
-
-    var _keyboard_pressed = keyboard_check_pressed(_keyboard_key);
-
-    // Additional keyboard shortcuts.
     if (_gamepad_button == global.gamepad_confirm)
-        _keyboard_pressed |= keyboard_check_pressed(vk_enter);
-
-    if (_gamepad_button == global.gamepad_cancel)
-        _keyboard_pressed |= keyboard_check_pressed(vk_shift);
-
-    if (_gamepad_button == global.gamepad_menu)
-        _keyboard_pressed |= keyboard_check_pressed(vk_control);
-
-
-    // ==================================================
-    // GAMEPAD BUTTON INPUT
-    // ==================================================
-
-    var _gamepad_pressed = false;
-
-    if (global.gamepad_active
-    && gamepad_is_connected(global.gamepad_id))
     {
-        _gamepad_pressed = gamepad_button_check_pressed(
-            global.gamepad_id,
-            _gamepad_button
-        );
+        if (global.input_confirm_available)
+        {
+            global.input_confirm_available = false;
+            _consumable_pressed = true;
+        }
+    }
+    else if (_gamepad_button == global.gamepad_cancel)
+    {
+        if (global.input_cancel_available)
+        {
+            global.input_cancel_available = false;
+            _consumable_pressed = true;
+        }
+    }
+    else if (_gamepad_button == global.gamepad_menu)
+    {
+        if (global.input_menu_available)
+        {
+            global.input_menu_available = false;
+            _consumable_pressed = true;
+        }
     }
 
 
-    // ==================================================
+    // --------------------------------------------------
+    // KEYBOARD INPUT
+    // --------------------------------------------------
+
+    var _keyboard_pressed = keyboard_check_pressed(_keyboard_key);
+
+    if (_keyboard_key == global.confirm)
+        _keyboard_pressed = _keyboard_pressed || keyboard_check_pressed(vk_enter);
+
+    if (_keyboard_key == global.cancel)
+        _keyboard_pressed = _keyboard_pressed || keyboard_check_pressed(vk_shift);
+
+    if (_keyboard_key == global.menu)
+        _keyboard_pressed = _keyboard_pressed || keyboard_check_pressed(vk_control);
+
+
+    // --------------------------------------------------
+    // GAMEPAD BUTTON INPUT
+    // --------------------------------------------------
+
+    var _gamepad_pressed = false;
+
+    // The input manager handles confirm, cancel and menu.
+    // Other buttons are checked directly.
+    if (
+        _gamepad_button != global.gamepad_confirm
+        && _gamepad_button != global.gamepad_cancel
+        && _gamepad_button != global.gamepad_menu
+    )
+    {
+        if (global.gamepad_active && gamepad_is_connected(global.gamepad_id))
+        {
+            _gamepad_pressed = gamepad_button_check_pressed(
+                global.gamepad_id,
+                _gamepad_button
+            );
+        }
+    }
+
+
+    // --------------------------------------------------
     // ANALOG STICK INPUT
-    // ==================================================
+    // --------------------------------------------------
 
     static _axis_was_pressed = [false, false, false, false];
     static _axis_just_pressed = [false, false, false, false];
@@ -136,9 +137,14 @@ function scr_input_check_pressed(_keyboard_key, _gamepad_button)
         _axis_pressed = _axis_just_pressed[3];
 
 
-    // ==================================================
+    // --------------------------------------------------
     // RETURN INPUT
-    // ==================================================
+    // --------------------------------------------------
 
-    return _keyboard_pressed || _gamepad_pressed || _axis_pressed;
+    return (
+        _keyboard_pressed
+        || _consumable_pressed
+        || _gamepad_pressed
+        || _axis_pressed
+    );
 }

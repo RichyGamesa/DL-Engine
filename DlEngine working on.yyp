@@ -468,6 +468,7 @@
     {"id":{"name":"scr_input_check_pressed","path":"scripts/scr_input_check_pressed/scr_input_check_pressed.yy",},},
     {"id":{"name":"scr_input_check","path":"scripts/scr_input_check/scr_input_check.yy",},},
     {"id":{"name":"scr_is_member_active","path":"scripts/scr_is_member_active/scr_is_member_active.yy",},},
+    {"id":{"name":"scr_item_use","path":"scripts/scr_item_use/scr_item_use.yy",},},
     {"id":{"name":"scr_iteminfo","path":"scripts/scr_iteminfo/scr_iteminfo.yy",},},
     {"id":{"name":"scr_itemL","path":"scripts/scr_itemL/scr_itemL.yy",},},
     {"id":{"name":"scr_key_info","path":"scripts/scr_key_info/scr_key_info.yy",},},

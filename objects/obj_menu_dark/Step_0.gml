@@ -569,7 +569,7 @@ if (item_menu_active)
 
     if (selected_other > 1 && !key_menu)
     {
-        if (keyboard_check_pressed(vk_enter)|| scr_input_check_pressed(global.confirm, global.gamepad_confirm))
+        if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
         {
             keyboard_clear(global.confirm);
             keyboard_clear(vk_enter);
@@ -747,204 +747,104 @@ if (item_menu)
         }
 
 
-        // --------------------------------------------------
-        // Confirm item use
-        // --------------------------------------------------
+       
+		// --------------------------------------------------
+		// CONFIRM ITEM USE
+		// --------------------------------------------------
 
-        if (
-            scr_input_check_pressed(global.confirm, global.gamepad_confirm)
-            || keyboard_check_pressed(vk_enter)
-        )
-        {
-            var _item_name = global.items_dark[item_selected];
-            var _member_name = global.party_order[selected_party_member];
+		if scr_input_check_pressed(global.confirm, global.gamepad_confirm)
+		{
+		    var _item_name = global.items_dark[item_selected];
+		    var _member_name = global.party_order[selected_party_member];
 
-            // Recalculate the item's properties for the selected target.
-            eaten = true;
-            scr_iteminfo(_item_name);
+		    // Recalculate item properties for the selected target.
+		    eaten = true;
+		    scr_iteminfo(_item_name);
 
-            var _target_mode = global.itemtarget;
-            var _can_use = global.usable;
-            var _used = false;
+		    // Save item properties before executing its effect.
+		    var _replacement_item = replacement_item;
+		    var _item_sound = item_sound;
 
-            // --------------------------------------------------
-            // Revival items
-            // --------------------------------------------------
-
-            if (_can_use && _target_mode != 0)
-            {
-                // Revive one character.
-                if (_item_name == stringsetloc("ReviveMint"))
-                {
-                    var _member = scr_get_member_data(_member_name);
-
-                    if (!is_undefined(_member))
-                    {
-                        var _current_hp = variable_global_get(_member.hpVar);
-                        var _max_hp = variable_global_get(_member.maxHpVar);
-
-                        if (_current_hp <= 0)
-                        {
-                            Scr_healtarget(_member_name, _max_hp, true);
-                            _used = true;
-                        }
-                    }
-                }
-
-                // Revive fallen party members.
-                else if (
-                    _item_name == stringsetloc("ReviveDust")
-                    || _item_name == stringsetloc("ReviveBrite")
-                )
-                {
-                    var _revived_anyone = false;
-
-                    for (var i = 0; i < array_length(global.party_order); i++)
-                    {
-                        var _party_name = global.party_order[i];
-                        var _member = scr_get_member_data(_party_name);
-
-                        if (is_undefined(_member))
-                            continue;
-
-                        var _current_hp = variable_global_get(_member.hpVar);
-                        var _max_hp = variable_global_get(_member.maxHpVar);
-
-                        if (_current_hp <= 0)
-                        {
-                            var _revive_hp = _max_hp;
-
-                            if (_item_name == stringsetloc("ReviveDust"))
-                                _revive_hp = ceil(_max_hp * 0.25);
-
-                            Scr_healtarget(_party_name, _revive_hp, true);
-
-                            _revived_anyone = true;
-                        }
-                    }
-
-                    _used = _revived_anyone;
-                }
-
-                // Normal single-target healing.
-                else if (_target_mode == 1)
-                {
-                    Scr_healtarget(_member_name, hp, false);
-                    _used = true;
-                }
-
-                // Normal team healing.
-                else if (_target_mode == 2)
-                {
-                    for (var i = 0; i < array_length(global.party_order); i++)
-                    {
-                        Scr_healtarget(global.party_order[i], hp, false);
-                    }
-
-                    _used = true;
-                }
-            }
+		    // Execute item use.
+		    var _used = scr_item_use(_member_name);
 
 
-            // --------------------------------------------------
-            // Debug information
-            // --------------------------------------------------
+		    // --------------------------------------------------
+		    // DEBUG INFORMATION
+		    // --------------------------------------------------
 
-            show_debug_message("=== ITEM USE RESULT ===");
-            show_debug_message("Item: " + string(_item_name));
-            show_debug_message("Used: " + string(_used));
-            show_debug_message("Target mode: " + string(_target_mode));
-            show_debug_message("HP amount: " + string(hp));
-            show_debug_message("Target: " + string(_member_name));
-
-            var _debug_member = scr_get_member_data(_member_name);
-
-            if (!is_undefined(_debug_member))
-            {
-                show_debug_message("Member HP variable name: " + string(_debug_member.hpVar));
-            }
-
-            show_debug_message("Global HP directly: " + string(global.hp_S));
-            show_debug_message("Global max HP directly: " + string(global.maxhp_S));
+		    show_debug_message("=== ITEM USE RESULT ===");
+		    show_debug_message("Item: " + string(_item_name));
+		    show_debug_message("Used: " + string(_used));
+		    show_debug_message("Target: " + string(_member_name));
+		    show_debug_message("HP amount: " + string(hp));
 
 
-            // --------------------------------------------------
-            // Successful item use
-            // --------------------------------------------------
+		    // --------------------------------------------------
+		    // SUCCESSFUL ITEM USE
+		    // --------------------------------------------------
 
-            if (_used)
-            {
-                // Preserve the ClubsSandwich bonus.
-                if (
-                    _item_name == stringsetloc("ClubsSandwich")
-                    && global.member[3] == true
-                )
-                {
-                    Scr_healtarget("Kris", 70, false);
-                }
+		    if (_used)
+		    {
+		        // Replace item or remove it from inventory.
+		        if (_replacement_item != "")
+		        {
+		            global.items_dark[item_selected] = _replacement_item;
+		        }
+		        else
+		        {
+		            array_delete(global.items_dark, item_selected, 1);
+		        }
 
-                // DD-Burger transforms instead of disappearing.
-                if (_item_name == stringsetloc("DD-Burger"))
-                {
-                    array_delete(global.items_dark, item_selected, 1);
-                    array_insert(global.items_dark, item_selected, "Darkburger");
-                }
-                // Remove non-replaceable items.
-                else if (!replaceable)
-                {
-                    array_delete(global.items_dark, item_selected, 1);
-                }
+		        audio_play_sound(_item_sound, 2, false);
 
-                audio_play_sound(snd_power, 2, false);
+		        acomment = true;
 
-                acomment = true;
+		        lastamessage2temp = amessage2temp;
+		        lastamessage3temp = amessage3temp;
+		        lastamessage5temp = amessage5temp;
 
-                lastamessage2temp = amessage2temp;
-                lastamessage3temp = amessage3temp;
-                lastamessage5temp = amessage5temp;
+		        old_selected_member = selected_party_member;
+		        old_reactions = more_reactions;
 
-                old_selected_member = selected_party_member;
-                old_reactions = more_reactions;
+		        amessagetemp_alpha = 1;
+		        previous_hp = hp;
 
-                amessagetemp_alpha = 1;
-                previous_hp = hp;
-
-                draw_hp = true;
-                move_hp = 0;
-                hp_alpha = 1;
-            }
-            else
-            {
-                // Do not consume a revival item if nobody could be revived.
-                eaten = false;
-                scr_iteminfo(_item_name);
-            }
+		        draw_hp = true;
+		        move_hp = 0;
+		        hp_alpha = 1;
+		    }
+		    else
+		    {
+		        // Restore item information when use fails.
+		        eaten = false;
+		        scr_iteminfo(_item_name);
+		    }
 
 
-            // --------------------------------------------------
-            // Reset item selection
-            // --------------------------------------------------
+		    // --------------------------------------------------
+		    // RESET ITEM SELECTION
+		    // --------------------------------------------------
 
-            selecting_member = false;
+		    selecting_member = false;
 
-            //image_index = 0;
+		    key_selected = 0;
+		    item_selected = 0;
 
-            key_selected = 0;
-            item_selected = 0;
+		    item_menu = false;
 
-            item_menu = false;
+		    scr_menu_soul_position(last_x, y + 133);
+		    scr_menu_soul_alpha(1);
 
-            scr_menu_soul_position(last_x, y + 133);
-            scr_menu_soul_alpha(1);
+		    selected_party_member = 999;
 
-            selected_party_member = 999;
+		    alarm[0] = 10;
+		    alarm[1] = 180;
 
-            alarm[0] = 10;
-            alarm[1] = 180;
+		    keyboard_clear(global.confirm);
+		    keyboard_clear(vk_enter);
+		}
 
-            keyboard_clear(global.confirm);
-            keyboard_clear(vk_enter);
-        }
     }
 }
 

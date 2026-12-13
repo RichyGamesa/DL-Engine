@@ -3,20 +3,32 @@
 
 function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 {
-    global.usable = true
-    replaceable = false
-	more_reactions = false;
     global.value = 0
-	hp = 0
     global.itemtarget = 0
+	
+	global.usable = true; //item used as an item (removed)
+	show_item_textbox = false; //Create a Textbox
+	
+	hp = 0;
 	amessage1temp = ""; //kris doesn't speak;
     itemnameb = " ";
     itemdescb = " ";
-	var text0 = " ";
-	var text1 = " ";
-	var speaker_1 = noone;
-	var speaker_2 = noone;
-	var sound = snd_text;
+	replacement_item = "";
+	item_sound = snd_heal;
+	item_effect = "";
+	item_effect_value = 0;
+
+	bonus_member = "";
+	bonus_hp = 0;
+	var text = [""];
+	var speaker = [noone];
+	var sound = [snd_text];
+	for (var i = 0; i<500;i++)
+	{
+		text[i] = "";
+		speaker[i] = noone;
+		sound[i] = snd_text
+	}
 	//these are the default condions, to change them you have to put them in the object
 	 
            if argument0 == " "{
@@ -46,17 +58,21 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			}
 
             if argument0 == stringsetloc("ReviveMint")
-			{
-            global.item_desc = stringsetloc("Heals a fallen ally to MAX HP.A minty green crystal.")
-            global.itemtarget = 1
-			amessage2temp = "I'm ALIVE!!!"
-			amessage3temp = "(You weren't dead)"
-			amessage5temp = "Kris i'm okay.,don't worry"
-            global.value = 400
-			hp = 90
-			more_reactions = false
-            global.usable = true
-			}
+		    {
+			    global.item_desc = stringsetloc("Heals a fallen ally to MAX HP. A minty green crystal.");
+			    global.itemtarget = 1;
+			    global.value = 400;
+
+			    item_effect = "revive_single";
+			    item_effect_value = 1;
+
+			    amessage2temp = "I'm ALIVE!!!";
+			    amessage3temp = "(You weren't dead)";
+			    amessage5temp = "Kris i'm okay.,don't worry";
+
+			    more_reactions = false;
+			    global.usable = true;
+		     }
             
 			if argument0 == stringsetloc("Glowshard")
 			{
@@ -71,13 +87,14 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			
 			}
 
-            if argument0 == stringsetloc("Manual"){
-            global.item_desc = stringsetloc("Read out of battle")
-            global.itemtarget = 2
-            global.value = 1
-			more_reactions = false
-            global.usable = false
-			
+            if (argument0 == stringsetloc("Manual"))
+			{
+			    global.item_desc = stringsetloc("Read out of battle");
+			    global.itemtarget = 2;
+			    global.value = 1;
+
+			    global.usable = false;
+			    show_item_textbox = true;
 			}
  
             if argument0 == stringsetloc("BrokenCake")
@@ -168,8 +185,16 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			hp = 70
 			amessage2temp = "Quit hogging!"
 			amessage3temp = "Perfectly cut"
+			if scr_is_member_active("kris")
 			amessage5temp = "You can have the other part Kris."
+			else
+			amessage5temp = "So many crumbs"
 			more_reactions = true
+			if (scr_is_member_active("Kris") and scr_is_member_active("Toriel")) 
+			{
+			    bonus_member = "Kris";
+			    bonus_hp = 70;
+			}
 			
             global.usable = true
 			}
@@ -246,13 +271,13 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 			if eaten == true 
 			{ //makes the sound play when eaten
 			if global.party_order[selected_party_member] == "Kris"
-			{snd_play_no_repeat(snd_cd_bagel_kris)}
+			item_sound = snd_cd_bagel_kris
 			if global.party_order[selected_party_member] == "Susie"
-			{snd_play_no_repeat(snd_cd_bagel_susie)}
+			item_sound = snd_cd_bagel_susie
 			if global.party_order[selected_party_member] == "Ralsei"
-			{snd_play_no_repeat(snd_cd_bagel_ralsei)}
+			item_sound = snd_cd_bagel_ralsei
 			if global.party_order[selected_party_member] == "Toriel"
-			{snd_play_no_repeat(snd_cd_bagel_kris)}
+			item_sound = snd_cd_bagel_kris
 			}
 			more_reactions = false
             global.usable = true
@@ -359,18 +384,19 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
 
             if argument0 == stringsetloc("DD-Burger")
 			{
-            global.item_desc = stringsetloc("A double burger that heals 60HP")
-            global.itemtarget = 1
-            global.value = 110
-			hp = 60
-			amessage2temp = "C'mon, gimme the rest!"
-			amessage3temp = "M-maybe give Susie the rest?"
-			amessage5temp = "It's too much for me"
-			if eaten == true
-			array_insert(global.items_dark,item_selected,"Darkburger") //this item is insert where the DDburger was when you eat it
-            global.usable = true
-			more_reactions = false
-            replaceable = true //this is responsible for making it happen, normally it's off, you only need to write it into the item if it's true, remember to write the condition of what happened when eaten
+			    global.item_desc = stringsetloc("A double burger that heals 60HP");
+			    global.itemtarget = 1;
+			    global.value = 110;
+			    hp = 60;
+
+			    amessage2temp = "C'mon, gimme the rest!";
+			    amessage3temp = "M-maybe give Susie the rest?";
+			    amessage5temp = "It's too much for me";
+
+			    replacement_item = stringsetloc("Darkburger");
+
+			    more_reactions = false;
+			    global.usable = true;
 			}
 
 
@@ -475,27 +501,37 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
             
 			if argument0 == stringsetloc("ReviveDust")
 			{
-            global.item_desc = stringsetloc("A minty powder that revives all fallen party members to 25% HP.")
-            global.itemtarget = 2
-            global.value = 100
-			amessage2temp = "hey,don't throw dust at me"
-			amessage3temp = "minty!"
-			amessage5temp = "dust?...."
-			more_reactions = true
-            global.usable = true
+			    global.item_desc = stringsetloc("A minty powder that revives all fallen party members to 25% HP.");
+			    global.itemtarget = 2;
+			    global.value = 100;
+
+			    item_effect = "revive_team";
+			    item_effect_value = 0.25;
+
+			    amessage2temp = "hey,don't throw dust at me";
+			    amessage3temp = "minty!";
+			    amessage5temp = "dust?....";
+
+			    more_reactions = true;
+			    global.usable = true;
 			}
 
 
-            if argument0 == stringsetloc("ReviveBrite")
+           if argument0 == stringsetloc("ReviveBrite")
 			{
-            global.item_desc = stringsetloc("Revives team 100%")
-            global.itemtarget = 2
-            global.value = 4000
-			amessage2temp = "Don't throw mints at me!"
-			amessage3temp = "minty!"
-			amessage5temp = "mints?...."
-			more_reactions = true
-            global.usable = true
+			    global.item_desc = stringsetloc("Revives team 100%");
+			    global.itemtarget = 2;
+			    global.value = 4000;
+
+			    item_effect = "revive_team";
+			    item_effect_value = 1;
+
+			    amessage2temp = "Don't throw mints at me!";
+			    amessage3temp = "minty!";
+			    amessage5temp = "mints?....";
+
+			    more_reactions = true;
+			    global.usable = true;
 			}
 
 
@@ -521,18 +557,18 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
             
 			if argument0 == stringsetloc("DogDollar")
 			{
-            global.item_desc = stringsetloc("A dollar with a certain dog on it. Its value decreases each Chapter.")
+            global.item_desc = stringsetloc("A dollar with a certain dog on it.&Its value decreases each Chapter.")
             global.itemtarget = 0
             global.value = floor((200 / global.chapter))
 			amessage2temp = "Fake money?"
 			amessage3temp = "Where did you get this from?"
 			amessage5temp = "What a funny dog"
+			more_reactions = true;
 			//these are actually unused, maybe i'll add an option/condition to make the reactions appear and the text after if people are interested.
 			//the way is work is true the global.usable, if it's false it creates a textbox.
-			more_reactions = true
-            global.usable = false
-			text0 = "It's a dollar with a dog on it"
-	        text1 = "You feel like it will become important later on"
+			global.usable = false;
+			show_item_textbox = true;
+			text = ["*It's a dollar with a dog on it", "*You feel like it will become&important later on"]
 			//like this
 			}
          
@@ -549,16 +585,23 @@ function scr_iteminfo(argument0) //gml_Script_scr_iteminfo
             global.usable = true //This is another check to see if it creates the textbox 
 			}
 			
-     //Make textboxes for not usable items
-	 if scr_input_check_pressed(global.confirm, global.gamepad_confirm) or keyboard_check_pressed(vk_enter) 
-	 if global.usable == false
-	 {
-	     if audio_is_playing(snd_power) {audio_stop_sound(snd_power)}
-	     item_textbox(text0,text1,speaker_1,speaker_2,sound)
-	 }
-	 
-    }
+			if array_length(sound) < array_length(text)
+			 sound = array_create(array_length(text), snd_text)
+			
+     // --------------------------------------------------
+	// CREATE ITEM TEXTBOX
 
+	if ((scr_input_check_pressed(global.confirm, global.gamepad_confirm)
+	    || keyboard_check_pressed(vk_enter))
+	    && show_item_textbox)
+	{
+	    if (audio_is_playing(snd_power))
+	    {
+	        audio_stop_sound(snd_power);
+	    }
 
+	    item_textbox(text, speaker, sound);
+	}
+}
 
 

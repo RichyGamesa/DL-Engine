@@ -109,6 +109,7 @@
     {"name":"scr_get_member_data","order":5,"path":"scripts/scr_get_member_data/scr_get_member_data.yy",},
     {"name":"scr_getbuttonsprite","order":3,"path":"scripts/scr_getbuttonsprite/scr_getbuttonsprite.yy",},
     {"name":"scr_input_check_pressed","order":1,"path":"scripts/scr_input_check_pressed/scr_input_check_pressed.yy",},
+    {"name":"scr_item_use","order":2,"path":"scripts/scr_item_use/scr_item_use.yy",},
     {"name":"scr_key_inventory_update","order":1,"path":"scripts/scr_key_inventory_update/scr_key_inventory_update.yy",},
     {"name":"scr_key_items","order":5,"path":"scripts/scr_key_items/scr_key_items.yy",},
     {"name":"scr_memb","order":1,"path":"scripts/scr_memb/scr_memb.yy",},

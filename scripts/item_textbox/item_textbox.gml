@@ -5,7 +5,7 @@
 /// _speakers: Array of portrait sprites. Defaults to noone.
 /// _sound: Dialogue sound. Defaults to snd_text.
 
-function item_textbox(_texts, _speakers, _sound)
+function item_textbox(_texts = [""], _speakers = [noone], _sound = [snd_text])
 {
     // --------------------------------------------------
     // DEFAULT ARGUMENTS
@@ -58,7 +58,7 @@ function item_textbox(_texts, _speakers, _sound)
     // SOUND
     // --------------------------------------------------
 
-    _textbox.txtb_sounds = _sound;
+    _textbox.txtb_sound = _sound;
 
     // --------------------------------------------------
     // RESET STATE
