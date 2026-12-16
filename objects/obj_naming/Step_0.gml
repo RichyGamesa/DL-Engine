@@ -189,9 +189,9 @@ var name_progress = clamp(
     1
 );
 
-confirm_name_x = lerp(name_x, 160, name_progress);
-confirm_name_y = lerp(name_y, 115, name_progress);
-confirm_name_scale = lerp(1, 1.6, name_progress);
+confirm_name_x = lerp(name_x, 162, name_progress);
+confirm_name_y = lerp(name_y, 118, name_progress);
+confirm_name_scale = lerp(1, 2, name_progress);
 
 
 // ==================================================
@@ -213,12 +213,12 @@ if (menu == 1)
     }
     else if (sel == 26)
     {
-        soul_target_x = back_x + 10;
+        soul_target_x = back_x + 5;
         soul_target_y = button_y;
     }
     else if (sel == 27)
     {
-        soul_target_x = end_x + 5;
+        soul_target_x = end_x + 2.5;
         soul_target_y = button_y;
     }
 }
@@ -231,10 +231,10 @@ if (menu == 1)
 if (menu == 2)
 {
     // Keep the SOUL in the middle initially.
-    if (confirm_anim_timer < 70 or sel == -1)
+    if (confirm_anim_timer > 30 and sel == -1)
     {
-        soul_target_x = 150;
-        soul_target_y = 205;
+        soul_target_x = 154.25;
+        soul_target_y = 197;
     }
     else
     {
@@ -243,20 +243,26 @@ if (menu == 2)
             if (sel == 0)
             {
                 // NO - left
-                soul_target_x = 105;
-                soul_target_y = 205;
+                soul_target_x = 109.5;
+                
             }
             else
             {
+				if (sel == 1)
+				{
                 // YES - right
-                soul_target_x = 192;
-                soul_target_y = 205;
+                soul_target_x = 193.5;
+				}
+				if (sel == - 1)
+				{
+					soul_target_x = end_x + 2.5;
+					soul_target_y = button_y;
+				}
             }
         }
         else
         {
             soul_target_x = 125;
-            soul_target_y = 205;
         }
     }
 }

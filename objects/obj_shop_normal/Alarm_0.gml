@@ -1,3 +1,4 @@
+//alarm[0]
 talk = false;
 image_index = 0;
 main_menu = true;

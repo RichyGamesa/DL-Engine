@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_shop_get_item_space",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_shop_get_item_space",
+  "parent":{
+    "name":"Dark",
+    "path":"folders/Scripts/Menu_dark/Item_menu/Item/Dark.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

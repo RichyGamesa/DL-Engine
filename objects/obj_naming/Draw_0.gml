@@ -1,6 +1,14 @@
 
 /// obj_naming Draw Event
 
+var text_voice_x = 67;
+var text_voice_y = 21;
+
+var selection_text = "ENTER   YOUR   OWN   NAME.";
+var confirmation_text = "THIS   IS    YOUR   NAME.";
+
+var text_scale = 1.25;
+
 
 // ==================================================
 // GLOBAL DRAW ANIMATION
@@ -77,7 +85,7 @@ if (menu == 1)
 
 	draw_set_halign(fa_left);
 	draw_set_valign(fa_top);
-	draw_set_font(fnt_dt_mono_BIG);
+	draw_set_font(fnt_dt_mono);
 	draw_set_color(c_white);
 
 	// Glow
@@ -87,16 +95,16 @@ if (menu == 1)
 
 	    draw_set_alpha(_glow_strength * entry_alpha);
 
-	    draw_text(60 - i, 25, "ENTER YOUR OWN NAME.");
-	    draw_text(60 + i, 25, "ENTER YOUR OWN NAME.");
-	    draw_text(60, 25 - i, "ENTER YOUR OWN NAME.");
-	    draw_text(60, 25 + i, "ENTER YOUR OWN NAME.");
+	    draw_text_transformed(text_voice_x - i, text_voice_y, selection_text,text_scale,text_scale,0);
+	    draw_text_transformed(text_voice_x + i, text_voice_y, selection_text,text_scale,text_scale,0);
+	    draw_text_transformed(text_voice_x, text_voice_y - i, selection_text,text_scale,text_scale,0);
+	    draw_text_transformed(text_voice_x, text_voice_y + i, selection_text,text_scale,text_scale,0);
 	}
 
 	// Main text
 	draw_set_alpha(entry_alpha);
 	draw_set_color(c_white);
-	draw_text(60, 25, "ENTER YOUR OWN NAME.");
+	draw_text_transformed(text_voice_x, text_voice_y, selection_text,text_scale,text_scale,0);
 
 	draw_set_alpha(1);
 
@@ -132,8 +140,8 @@ if (menu == 1)
         0,
         soul_draw_x,
         soul_draw_y,
-        1.2,
-        1.2,
+        1,
+        1,
         0,
         c_white,
         0.5
@@ -483,8 +491,8 @@ if (menu == 2)
             0,
             soul_draw_x,
             soul_draw_y,
-            1.2,
-            1.2,
+            1,
+            1,
             0,
             c_white,
             0.5 * fade_out
@@ -500,7 +508,7 @@ if (menu == 2)
 
 	draw_set_halign(fa_left);
 	draw_set_valign(fa_top);
-	draw_set_font(fnt_dt_mono_BIG);
+	draw_set_font(fnt_dt_mono);
 	draw_set_color(c_white);
 
 	// Glow
@@ -510,16 +518,16 @@ if (menu == 2)
 
 	    draw_set_alpha(_glow_strength * return_alpha);
 
-	    draw_text(60 - i, 25, "THIS IS YOUR NAME.");
-	    draw_text(60 + i, 25, "THIS IS YOUR NAME.");
-	    draw_text(60, 25 - i, "THIS IS YOUR NAME.");
-	    draw_text(60, 25 + i, "THIS IS YOUR NAME.");
+	    draw_text_transformed(text_voice_x - i, text_voice_y, confirmation_text,text_scale,text_scale,0);
+	    draw_text_transformed(text_voice_x + i, text_voice_y, confirmation_text,text_scale,text_scale,0);
+	    draw_text_transformed(text_voice_x, text_voice_y - i, confirmation_text,text_scale,text_scale,0);
+	    draw_text_transformed(text_voice_x, text_voice_y + i, confirmation_text,text_scale,text_scale,0);
 	}
 
 	// Main text
 	draw_set_alpha(return_alpha);
 	draw_set_color(c_white);
-	draw_text(60, 25, "THIS IS YOUR NAME.");
+	draw_text_transformed(text_voice_x, text_voice_y, confirmation_text,text_scale,text_scale,0);
 
 	draw_set_alpha(1);
 
@@ -537,16 +545,20 @@ if (menu == 2)
     draw_set_color(c_white);
     draw_set_alpha(name_alpha * return_alpha);
 
-    // Rightward name shake
-	var name_shake = abs(sin(current_time / 35)) * 2.5;
 
+	// Name shake
+	//var name_shake_x = sin(current_time / 35) * 2.5;
+	//var name_shake_y = cos(current_time / 35) * 0; 
+	
+	var angle_shake = sin(current_time / 20) * 6;
+	
 	draw_text_transformed(
-	    confirm_name_x + name_shake,
+	    confirm_name_x ,
 	    confirm_name_y,
 	    codename,
 	    confirm_name_scale,
 	    confirm_name_scale,
-	    0
+	    angle_shake
 	);
 
     draw_set_alpha(1);
@@ -584,11 +596,11 @@ if (menu == 2)
 			
             // NO - LEFT
             draw_set_color(sel == 0 ? c_yellow : c_white);
-            draw_text(105, 205, "NO");
+            draw_text(110.5, 196.1, "NO");
 
             // YES - RIGHT
             draw_set_color(sel == 1 ? c_yellow : c_white);
-            draw_text(187, 205, "YES");
+            draw_text(191.25, 196.1, "YES");
 
             
         }

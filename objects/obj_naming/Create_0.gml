@@ -46,11 +46,11 @@ window_set_caption("Deltarune Chapter " + string(global.chapter));
 name_x = 160;
 name_y = 56;
 
-letter_spacing_x = 20;
-letter_spacing_y = 20;
+letter_spacing_x = 20.2;
+letter_spacing_y = 22;
 
-letter_start_x = 68;
-letter_start_y = 70;
+letter_start_x = 67.5;
+letter_start_y = 76;
 
 back_x = letter_start_x + 6 * letter_spacing_x;
 end_x = letter_start_x + 8 * letter_spacing_x;

@@ -19,6 +19,7 @@
   "height":260,
   "HTile":false,
   "layers":[
+    {"$GMImageLayer":"","%Name":"5b28533c-a934-4553-9c26-7020d4cf4da4","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"5b28533c-a934-4553-9c26-7020d4cf4da4","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
     {"$GMImageLayer":"","%Name":"ecbb626a-8d46-4c5c-a62b-670f0305084f","blendMode":0,"displayName":"default","isLocked":false,"name":"ecbb626a-8d46-4c5c-a62b-670f0305084f","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"IMAGE_MENU",

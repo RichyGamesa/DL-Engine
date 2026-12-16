@@ -18,6 +18,8 @@ global.InvFrames = 0;
 
 global.darkmenu_button = 0;
 
+global.has_item_storage = true;
+
 ini_open("configurations.ini")
 global.fullscreen = ini_read_real("SCREEN","Fullscreen",false)
 global.volume = ini_read_real("Settings","Volume",100)

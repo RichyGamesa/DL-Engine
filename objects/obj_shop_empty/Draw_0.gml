@@ -1,6 +1,14 @@
 // Draw GUI event of the shop menu object
+
 if background != noone
-draw_sprite_ext(background, 0, t_x + 155, t_y + 70,0.35,0.35,0,c_white,1)
+{
+var back_xscale = 965 / sprite_get_width(background);
+var back_yscale = 377 / sprite_get_height(background);
+
+
+draw_sprite_ext(background, 0, t_x + 155, t_y + 70,back_xscale,back_yscale,0,c_white,1)
+
+}
 
 draw_self(); // Draw the default sprite of the object
 

@@ -1,4 +1,4 @@
-// Create Event
+//obj_shop_empty Create Event
 audio_stop_all()
 t_x = camera_get_view_x(view_camera[0])
 t_y = camera_get_view_y(view_camera[0])
