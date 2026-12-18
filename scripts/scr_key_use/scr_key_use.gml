@@ -1,18 +1,22 @@
 function scr_key_use(argument0)
 {
 
-if argument0 == "Cell Phone"
+if (argument0 == "Cell Phone")
 {
-  audio_play_sound(snd_smile,8,false)
-  instance_destroy(obj_soul)
-  instance_destroy(obj_menu_dark)
-  draw_set_color(c_white)
-  instance_create_depth(0,0,-999999,oTextbox_dark)
-  oTextbox_dark.text[0] = "* You tried calling on your cellphone.";
-  oTextbox_dark.text[1] = "* Nothing but garbage noise."
-  oTextbox_dark.audio_stop = snd_smile; //again the audio that makes the textbox unskippable
+    var _sound_instance = audio_play_sound(snd_smile, 8, false);
 
+    instance_destroy(obj_soul);
+    instance_destroy(obj_menu_dark);
+
+    draw_set_color(c_white);
+
+    var _textbox = instance_create_depth(0, 0, -999999, oTextbox_dark);
+
+    _textbox.text[0] = "* You tried calling on your cellphone.";
+    _textbox.text[1] = "* Nothing but garbage noise.";
+    _textbox.audio_stop = _sound_instance;
 }
+
 if argument0 == "Starwalker"
 {
    scr_sound_play(snd_cantselect)

@@ -44,13 +44,18 @@ if (audio_stop != noone)
 {
     if (audio_is_playing(audio_stop))
     {
-        audio_stop_sound(global.current_song);
+        if (global.current_song != -1)
+            audio_pause_sound(global.current_song);
+
         can_skip = false;
     }
     else
     {
-        audio_resume_sound(global.current_song);
+        if (global.current_song != -1)
+            audio_resume_sound(global.current_song);
+
         can_skip = true;
+        audio_stop = noone;
     }
 }
 

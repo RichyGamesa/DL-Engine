@@ -137,71 +137,76 @@ if (!active && item_menu_active)
 //show_debug_message("selected other = " + string(selected_other))
 
     // --------------------------------------------------
-    // Key item navigation
-    // --------------------------------------------------
+	// Key item navigation
+	// --------------------------------------------------
 
-    if (key_menu)
-    {
-        if (scr_input_check_pressed(global.left, global.gamepad_left))
-        {
-            if (key_selected % max_items_per_row != 0)
-                {
-                key_selected--;
+	if (key_menu)
+	{
+	    // LEFT
+	    if (scr_input_check_pressed(global.left, global.gamepad_left))
+	    {
+	        if (key_selected % max_items_per_row != 0)
+	        {
+	            key_selected--;
 
-                if (instance_exists(obj_soul))
-                    scr_menu_soul_position(
-                        obj_soul.x - ((item_width + item_spacing) - 5),
-                        obj_soul.y
-                    );
+	            if (instance_exists(obj_soul))
+	                scr_menu_soul_position(
+	                    obj_soul.x - ((item_width + item_spacing) - 5),
+	                    obj_soul.y
+	                );
 
-                audio_play_sound(snd_menumove, 10, false);
-            }
-        }
-        else if (scr_input_check_pressed(global.right, global.gamepad_right))
-        {
-				
-		 if (key_selected % max_items_per_row != max_items_per_row - 1
-             && key_selected < length - 1
-              )
-			   {
-	                key_selected++;
+	            audio_play_sound(snd_menumove, 10, false);
+	        }
+	    }
 
-	                if (instance_exists(obj_soul))
-	                    scr_menu_soul_position(
-	                        obj_soul.x + ((item_width + item_spacing) - 5),
-	                        obj_soul.y
-	                    );
+	    // RIGHT
+	    else if (scr_input_check_pressed(global.right, global.gamepad_right))
+	    {
+	        if (
+	            key_selected % max_items_per_row != max_items_per_row - 1
+	            && key_selected < lenght_key - 1
+	        )
+	        {
+	            key_selected++;
 
-	                audio_play_sound(snd_menumove, 10, false);
-	           }
-         }
+	            if (instance_exists(obj_soul))
+	                scr_menu_soul_position(
+	                    obj_soul.x + ((item_width + item_spacing) - 5),
+	                    obj_soul.y
+	                );
 
-        if (scr_input_check_pressed(global.down, global.gamepad_down))
-        {
-            if (key_selected + 2 < lenght_key)
-            {
-                key_selected += 2;
+	            audio_play_sound(snd_menumove, 10, false);
+	        }
+	    }
 
-                if (instance_exists(obj_soul))
-                    scr_menu_soul_position(obj_soul.x, obj_soul.y + 33);
+	    // DOWN
+	    if (scr_input_check_pressed(global.down, global.gamepad_down))
+	    {
+	        if (key_selected + max_items_per_row < lenght_key)
+	        {
+	            key_selected += max_items_per_row;
 
-                audio_play_sound(snd_menumove, 10, false);
-            }
-        }
+	            if (instance_exists(obj_soul))
+	                scr_menu_soul_position(obj_soul.x, obj_soul.y + 33);
 
-        if (scr_input_check_pressed(global.up, global.gamepad_up))
-        {
-            if (key_selected - 2 >= 0)
-            {
-                key_selected -= 2;
+	            audio_play_sound(snd_menumove, 10, false);
+	        }
+	    }
 
-                if (instance_exists(obj_soul))
-                    scr_menu_soul_position(obj_soul.x, obj_soul.y - 33);
+	    // UP
+	    if (scr_input_check_pressed(global.up, global.gamepad_up))
+	    {
+	        if (key_selected - max_items_per_row >= 0)
+	        {
+	            key_selected -= max_items_per_row;
 
-                audio_play_sound(snd_menumove, 10, false);
-            }
-        }
-    }
+	            if (instance_exists(obj_soul))
+	                scr_menu_soul_position(obj_soul.x, obj_soul.y - 33);
+
+	            audio_play_sound(snd_menumove, 10, false);
+	        }
+	    }
+	}
 
 
     // --------------------------------------------------
@@ -2148,7 +2153,7 @@ if (acomment)
     {
         amessagetemp_alpha -= 0.01;
 
-        move_hp += 0.5;
+        move_hp += 1;
         hp_alpha -= 0.03;
     }
     else

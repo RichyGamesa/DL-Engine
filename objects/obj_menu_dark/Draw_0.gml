@@ -302,7 +302,7 @@ draw_set_font(fnt_mainbig);
 if (draw_hp)
 {
     draw_set_font(fnt_mainbig);
-    draw_set_color(c_lime);
+    //draw_set_color(c_lime);
     draw_set_alpha(hp_alpha);
 
     var _party_count = array_length(global.party_order);
@@ -322,12 +322,15 @@ if (draw_hp)
 
         if (_party_count >= 3)
             _bar_x = t_x + 70 + i * 200;
+			
+		scr_draw_hp_number_fontbig(_bar_x + 20, _bar_y - move_hp, previous_hp,1,0,c_lime,hp_alpha);
 
-        draw_text(
+
+        /*draw_text(
             _bar_x + 20,
             _bar_y - move_hp,
             "+" + string(previous_hp)
-        );
+        );*/
     }
 
     draw_set_alpha(1);

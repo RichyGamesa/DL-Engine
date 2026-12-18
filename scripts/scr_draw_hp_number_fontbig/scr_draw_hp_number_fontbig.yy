@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_draw_hp_number_fontbig",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_draw_hp_number_fontbig",
+  "parent":{
+    "name":"text",
+    "path":"folders/Scripts/text.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

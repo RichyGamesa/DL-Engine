@@ -1,24 +1,19 @@
-//obj_damage_popup draw event
-var _alpha = clamp(life / life_max, 0, 1);
+// obj_damage_popup Draw Event
 
-draw_set_font(fnt_dt_mono);
-draw_set_halign(fa_center);
-draw_set_valign(fa_middle);
-draw_set_alpha(_alpha);
+var _scale_x = popup_scale * (2 - popup_stretch);
+var _scale_y = popup_scale * (popup_stretch + popup_kill);
 
-// Character-specific health bar color.
-draw_set_color(popup_color);
 
-// Scale the damage number up.
-draw_text_transformed(
-    x, y,
+scr_draw_hp_number_fontbig(
+    x,
+    y,
     string(value),
-    popup_scale, popup_scale,
-    0
+    _scale_x,
+    _scale_y,
+    popup_color,
+    popup_alpha
 );
 
 // Restore drawing state.
 draw_set_alpha(1);
 draw_set_color(c_white);
-draw_set_halign(fa_left);
-draw_set_valign(fa_top);
